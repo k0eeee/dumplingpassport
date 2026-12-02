@@ -13,12 +13,12 @@ extends Node3D
 ## Wrap this scene in a pickable to make it grabbable. The CookingPot starts and
 ## stops cooking by itself when the dumpling is inside it.
 
-enum CookState { RAW, COOKED, BURNT }
-
 ## The cook state changed (raw, cooked or burnt).
 signal cook_state_changed(state: CookState)
 ## The dumpling was not sealed and has just burst.
 signal burst
+
+enum CookState { RAW, COOKED, BURNT }
 
 const SHADER_PARAM := &"cook_amount"
 const MAX_COOK_AMOUNT := 2.0
@@ -115,7 +115,7 @@ func _burst() -> void:
 
 func _swap_to_burst_model() -> void:
 	if burst_scene == null:
-		push_warning("Cookable: burst_scene is not set, so the dumpling cannot change into the burst model.")
+		push_warning("Cookable: burst_scene is not set, so there is no burst model to swap in.")
 		return
 	var fresh := burst_scene.instantiate() as Node3D
 	if fresh == null:
@@ -155,7 +155,7 @@ func _apply_cook_amount() -> void:
 	if material == null:
 		if not _warned_material:
 			_warned_material = true
-			push_warning("Cookable: surface 0 of the mesh has no ShaderMaterial override, so cook_amount cannot be set.")
+			push_warning("Cookable: surface 0 has no ShaderMaterial override, cannot set cook_amount.")
 		return
 	material.set_shader_parameter(SHADER_PARAM, cook_amount)
 
