@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://systems/recipe/recipe.gd" id="1_recipe"]
+[ext_resource type="Script" path="res://systems/recipe/recipe_step.gd" id="2_step"]
+
+[sub_resource type="Resource" id="Resource_dough"]
+script = ExtResource("2_step")
+id = &"make_dough"
+title = "Make the dough"
+hint = "Mix flour (mąka) and warm water (woda) in a bowl, then knead until the dough is smooth."
+
+[sub_resource type="Resource" id="Resource_roll"]
+script = ExtResource("2_step")
+id = &"roll_dough"
+title = "Roll it out"
+hint = "Roll the dough out thin with the rolling pin."
+
+[sub_resource type="Resource" id="Resource_cut"]
+script = ExtResource("2_step")
+id = &"cut_circles"
+title = "Cut the circles"
+hint = "Press the glass into the dough to cut out circles."
+
+[sub_resource type="Resource" id="Resource_fill"]
+script = ExtResource("2_step")
+id = &"add_filling"
+title = "Add the filling"
+hint = "Scoop some potato and cheese filling (ziemniaki i ser) and tip it onto the middle of a circle."
+
+[sub_resource type="Resource" id="Resource_seal"]
+script = ExtResource("2_step")
+id = &"fold_seal"
+title = "Fold and seal"
+hint = "Fold the circle in half and pinch the edges shut. If it is not sealed it will burst in the water."
+
+[sub_resource type="Resource" id="Resource_boil"]
+script = ExtResource("2_step")
+id = &"boil"
+title = "Boil the pierogi"
+hint = "Lower the pierogi into the boiling water and wait until they are cooked, but do not leave them too long."
+
+[sub_resource type="Resource" id="Resource_serve"]
+script = ExtResource("2_step")
+id = &"serve"
+title = "Serve"
+hint = "Lift the pierogi out of the pot and put them on the plate."
+
+[resource]
+script = ExtResource("1_recipe")
+id = &"pierogi_ruskie"
+display_name = "Pierogi ruskie"
+country = "Poland"
+par_time = 240.0
+steps = Array[ExtResource("2_step")]([SubResource("Resource_dough"), SubResource("Resource_roll"), SubResource("Resource_cut"), SubResource("Resource_fill"), SubResource("Resource_seal"), SubResource("Resource_boil"), SubResource("Resource_serve")])
