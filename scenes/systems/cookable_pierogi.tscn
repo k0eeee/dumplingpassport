@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://systems/cooking/cookable.gd" id="1_cookable"]
+[ext_resource type="PackedScene" uid="uid://70qflbflyaev" path="res://assets/models/pierogi.tscn" id="2_pierogi"]
+[ext_resource type="PackedScene" uid="uid://6x52c1rlb6iw" path="res://assets/models/burst_pierogi.tscn" id="3_burst"]
+
+[node name="CookablePierogi" type="Node3D"]
+script = ExtResource("1_cookable")
+burst_scene = ExtResource("3_burst")
+
+[node name="Model" parent="." instance=ExtResource("2_pierogi")]

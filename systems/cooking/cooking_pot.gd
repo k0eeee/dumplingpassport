@@ -1,0 +1,129 @@
+class_name CookingPot
+extends Node3D
+## A pot of water that cooks the dumplings inside it.
+##
+## Use it through scenes/systems/cooking_pot.tscn. The pot model's "water" node is
+## shown, hidden and moved up and down to match water_level (0 = empty, 1 = full).
+##
+## The pot is boiling when it has water and is heated. Heat it by setting heated
+## (for example when the pot snaps onto the stove). Every Cookable inside the
+## "CookZone" area cooks while the pot is boiling and pauses when it is not.
+
+## Boiling started or stopped.
+signal boiling_changed(boiling: bool)
+signal water_level_changed(level: float)
+
+## 0 = empty (water hidden), 1 = full.
+@export_range(0.0, 1.0, 0.01) var water_level: float = 1.0: set = set_water_level
+## Set to true when the pot is on a hot stove.
+@export var heated: bool = true: set = set_heated
+## Height of the water surface (in pot space) when the pot is almost empty.
+@export var water_empty_y: float = 0.02
+## Height of the water surface when the pot is full. Matches the pot model.
+@export var water_full_y: float = 0.1
+
+var _water: Node3D
+var _zone: Area3D
+var _inside: Array[Cookable] = []
+var _was_boiling: bool = false
+
+
+func _ready() -> void:
+	_water = find_child("water", true, false) as Node3D
+	if _water == null:
+		push_warning("CookingPot: no node called 'water' found in the pot model.")
+	_zone = get_node_or_null("CookZone") as Area3D
+	if _zone != null:
+		_zone.body_entered.connect(_on_zone_entered)
+		_zone.body_exited.connect(_on_zone_exited)
+		_zone.area_entered.connect(_on_zone_entered)
+		_zone.area_exited.connect(_on_zone_exited)
+	_apply_water()
+	_refresh()
+
+
+func is_boiling() -> bool:
+	return heated and water_level > 0.0
+
+
+func fill() -> void:
+	set_water_level(1.0)
+
+
+func empty() -> void:
+	set_water_level(0.0)
+
+
+func set_water_level(value: float) -> void:
+	water_level = clampf(value, 0.0, 1.0)
+	_apply_water()
+	water_level_changed.emit(water_level)
+	_refresh()
+
+
+func set_heated(value: bool) -> void:
+	heated = value
+	_refresh()
+
+
+## Puts a Cookable in the pot. The CookZone calls this by itself; call it directly
+## if you place dumplings in the pot without physics.
+func add_cookable(cookable: Cookable) -> void:
+	if cookable != null and not _inside.has(cookable):
+		_inside.append(cookable)
+	_refresh()
+
+
+## Takes a Cookable out of the pot and stops it cooking.
+func remove_cookable(cookable: Cookable) -> void:
+	if cookable == null:
+		return
+	_inside.erase(cookable)
+	if is_instance_valid(cookable):
+		cookable.stop_cooking()
+	_refresh()
+
+
+func get_cookables() -> Array[Cookable]:
+	return _inside.duplicate()
+
+
+func _apply_water() -> void:
+	if _water == null:
+		return
+	_water.visible = water_level > 0.0
+	_water.position.y = lerpf(water_empty_y, water_full_y, water_level)
+
+
+## Starts or stops cooking for everything inside, and announces boiling changes.
+func _refresh() -> void:
+	var boiling := is_boiling()
+	for cookable in _inside.duplicate():
+		if not is_instance_valid(cookable):
+			_inside.erase(cookable)
+			continue
+		cookable.set_cooking(boiling)
+	if boiling != _was_boiling:
+		_was_boiling = boiling
+		boiling_changed.emit(boiling)
+
+
+func _on_zone_entered(node: Node3D) -> void:
+	for cookable in _cookables_in(node):
+		add_cookable(cookable)
+
+
+func _on_zone_exited(node: Node3D) -> void:
+	for cookable in _cookables_in(node):
+		remove_cookable(cookable)
+
+
+## Cookables that are the given node or live somewhere below it (for example inside
+## a pickable that entered the zone).
+func _cookables_in(node: Node) -> Array[Cookable]:
+	var found: Array[Cookable] = []
+	for candidate in get_tree().get_nodes_in_group(&"cookable"):
+		var cookable := candidate as Cookable
+		if cookable != null and (cookable == node or node.is_ancestor_of(cookable)):
+			found.append(cookable)
+	return found
