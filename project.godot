@@ -46,6 +46,7 @@ finger_tip=""
 
 [gui]
 
+theme/custom="uid://bcccvljl5bma1"
 theme/custom_font="uid://cit1v1hi7n43q"
 
 [physics]
