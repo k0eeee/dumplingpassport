@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bd67hscmdigj1"]
+
+[ext_resource type="Texture2D" uid="uid://djiqgtdoujek4" path="res://assets/ui/icons/heart.png" id="1_v72ye"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toh0m"]
+content_margin_left = 28.0
+content_margin_top = 28.0
+content_margin_right = 28.0
+content_margin_bottom = 28.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.9607843, 0.7529412, 0.2901961, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+
+[node name="hint_bubble" type="PanelContainer" unique_id=364144914]
+custom_minimum_size = Vector2(600, 0)
+offset_right = 64.0
+offset_bottom = 64.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_toh0m")
+
+[node name="HBox" type="HBoxContainer" parent="." unique_id=1347161626]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Icon" type="TextureRect" parent="HBox" unique_id=210359779]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("1_v72ye")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="HBox" unique_id=1251925849]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Knead the dough until it's smooth and soft!"
+autowrap_mode = 3

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://coa8h3q66ij7s"]
+
+[ext_resource type="FontFile" uid="uid://bh81qrx8gelry" path="res://assets/ui/fonts/Fredoka-SemiBold.ttf" id="1_4ctkj"]
+
+[node name="culture_card" type="PanelContainer" unique_id=1457244449]
+custom_minimum_size = Vector2(600, 0)
+offset_right = 64.0
+offset_bottom = 64.0
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=1840452668]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="VBox" unique_id=1310728983]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8509804, 0.23137255, 0.34117648, 1)
+theme_override_fonts/font = ExtResource("1_4ctkj")
+theme_override_font_sizes/font_size = 44
+text = "Wigilia"
+
+[node name="Body" type="Label" parent="VBox" unique_id=916035352]
+layout_mode = 2
+text = "On Christmas Eve, Polish families share a meatless dinner of twelve dishes - and pierogi are always on the table!"
+autowrap_mode = 3
+
+[node name="Word" type="Label" parent="VBox" unique_id=2013575175]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7882353, 0.5411765, 0.07058824, 1)
+theme_override_font_sizes/font_size = 28
+text = "ser = cheese"
+horizontal_alignment = 1
