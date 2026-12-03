@@ -40,6 +40,7 @@ func _update() -> void:
 # Call this from game code when the dish is finished: the stamp thumps down.
 func stamp() -> void:
 	stamped = true
+	$StampSound.play()
 	pivot_offset = size / 2
 	scale = Vector2(1.6, 1.6)
 	rotation = deg_to_rad(-14)

@@ -5,6 +5,7 @@
 [ext_resource type="Material" uid="uid://c88oj8c5rhgw1" path="res://assets/materials/water.tres" id="3_rknpa"]
 [ext_resource type="PackedScene" uid="uid://g0msbdxowvaq" path="res://assets/effects/steam.tscn" id="4_k4egy"]
 [ext_resource type="PackedScene" uid="uid://bvn0qb1xuyjus" path="res://assets/effects/bubbles.tscn" id="5_aavd2"]
+[ext_resource type="AudioStream" uid="uid://05rjcc7b8p1h" path="res://assets/audio/boil_loop.wav" id="6_tgfgi"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_toh0m"]
 top_radius = 0.09
@@ -29,5 +30,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 
 [node name="bubbles" parent="." unique_id=377171573 instance=ExtResource("5_aavd2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, 0)
+
+[node name="boil_sound" type="AudioStreamPlayer3D" parent="." unique_id=143668575]
+stream = ExtResource("6_tgfgi")
+unit_size = 2.0
+bus = &"SFX"
 
 [editable path="pot2"]

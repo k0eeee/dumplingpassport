@@ -3,8 +3,9 @@
 [ext_resource type="Script" uid="uid://bf70wrl1jr76y" path="res://scenes/ui/stamp.gd" id="1_5qw2d"]
 [ext_resource type="FontFile" uid="uid://bh81qrx8gelry" path="res://assets/ui/fonts/Fredoka-SemiBold.ttf" id="2_rxux1"]
 [ext_resource type="Texture2D" uid="uid://djiqgtdoujek4" path="res://assets/ui/icons/heart.png" id="3_eh0di"]
+[ext_resource type="AudioStream" uid="uid://dadgt8msv7do6" path="res://assets/audio/stamp.wav" id="4_rxux1"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5qw2d"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eh0di"]
 content_margin_left = 20.0
 content_margin_top = 20.0
 content_margin_right = 20.0
@@ -24,7 +25,7 @@ corner_radius_bottom_left = 110
 custom_minimum_size = Vector2(220, 220)
 offset_right = 64.0
 offset_bottom = 64.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_5qw2d")
+theme_override_styles/panel = SubResource("StyleBoxFlat_eh0di")
 script = ExtResource("1_5qw2d")
 stamped = true
 
@@ -54,3 +55,7 @@ layout_mode = 2
 texture = ExtResource("3_eh0di")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="StampSound" type="AudioStreamPlayer" parent="." unique_id=759156506]
+stream = ExtResource("4_rxux1")
+bus = &"SFX"
