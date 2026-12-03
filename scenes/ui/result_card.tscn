@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://c57csnxny1wj"]
+
+[ext_resource type="FontFile" uid="uid://bh81qrx8gelry" path="res://assets/ui/fonts/Fredoka-SemiBold.ttf" id="1_y4qlc"]
+[ext_resource type="PackedScene" uid="uid://bmfsbck34ih5r" path="res://scenes/ui/star_score.tscn" id="2_cb5ah"]
+
+[node name="result_card" type="PanelContainer" unique_id=1231924840]
+custom_minimum_size = Vector2(700, 0)
+offset_right = 64.0
+offset_bottom = 64.0
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=884105388]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="VBox" unique_id=1556504759]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8784314, 0.2627451, 0.37254903, 1)
+theme_override_fonts/font = ExtResource("1_y4qlc")
+theme_override_font_sizes/font_size = 52
+text = "Pierogi done!"
+horizontal_alignment = 1
+
+[node name="star_score" parent="VBox" unique_id=1667171604 instance=ExtResource("2_cb5ah")]
+layout_mode = 2
+
+[node name="Tip" type="Label" parent="VBox" unique_id=1411662790]
+layout_mode = 2
+text = "Tip: pinch the edges tightly so it doesn't burst in the water!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="NextButton" type="Button" parent="VBox" unique_id=949971667]
+layout_mode = 2
+text = "Next"
