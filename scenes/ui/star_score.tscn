@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cupgtt1ruoy3q" path="res://scenes/ui/star_score.gd" id="1_ydqkw"]
 [ext_resource type="Texture2D" uid="uid://3cyyfga4444e" path="res://assets/ui/icons/star_empty.png" id="2_ub0vf"]
+[ext_resource type="AudioStream" uid="uid://cevdjhn28ix6f" path="res://assets/audio/star.wav" id="3_ub0vf"]
 
 [node name="star_score" type="HBoxContainer" unique_id=1667171604]
 offset_right = 40.0
@@ -30,3 +31,7 @@ layout_mode = 2
 texture = ExtResource("2_ub0vf")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="StarSound" type="AudioStreamPlayer" parent="." unique_id=1357859792]
+stream = ExtResource("3_ub0vf")
+bus = &"SFX"

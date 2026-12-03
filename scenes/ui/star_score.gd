@@ -15,7 +15,7 @@ func _ready() -> void:
 func _update() -> void:
 	if not is_node_ready():
 		return
-	for i in get_child_count():
+	for i in 3:
 		var star := get_child(i) as TextureRect
 		star.texture = FILLED if i < stars else EMPTY
 
@@ -26,6 +26,7 @@ func show_stars(count: int) -> void:
 		await get_tree().create_timer(0.3).timeout
 		var star := get_child(i) as TextureRect
 		star.texture = FILLED
+		$StarSound.play()
 		star.pivot_offset = star.size / 2
 		star.scale = Vector2(1.5, 1.5)
 		create_tween().tween_property(star, "scale", Vector2.ONE, 0.25) \
