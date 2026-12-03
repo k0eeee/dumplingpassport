@@ -19,6 +19,8 @@
 [ext_resource type="PackedScene" uid="uid://cuq1ct50bujy8" path="res://assets/models/potato.tscn" id="17_7xdj6"]
 [ext_resource type="PackedScene" uid="uid://6russ2xhi8vg" path="res://assets/effects/flour_puff.tscn" id="18_6j518"]
 [ext_resource type="PackedScene" uid="uid://delp63dyp66vl" path="res://assets/effects/sparkle.tscn" id="19_710vw"]
+[ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="20_yumg8"]
+[ext_resource type="PackedScene" uid="uid://b5ghlc4i5hher" path="res://scenes/ui/passport_page.tscn" id="21_7xdj6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_y434a"]
 
@@ -103,3 +105,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53652984, 0.7914122, 0.329
 
 [node name="sparkle" parent="." unique_id=502314192 instance=ExtResource("19_710vw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36598626, 0.79152143, -0.1544976)
+
+[node name="Viewport2Din3D" parent="." unique_id=617173746 instance=ExtResource("20_yumg8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -0.35)
+screen_size = Vector2(0.5, 0.31)
+scene = ExtResource("21_7xdj6")
+viewport_size = Vector2(1000, 620)
+transparent = 1
+scene_properties_keys = PackedStringArray()
