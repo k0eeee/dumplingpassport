@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bmfsbck34ih5r"]
+
+[ext_resource type="Script" uid="uid://cupgtt1ruoy3q" path="res://scenes/ui/star_score.gd" id="1_ydqkw"]
+[ext_resource type="Texture2D" uid="uid://3cyyfga4444e" path="res://assets/ui/icons/star_empty.png" id="2_ub0vf"]
+
+[node name="star_score" type="HBoxContainer" unique_id=1667171604]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 16
+alignment = 1
+script = ExtResource("1_ydqkw")
+
+[node name="star1" type="TextureRect" parent="." unique_id=1007992098]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("2_ub0vf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="star2" type="TextureRect" parent="." unique_id=1840906739]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("2_ub0vf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="star3" type="TextureRect" parent="." unique_id=565273958]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("2_ub0vf")
+expand_mode = 1
+stretch_mode = 5
