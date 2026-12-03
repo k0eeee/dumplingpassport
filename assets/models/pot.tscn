@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://6bllgj0ykf5o" path="res://assets/models/pot.glb" id="1_kxre5"]
 [ext_resource type="Material" uid="uid://c7fl1lnrvnu4x" path="res://assets/materials/steel.tres" id="2_rxq8a"]
 [ext_resource type="Material" uid="uid://c88oj8c5rhgw1" path="res://assets/materials/water.tres" id="3_rknpa"]
+[ext_resource type="PackedScene" uid="uid://g0msbdxowvaq" path="res://assets/effects/steam.tscn" id="4_k4egy"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_toh0m"]
 top_radius = 0.09
@@ -21,5 +22,8 @@ surface_material_override/0 = ExtResource("2_rxq8a")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 mesh = SubResource("CylinderMesh_toh0m")
 surface_material_override/0 = ExtResource("3_rknpa")
+
+[node name="steam" parent="." unique_id=585216950 instance=ExtResource("4_k4egy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 
 [editable path="pot2"]
