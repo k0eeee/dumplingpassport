@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://oyv87qenlhjh"]
+
+[ext_resource type="PackedScene" uid="uid://32pdvuhyk1w2" path="res://assets/models/onion.glb" id="1_rl33h"]
+[ext_resource type="Material" uid="uid://c67ol8gwwp8he" path="res://assets/materials/onion_shader.tres" id="2_575uo"]
+
+[node name="onion" type="Node3D" unique_id=830110632]
+
+[node name="onion2" parent="." unique_id=1541472393 instance=ExtResource("1_rl33h")]
+
+[node name="onion" parent="onion2" index="0" unique_id=2108308408]
+material_override = ExtResource("2_575uo")
+
+[editable path="onion2"]

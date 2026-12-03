@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://5qtoo13e8dlx"]
+
+[ext_resource type="PackedScene" uid="uid://bd128dmsi20s0" path="res://assets/models/egg.glb" id="1_nxx7h"]
+[ext_resource type="Material" uid="uid://bjgd31kxlg7pi" path="res://assets/materials/egg.tres" id="2_a5gqb"]
+
+[node name="egg" type="Node3D" unique_id=1032837576]
+
+[node name="egg2" parent="." unique_id=113990215 instance=ExtResource("1_nxx7h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00021266937, 0.00473547, 0)
+
+[node name="egg" parent="egg2" index="0" unique_id=1761118841]
+surface_material_override/0 = ExtResource("2_a5gqb")
+
+[editable path="egg2"]
