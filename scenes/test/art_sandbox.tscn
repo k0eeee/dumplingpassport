@@ -12,6 +12,11 @@
 [ext_resource type="PackedScene" uid="uid://c5e8ibs56fcrx" path="res://assets/models/spoon.tscn" id="9_abgwd"]
 [ext_resource type="PackedScene" uid="uid://ce81wmoja3lme" path="res://assets/models/plate.tscn" id="10_hr60q"]
 [ext_resource type="PackedScene" uid="uid://cy3q6lmrlmbi1" path="res://assets/models/stove.tscn" id="11_qggov"]
+[ext_resource type="PackedScene" uid="uid://baj243d3jw2wr" path="res://assets/models/cheese.tscn" id="13_k1gwj"]
+[ext_resource type="PackedScene" uid="uid://5qtoo13e8dlx" path="res://assets/models/egg.tscn" id="14_6j518"]
+[ext_resource type="PackedScene" uid="uid://dccnmj2heydaj" path="res://assets/models/flour.tscn" id="15_710vw"]
+[ext_resource type="PackedScene" uid="uid://oyv87qenlhjh" path="res://assets/models/onion.tscn" id="16_yumg8"]
+[ext_resource type="PackedScene" uid="uid://cuq1ct50bujy8" path="res://assets/models/potato.tscn" id="17_7xdj6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_y434a"]
 
@@ -75,3 +80,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5180037, 0.75, -0.22800967
 
 [node name="stove" parent="." unique_id=785685771 instance=ExtResource("11_qggov")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.75, -0.200576)
+
+[node name="cheese" parent="." unique_id=1482511344 instance=ExtResource("13_k1gwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.561, 0.75, 0.222)
+
+[node name="egg" parent="." unique_id=1032837576 instance=ExtResource("14_6j518")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48066223, 0.75, 0.25182894)
+
+[node name="flour" parent="." unique_id=1459714677 instance=ExtResource("15_710vw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53, 0.75, 0.328)
+
+[node name="onion" parent="." unique_id=830110632 instance=ExtResource("16_yumg8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4058033, 0.75, 0.24825367)
+
+[node name="potato" parent="." unique_id=2146244192 instance=ExtResource("17_7xdj6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30753312, 0.75, 0.2556032)

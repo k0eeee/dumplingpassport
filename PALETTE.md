@@ -29,6 +29,17 @@ Colours taken from our poster:
 | Sunny Yellow | `#F5C04A` | Yolk, cheese, sparkles, star score |
 | Cheek Blush | `#F59AAA` | Blushing cheeks on food and guide characters |
 
+## Ingredients
+| Name | Hex | Use |
+|------|-----|-----|
+| Potato Skin | `#D4AA72` | Potatoes |
+| Cheese | `#F7EFE0` | Twaróg (farmer's cheese) |
+| Onion Skin | `#C99A55` | Onion skin (same as Toasted Brown) |
+| Onion Tip | `#B07A45` | Onion tip (same as Wood Dark) |
+| Onion Root | `#F1DDAE` | Onion root (same as Cepelinai Dough) |
+| Flour | `#F8F1EA` | Flour pile, flour puff particles |
+| Eggshell | `#F3DDBF` | Eggs |
+
 ## Utensils
 | Name | Hex | Use |
 |------|-----|-----|

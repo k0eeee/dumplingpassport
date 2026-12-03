@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c67ol8gwwp8he"]
+
+[ext_resource type="Shader" uid="uid://ckvncuwxgjxrj" path="res://assets/shaders/onion.gdshader" id="1_slgxy"]
+
+[resource]
+render_priority = 18
+shader = ExtResource("1_slgxy")
+shader_parameter/root_color = Color(0.945, 0.867, 0.682, 1)
+shader_parameter/skin_color = Color(0.788, 0.604, 0.333, 1)
+shader_parameter/tip_color = Color(0.69, 0.478, 0.271, 1)
+shader_parameter/onion_height = 0.09
