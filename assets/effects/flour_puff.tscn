@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://6russ2xhi8vg"]
+
+[sub_resource type="Gradient" id="Gradient_gron0"]
+colors = PackedColorArray(0.972549, 0.94509804, 0.91764706, 0.9019608, 0.972549, 0.94509804, 0.91764706, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_v0lmy"]
+gradient = SubResource("Gradient_gron0")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_y434a"]
+emission_shape = 1
+emission_sphere_radius = 0.02
+direction = Vector3(0, 1, 0)
+spread = 80.0
+initial_velocity_min = 0.25
+initial_velocity_max = 0.5
+gravity = Vector3(0, -0.4, 0)
+damping_min = 1.0
+damping_max = 2.0
+scale_min = 0.59999996
+scale_max = 1.8
+color_ramp = SubResource("GradientTexture1D_v0lmy")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n0vi3"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_toh0m"]
+material = SubResource("StandardMaterial3D_n0vi3")
+radius = 0.01
+height = 0.02
+radial_segments = 8
+rings = 4
+
+[node name="flour_puff" type="GPUParticles3D" unique_id=1950053443]
+emitting = false
+amount = 24
+lifetime = 0.8
+one_shot = true
+explosiveness = 0.9
+process_material = SubResource("ParticleProcessMaterial_y434a")
+draw_pass_1 = SubResource("SphereMesh_toh0m")

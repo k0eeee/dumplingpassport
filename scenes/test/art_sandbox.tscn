@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://dccnmj2heydaj" path="res://assets/models/flour.tscn" id="15_710vw"]
 [ext_resource type="PackedScene" uid="uid://oyv87qenlhjh" path="res://assets/models/onion.tscn" id="16_yumg8"]
 [ext_resource type="PackedScene" uid="uid://cuq1ct50bujy8" path="res://assets/models/potato.tscn" id="17_7xdj6"]
+[ext_resource type="PackedScene" uid="uid://6russ2xhi8vg" path="res://assets/effects/flour_puff.tscn" id="18_6j518"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_y434a"]
 
@@ -95,3 +96,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4058033, 0.75, 0.24825367)
 
 [node name="potato" parent="." unique_id=2146244192 instance=ExtResource("17_7xdj6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30753312, 0.75, 0.2556032)
+
+[node name="flour_puff" parent="." unique_id=1950053443 instance=ExtResource("18_6j518")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53652984, 0.7914122, 0.32922146)
