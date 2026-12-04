@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bvmknmk0fjxqt"]
+
+[ext_resource type="Script" uid="uid://dmplhjj8h8vi4" path="res://scenes/ui/mascot.gd" id="1_dhs5v"]
+[ext_resource type="Texture2D" uid="uid://b0c42loea0e66" path="res://assets/ui/mascots/mascot_pierogi.png" id="2_wsynt"]
+
+[node name="mascot_pierogi" type="Node3D" unique_id=1997431138]
+script = ExtResource("1_dhs5v")
+
+[node name="Model" type="Sprite3D" parent="." unique_id=1876612233]
+pixel_size = 0.0004
+alpha_cut = 2
+texture = ExtResource("2_wsynt")
