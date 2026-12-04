@@ -5,7 +5,8 @@ extends Node3D
 ## Use it through a scene that has the dumpling model in a child node called "Model"
 ## (see scenes/systems/cookable_pierogi.tscn). While cooking, a timer raises
 ## cook_amount from 0 (raw) to 1 (cooked) to 2 (burnt) and writes it to the
-## "cook_amount" shader parameter of the model's mesh.
+## "cook_amount" shader parameter of every shader material on the model's mesh, so a
+## model with several cooking surfaces (a dumpling and its filling) cooks as one.
 ##
 ## If the dumpling was not sealed, it bursts after burst_delay_seconds in the water:
 ## the model is swapped for burst_scene in the same spot, and cooking carries on.
@@ -151,13 +152,15 @@ func _bind_mesh() -> void:
 func _apply_cook_amount() -> void:
 	if _mesh == null:
 		return
-	var material := _mesh.get_surface_override_material(0) as ShaderMaterial
-	if material == null:
-		if not _warned_material:
-			_warned_material = true
-			push_warning("Cookable: surface 0 has no ShaderMaterial override, cannot set cook_amount.")
-		return
-	material.set_shader_parameter(SHADER_PARAM, cook_amount)
+	var applied := false
+	for surface in _mesh.get_surface_override_material_count():
+		var material := _mesh.get_surface_override_material(surface) as ShaderMaterial
+		if material != null:
+			material.set_shader_parameter(SHADER_PARAM, cook_amount)
+			applied = true
+	if not applied and not _warned_material:
+		_warned_material = true
+		push_warning("Cookable: the mesh has no ShaderMaterial override, cannot set cook_amount.")
 
 
 func _update_state() -> void:

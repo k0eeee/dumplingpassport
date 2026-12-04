@@ -8,6 +8,7 @@ extends Node3D
 ##   Q      scoop filling with the spoon        T  tip the spoon onto the dough
 ##   B      refill the bowl                     F  use flour (puff + pile shrinks)
 ##   V      sparkle by hand                     G  hints on / off (challenge mode)
+##   W      water drip (squeezing the cloth)
 ##   P      show / hide the passport page       X  wipe the passport
 ##
 ## Try: press S so the dumpling is sealed, C to drop it in, wait for it to turn golden
@@ -19,8 +20,7 @@ const RECIPE_PATHS: Array[String] = [
 	"res://data/recipes/cepelinai.tres",
 ]
 const PIEROGI_SCENE := preload("res://scenes/systems/cookable_pierogi.tscn")
-## Stand-in until the cepelinai are modelled: a plain capsule with the cooking colours.
-const CEPELIN_SCENE := preload("res://scenes/systems/cookable_cepelin_placeholder.tscn")
+const CEPELIN_SCENE := preload("res://scenes/systems/cookable_cepelinai.tscn")
 const PIEROGI_REST_POSITION := Vector3(0.1, 0.75, 0.0)
 const COOKING_STEPS: Array[StringName] = [&"boil", &"simmer"]
 const UI_COLUMN_X := 560.0
@@ -104,6 +104,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			_use_flour()
 		KEY_V:
 			_effects.sparkle_at(PIEROGI_REST_POSITION)
+		KEY_W:
+			_effects.water_drip_at(_dough.global_position + Vector3(0.0, 0.05, 0.0))
 		KEY_G:
 			_presenter.hints_enabled = not _presenter.hints_enabled
 			_restart()
@@ -245,6 +247,6 @@ func _build_hud_text() -> String:
 
 	lines.append("")
 	lines.append("SPACE step  M mistake  R restart  L recipe  S seal  C pot in/out  H heat")
-	lines.append("UP/DOWN water  Q scoop  T tip  B refill  F flour  V sparkle")
+	lines.append("UP/DOWN water  Q scoop  T tip  B refill  F flour  V sparkle  W drip")
 	lines.append("G hints  P passport  X wipe passport")
 	return "\n".join(lines)

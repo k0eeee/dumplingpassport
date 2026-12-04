@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://systems/filling/filling_bowl.gd" id="1_bowl"]
+[ext_resource type="PackedScene" uid="uid://dpa1bp18uo3h3" path="res://assets/models/sour_cream_bowl.tscn" id="2_cream"]
+
+[node name="ScoopableSourCream" type="Node3D"]
+script = ExtResource("1_bowl")
+
+[node name="Model" parent="." instance=ExtResource("2_cream")]

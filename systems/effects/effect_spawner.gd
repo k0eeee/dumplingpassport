@@ -7,12 +7,14 @@ extends Node3D
 ##
 ##   spawner.sparkle_at(pierogi.global_position)      # a step was done well
 ##   spawner.flour_puff_at(dough.global_position)     # kneading or dusting
+##   spawner.water_drip_at(cloth.global_position)     # squeezing the potato cloth
 ##
 ## Set "manager" and it also sparkles by itself whenever a step is completed without
 ## a mistake, at the position of "step_anchor" (or at the spawner if there is none).
 
 @export var sparkle_scene: PackedScene = preload("res://assets/effects/sparkle.tscn")
 @export var flour_puff_scene: PackedScene = preload("res://assets/effects/flour_puff.tscn")
+@export var water_drip_scene: PackedScene = preload("res://assets/effects/water_drip.tscn")
 ## Path to the RecipeManager node, e.g. ../RecipeManager.
 @export var manager_path: NodePath
 
@@ -39,6 +41,10 @@ func sparkle_at(world_position: Vector3) -> GPUParticles3D:
 
 func flour_puff_at(world_position: Vector3) -> GPUParticles3D:
 	return _spawn(flour_puff_scene, world_position)
+
+
+func water_drip_at(world_position: Vector3) -> GPUParticles3D:
+	return _spawn(water_drip_scene, world_position)
 
 
 func _spawn(scene: PackedScene, world_position: Vector3) -> GPUParticles3D:
