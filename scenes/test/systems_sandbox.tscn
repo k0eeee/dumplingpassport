@@ -50,20 +50,20 @@ recipe = ExtResource("15_recipe")
 
 [node name="RecipeScorer" type="Node" parent="."]
 script = ExtResource("3_scorer")
-manager = NodePath("../RecipeManager")
+manager_path = NodePath("../RecipeManager")
 
 [node name="RecipePresenter" type="Node" parent="."]
 script = ExtResource("4_presenter")
-manager = NodePath("../RecipeManager")
-scorer = NodePath("../RecipeScorer")
-hint_bubble = NodePath("../UiLayer/Ui/HintBubble")
-culture_card = NodePath("../UiLayer/Ui/CultureCard")
-result_card = NodePath("../UiLayer/Ui/ResultCard")
-passport_page = NodePath("../UiLayer/Ui/PassportPage")
+manager_path = NodePath("../RecipeManager")
+scorer_path = NodePath("../RecipeScorer")
+hint_bubble_path = NodePath("../UiLayer/Ui/HintBubble")
+culture_card_path = NodePath("../UiLayer/Ui/CultureCard")
+result_card_path = NodePath("../UiLayer/Ui/ResultCard")
+passport_page_path = NodePath("../UiLayer/Ui/PassportPage")
 
 [node name="EffectSpawner" type="Node3D" parent="."]
 script = ExtResource("5_effects")
-manager = NodePath("../RecipeManager")
+manager_path = NodePath("../RecipeManager")
 
 [node name="CookingPot" parent="." instance=ExtResource("6_pot")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.75, -0.15)

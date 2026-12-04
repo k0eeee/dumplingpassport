@@ -16,12 +16,14 @@ extends Node
 ## The player pressed Next on the result card.
 signal next_pressed
 
-@export var manager: RecipeManager
-@export var scorer: RecipeScorer
-@export var hint_bubble: Control
-@export var culture_card: Control
-@export var result_card: Control
-@export var passport_page: Control
+@export_group("Links (paths to nodes)")
+@export var manager_path: NodePath
+@export var scorer_path: NodePath
+@export var hint_bubble_path: NodePath
+@export var culture_card_path: NodePath
+@export var result_card_path: NodePath
+@export var passport_page_path: NodePath
+@export_group("")
 ## Turn off for challenge mode: hints stay hidden (mistake messages still show).
 @export var hints_enabled: bool = true
 ## How long a mistake message stays before the step's hint comes back.
@@ -35,11 +37,27 @@ signal next_pressed
 	"StampPhilippines": "siomai",
 }
 
+var manager: RecipeManager
+var scorer: RecipeScorer
+var hint_bubble: Control
+var culture_card: Control
+var result_card: Control
+var passport_page: Control
+
 var _hint_token: int = 0
 var _culture_token: int = 0
 
 
 func _ready() -> void:
+	manager = _resolve(manager_path) as RecipeManager
+	scorer = _resolve(scorer_path) as RecipeScorer
+	hint_bubble = _resolve(hint_bubble_path) as Control
+	culture_card = _resolve(culture_card_path) as Control
+	result_card = _resolve(result_card_path) as Control
+	passport_page = _resolve(passport_page_path) as Control
+	if manager == null:
+		push_warning("RecipePresenter: no RecipeManager found. Set manager_path.")
+
 	if manager != null:
 		manager.recipe_started.connect(_on_recipe_started)
 		manager.step_started.connect(_on_step_started)
@@ -173,6 +191,12 @@ func _on_result_ready(result: RecipeResult) -> void:
 func _on_next_button_pressed() -> void:
 	_set_visible(result_card, false)
 	next_pressed.emit()
+
+
+func _resolve(path: NodePath) -> Node:
+	if path.is_empty():
+		return null
+	return get_node_or_null(path)
 
 
 func _find(root: Node, path: String) -> Node:

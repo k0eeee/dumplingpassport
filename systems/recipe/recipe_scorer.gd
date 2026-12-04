@@ -11,7 +11,8 @@ extends Node
 ## The recipe is finished and scored. The result is already in the passport.
 signal result_ready(result: RecipeResult)
 
-@export var manager: RecipeManager
+## Path to the RecipeManager node, e.g. ../RecipeManager.
+@export var manager_path: NodePath
 ## Save the result to PassportData (turn off to score without touching the passport).
 @export var award_to_passport: bool = true
 ## Points lost for a mistake that has no entry in penalties.
@@ -28,12 +29,18 @@ signal result_ready(result: RecipeResult)
 @export var three_star_min: int = 85
 @export var two_star_min: int = 60
 
+var manager: RecipeManager
+
 var _mistakes: Array[StringName] = []
 
 
 func _ready() -> void:
+	if manager == null and not manager_path.is_empty():
+		manager = get_node_or_null(manager_path) as RecipeManager
 	if manager != null:
 		bind(manager)
+	else:
+		push_warning("RecipeScorer: no RecipeManager found. Set manager_path.")
 
 
 ## Starts listening to a manager. Called by itself if "manager" is set in the editor.

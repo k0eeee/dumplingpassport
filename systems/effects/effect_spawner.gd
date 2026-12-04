@@ -13,14 +13,20 @@ extends Node3D
 
 @export var sparkle_scene: PackedScene = preload("res://assets/effects/sparkle.tscn")
 @export var flour_puff_scene: PackedScene = preload("res://assets/effects/flour_puff.tscn")
-@export var manager: RecipeManager
+## Path to the RecipeManager node, e.g. ../RecipeManager.
+@export var manager_path: NodePath
+
 ## Where the sparkle appears when a step is completed, e.g. the dumpling or work area.
-@export var step_anchor: Node3D
+## Set it from code.
+var step_anchor: Node3D
+var manager: RecipeManager
 
 var _mistake_in_step: bool = false
 
 
 func _ready() -> void:
+	if manager == null and not manager_path.is_empty():
+		manager = get_node_or_null(manager_path) as RecipeManager
 	if manager != null:
 		manager.step_started.connect(_on_step_started)
 		manager.mistake_made.connect(_on_mistake_made)
