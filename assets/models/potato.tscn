@@ -48,6 +48,7 @@ shadow_mesh = SubResource("ArrayMesh_ai4fd")
 [node name="potato2" parent="." unique_id=894993099 instance=ExtResource("1_xacmd")]
 
 [node name="potato" parent="potato2" index="0" unique_id=1742621707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.008)
 mesh = SubResource("ArrayMesh_v0nco")
 surface_material_override/0 = ExtResource("2_l8d1q")
 

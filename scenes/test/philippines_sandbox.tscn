@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://c5e8ibs56fcrx" path="res://assets/models/spoon.tscn" id="11_00hx5"]
 [ext_resource type="PackedScene" uid="uid://ce81wmoja3lme" path="res://assets/models/plate.tscn" id="12_r5mm5"]
 [ext_resource type="PackedScene" uid="uid://dhws40x2h45n2" path="res://assets/models/steamer_basket.tscn" id="12_rwqwi"]
-[ext_resource type="PackedScene" uid="uid://ci62y4h6cm0p4" path="res://assets/models/steamer_lid.tscn" id="13_8hf5y"]
 [ext_resource type="PackedScene" uid="uid://cy3q6lmrlmbi1" path="res://assets/models/stove.tscn" id="13_a4bud"]
 [ext_resource type="PackedScene" uid="uid://7fm2o6ora421" path="res://assets/models/siomai.tscn" id="14_mcwbp"]
 [ext_resource type="PackedScene" uid="uid://de8u50qklxchv" path="res://assets/models/siomai_wrapper.tscn" id="15_1pxxl"]
@@ -16,8 +15,10 @@
 [ext_resource type="PackedScene" uid="uid://c6rqqjrvm8vu6" path="res://assets/models/shrimp.tscn" id="17_gytdt"]
 [ext_resource type="PackedScene" uid="uid://cj2y8koqcm37h" path="res://assets/models/carrot.tscn" id="18_y4yq0"]
 [ext_resource type="PackedScene" uid="uid://cdm0inc8gawby" path="res://assets/models/calamansi.tscn" id="19_k2vh0"]
+[ext_resource type="PackedScene" uid="uid://bji5d52f1vn0e" path="res://assets/models/tablecloth.tscn" id="20_8hf5y"]
 [ext_resource type="PackedScene" uid="uid://delp63dyp66vl" path="res://assets/effects/sparkle.tscn" id="20_f0s7a"]
 [ext_resource type="PackedScene" uid="uid://dgluj66nm1x86" path="res://assets/models/toyo_dish.tscn" id="20_l46fr"]
+[ext_resource type="Shader" uid="uid://bjyuugjuu7yfv" path="res://assets/shaders/gingham.gdshader" id="21_mcwbp"]
 [ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="21_quq03"]
 [ext_resource type="PackedScene" uid="uid://b5ghlc4i5hher" path="res://scenes/ui/passport_page.tscn" id="22_xdti7"]
 
@@ -29,6 +30,13 @@ sky_material = SubResource("ProceduralSkyMaterial_y434a")
 [sub_resource type="Environment" id="Environment_toh0m"]
 background_mode = 2
 sky = SubResource("Sky_n0vi3")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1pxxl"]
+render_priority = 0
+shader = ExtResource("21_mcwbp")
+shader_parameter/base_color = Color(1, 0.965, 0.969, 1)
+shader_parameter/check_color = Color(0.5502735, 0.7674699, 0.93527883, 1)
+shader_parameter/square_size = 0.04
 
 [node name="ArtSandbox" type="Node3D" unique_id=1716778543]
 
@@ -78,7 +86,7 @@ scene_properties_keys = PackedStringArray()
 [node name="steamer_basket" parent="." unique_id=1681945089 instance=ExtResource("12_rwqwi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4981563, 0.9449402, -0.23964155)
 
-[node name="steamer_lid" parent="." unique_id=1591740668 instance=ExtResource("13_8hf5y")]
+[node name="steamer_lid" parent="." unique_id=1591740668 instance_placeholder="res://assets/models/steamer_lid.tscn"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5992162, 1.0090407, -0.2973414)
 
 [node name="siomai" parent="." unique_id=445120391 instance=ExtResource("14_mcwbp")]
@@ -110,3 +118,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4583352, 0.75, 0.20379782)
 
 [node name="toyo_dish" parent="." unique_id=576981750 instance=ExtResource("20_l46fr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39137167, 0.75, 0.21544732)
+
+[node name="tablecloth" parent="." unique_id=1772180598 instance=ExtResource("20_8hf5y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+
+[node name="tablecloth" parent="tablecloth/tablecloth2" parent_id_path=PackedInt32Array(1772180598, 199959146) index="0" unique_id=1665485174]
+surface_material_override/0 = SubResource("ShaderMaterial_1pxxl")
+
+[editable path="tablecloth"]
+[editable path="tablecloth/tablecloth2"]
