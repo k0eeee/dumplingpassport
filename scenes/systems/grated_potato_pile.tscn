@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://systems/filling/flour_pile.gd" id="1_pile"]
+[ext_resource type="PackedScene" uid="uid://dnms7vx7chyu1" path="res://assets/models/grated_potato.tscn" id="2_potato"]
+
+[node name="GratedPotatoPile" type="Node3D"]
+script = ExtResource("1_pile")
+
+[node name="Model" parent="." instance=ExtResource("2_potato")]

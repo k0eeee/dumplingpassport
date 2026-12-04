@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://systems/cooking/cookable.gd" id="1_cookable"]
+[ext_resource type="PackedScene" uid="uid://dsq8exrb3gks" path="res://assets/models/cepelinai.tscn" id="2_cepelinai"]
+[ext_resource type="PackedScene" uid="uid://3x5ojr62bbtn" path="res://assets/models/cepelinai_broken.tscn" id="3_broken"]
+
+[node name="CookableCepelinai" type="Node3D"]
+script = ExtResource("1_cookable")
+burst_scene = ExtResource("3_broken")
+
+[node name="Model" parent="." instance=ExtResource("2_cepelinai")]

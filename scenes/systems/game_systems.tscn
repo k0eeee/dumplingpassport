@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://systems/recipe/recipe_manager.gd" id="1_manager"]
+[ext_resource type="Script" path="res://systems/recipe/recipe_scorer.gd" id="2_scorer"]
+[ext_resource type="Script" path="res://systems/recipe/recipe_presenter.gd" id="3_presenter"]
+[ext_resource type="Script" path="res://systems/effects/effect_spawner.gd" id="4_effects"]
+[ext_resource type="Resource" path="res://data/recipes/pierogi_ruskie.tres" id="5_recipe"]
+[ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="6_panel"]
+[ext_resource type="PackedScene" uid="uid://bd67hscmdigj1" path="res://scenes/ui/hint_bubble.tscn" id="7_hint"]
+[ext_resource type="PackedScene" uid="uid://coa8h3q66ij7s" path="res://scenes/ui/culture_card.tscn" id="8_culture"]
+[ext_resource type="PackedScene" uid="uid://c57csnxny1wj" path="res://scenes/ui/result_card.tscn" id="9_result"]
+[ext_resource type="PackedScene" uid="uid://b5ghlc4i5hher" path="res://scenes/ui/passport_page.tscn" id="10_passport"]
+
+[node name="GameSystems" type="Node3D"]
+
+[node name="RecipeManager" type="Node" parent="."]
+script = ExtResource("1_manager")
+recipe = ExtResource("5_recipe")
+auto_start = true
+
+[node name="RecipeScorer" type="Node" parent="."]
+script = ExtResource("2_scorer")
+manager_path = NodePath("../RecipeManager")
+
+[node name="RecipePresenter" type="Node" parent="."]
+script = ExtResource("3_presenter")
+manager_path = NodePath("../RecipeManager")
+scorer_path = NodePath("../RecipeScorer")
+hint_bubble_path = NodePath("../HintPanel")
+culture_card_path = NodePath("../CulturePanel")
+result_card_path = NodePath("../ResultPanel")
+passport_page_path = NodePath("../PassportPanel")
+
+[node name="EffectSpawner" type="Node3D" parent="."]
+script = ExtResource("4_effects")
+manager_path = NodePath("../RecipeManager")
+
+[node name="HintPanel" parent="." instance=ExtResource("6_panel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -1)
+screen_size = Vector2(0.5, 0.125)
+scene = ExtResource("7_hint")
+viewport_size = Vector2(640, 160)
+transparent = 1
+
+[node name="CulturePanel" parent="." instance=ExtResource("6_panel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 1.05, -0.95)
+screen_size = Vector2(0.4, 0.1875)
+scene = ExtResource("8_culture")
+viewport_size = Vector2(640, 300)
+transparent = 1
+
+[node name="ResultPanel" parent="." instance=ExtResource("6_panel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.9)
+screen_size = Vector2(0.45, 0.2625)
+scene = ExtResource("9_result")
+viewport_size = Vector2(720, 420)
+transparent = 1
+
+[node name="PassportPanel" parent="." instance=ExtResource("6_panel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.05, -0.95)
+screen_size = Vector2(0.5, 0.31)
+scene = ExtResource("10_passport")
+viewport_size = Vector2(1000, 620)
+transparent = 1
