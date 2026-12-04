@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cenw7r7s3s2qf"]
+
+[ext_resource type="Shader" uid="uid://clbid8tooy1nk" path="res://assets/shaders/grated_potato.gdshader" id="1_oudvd"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_oudvd")
+shader_parameter/shred_color = Color(0.957, 0.925, 0.824, 1)
+shader_parameter/gap_color = Color(0.824, 0.765, 0.627, 1)
+shader_parameter/shred_size = 0.008

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ceha4vg2ye0fn"]
+
+[ext_resource type="PackedScene" uid="uid://cuq1ct50bujy8" path="res://assets/models/potato.tscn" id="1_8igep"]
+[ext_resource type="Material" uid="uid://b21f33pfy3gls" path="res://assets/materials/peeled_potato.tres" id="2_cyq8e"]
+
+[node name="peeled_potato" type="Node3D" unique_id=1651928826]
+
+[node name="potato" parent="." unique_id=2146244192 instance=ExtResource("1_8igep")]
+
+[node name="potato" parent="potato/potato2" parent_id_path=PackedInt32Array(2146244192, 894993099) index="0" unique_id=1742621707]
+surface_material_override/0 = ExtResource("2_cyq8e")
+
+[editable path="potato"]
+[editable path="potato/potato2"]
