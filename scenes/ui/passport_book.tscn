@@ -1,0 +1,320 @@
+[gd_scene format=3 uid="uid://d3qdo1574lff3"]
+
+[ext_resource type="Script" uid="uid://qb1wi6cbo675" path="res://scenes/ui/passport_book.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://bh81qrx8gelry" path="res://assets/ui/fonts/Fredoka-SemiBold.ttf" id="2_fredoka"]
+[ext_resource type="PackedScene" uid="uid://b5ghlc4i5hher" path="res://scenes/ui/passport_page.tscn" id="3_page"]
+[ext_resource type="AudioStream" uid="uid://bbdyia3jfsrhn" path="res://assets/audio/ui_click.wav" id="4_click"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cover"]
+content_margin_left = 40.0
+content_margin_top = 40.0
+content_margin_right = 40.0
+content_margin_bottom = 40.0
+bg_color = Color(0.878, 0.263, 0.373, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_white_button"]
+content_margin_left = 40.0
+content_margin_top = 14.0
+content_margin_right = 40.0
+content_margin_bottom = 14.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_white_button_hover"]
+content_margin_left = 40.0
+content_margin_top = 14.0
+content_margin_right = 40.0
+content_margin_bottom = 14.0
+bg_color = Color(1, 0.902, 0.914, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_page"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 18.0
+content_margin_top = 18.0
+content_margin_right = 18.0
+content_margin_bottom = 18.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.957, 0.639, 0.698, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[node name="passport_book" type="PanelContainer" unique_id=684525463]
+custom_minimum_size = Vector2(1000, 780)
+offset_right = 1000.0
+offset_bottom = 780.0
+script = ExtResource("1_script")
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=1429356278]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Cover" type="PanelContainer" parent="VBox" unique_id=1133549534]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_cover")
+
+[node name="CoverVBox" type="VBoxContainer" parent="VBox/Cover" unique_id=1082316026]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Tagline" type="Label" parent="VBox/Cover/CoverVBox" unique_id=1605086999]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.902, 0.914, 1)
+theme_override_font_sizes/font_size = 26
+text = "A COZY VR COOKING GAME"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="VBox/Cover/CoverVBox" unique_id=390628801]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_fredoka")
+theme_override_font_sizes/font_size = 110
+text = "Dumpling
+Passport"
+horizontal_alignment = 1
+
+[node name="Countries" type="Label" parent="VBox/Cover/CoverVBox" unique_id=688163226]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.902, 0.914, 1)
+text = "Poland  ·  Lithuania  ·  Philippines"
+horizontal_alignment = 1
+
+[node name="OpenButton" type="Button" parent="VBox/Cover/CoverVBox" unique_id=753416095]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.878, 0.263, 0.373, 1)
+theme_override_colors/font_pressed_color = Color(0.851, 0.231, 0.341, 1)
+theme_override_colors/font_hover_color = Color(0.878, 0.263, 0.373, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_white_button")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_white_button_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_white_button_hover")
+text = "Open my passport"
+
+[node name="StampsPage" type="VBoxContainer" parent="VBox" unique_id=420254285]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="PassportPage" parent="VBox/StampsPage" unique_id=1180763899 instance=ExtResource("3_page")]
+custom_minimum_size = Vector2(0, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_page")
+
+[node name="StarRows" type="HBoxContainer" parent="VBox/StampsPage" unique_id=1625175238]
+layout_mode = 2
+theme_override_constants/separation = 48
+alignment = 1
+
+[node name="VisitRow" type="HBoxContainer" parent="VBox/StampsPage" unique_id=319692572]
+layout_mode = 2
+theme_override_constants/separation = 48
+alignment = 1
+
+[node name="VisitPoland" type="Button" parent="VBox/StampsPage/VisitRow" unique_id=268672428]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+text = "Visit"
+
+[node name="VisitLithuania" type="Button" parent="VBox/StampsPage/VisitRow" unique_id=1944234663]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+text = "Visit"
+
+[node name="VisitPhilippines" type="Button" parent="VBox/StampsPage/VisitRow" unique_id=1938748218]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+text = "Visit"
+
+[node name="CulturePage" type="VBoxContainer" parent="VBox" unique_id=357401837]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Title" type="Label" parent="VBox/CulturePage" unique_id=1675811715]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.878, 0.263, 0.373, 1)
+theme_override_fonts/font = ExtResource("2_fredoka")
+theme_override_font_sizes/font_size = 56
+text = "My Culture Cards"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="VBox/CulturePage" unique_id=1231642980]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Finish a dish to unlock its card."
+horizontal_alignment = 1
+
+[node name="Cards" type="HBoxContainer" parent="VBox/CulturePage" unique_id=41152566]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="CardPoland" type="PanelContainer" parent="VBox/CulturePage/Cards" unique_id=551563355]
+custom_minimum_size = Vector2(290, 440)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="VBox/CulturePage/Cards/CardPoland" unique_id=327375542]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Country" type="Label" parent="VBox/CulturePage/Cards/CardPoland/VBox" unique_id=597122826]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "POLSKA"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="VBox/CulturePage/Cards/CardPoland/VBox" unique_id=390108967]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fredoka")
+theme_override_font_sizes/font_size = 36
+text = "Pierogi"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="VBox/CulturePage/Cards/CardPoland/VBox" unique_id=1949211388]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 21
+text = "On Wigilia (Christmas Eve), Polish families share a meatless dinner of twelve dishes – and pierogi are always on the table. \"Ruskie\" doesn't mean Russian: it comes from Ruś Czerwona, an old region now in Poland and Ukraine."
+autowrap_mode = 3
+
+[node name="Word" type="Label" parent="VBox/CulturePage/Cards/CardPoland/VBox" unique_id=899924910]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.788, 0.541, 0.071, 1)
+theme_override_font_sizes/font_size = 22
+text = "smacznego! = enjoy your meal!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CardLithuania" type="PanelContainer" parent="VBox/CulturePage/Cards" unique_id=1581059050]
+custom_minimum_size = Vector2(290, 440)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="VBox/CulturePage/Cards/CardLithuania" unique_id=1345601875]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Country" type="Label" parent="VBox/CulturePage/Cards/CardLithuania/VBox" unique_id=1745148266]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "LIETUVA"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="VBox/CulturePage/Cards/CardLithuania/VBox" unique_id=963454064]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fredoka")
+theme_override_font_sizes/font_size = 36
+text = "Cepelinai"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="VBox/CulturePage/Cards/CardLithuania/VBox" unique_id=263155440]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 21
+text = "Cepelinai are Lithuania's national dish. They're named after the zeppelin airships because of their shape – their older name is didžkukuliai, meaning \"big dumplings\"."
+autowrap_mode = 3
+
+[node name="Word" type="Label" parent="VBox/CulturePage/Cards/CardLithuania/VBox" unique_id=1408519711]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.788, 0.541, 0.071, 1)
+theme_override_font_sizes/font_size = 22
+text = "skanaus! = enjoy your meal!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CardPhilippines" type="PanelContainer" parent="VBox/CulturePage/Cards" unique_id=2040619872]
+custom_minimum_size = Vector2(290, 440)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="VBox/CulturePage/Cards/CardPhilippines" unique_id=1744652448]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Country" type="Label" parent="VBox/CulturePage/Cards/CardPhilippines/VBox" unique_id=1921821182]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "PILIPINAS"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="VBox/CulturePage/Cards/CardPhilippines/VBox" unique_id=1406388215]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fredoka")
+theme_override_font_sizes/font_size = 36
+text = "Siomai"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="VBox/CulturePage/Cards/CardPhilippines/VBox" unique_id=2121280314]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 21
+text = "Siomai came to the Philippines with Chinese cooks, from the dumplings known as shumai. Today it's a favourite street food – often eaten as \"siomai rice\" with toyo, kalamansi and chili garlic."
+autowrap_mode = 3
+
+[node name="Word" type="Label" parent="VBox/CulturePage/Cards/CardPhilippines/VBox" unique_id=548466194]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.788, 0.541, 0.071, 1)
+theme_override_font_sizes/font_size = 22
+text = "kain na! = let's eat!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Nav" type="HBoxContainer" parent="VBox" unique_id=534629362]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BackButton" type="Button" parent="VBox/Nav" unique_id=158112852]
+layout_mode = 2
+text = "Back"
+
+[node name="PageLabel" type="Label" parent="VBox/Nav" unique_id=840294605]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Page 1 of 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HintsToggle" type="CheckButton" parent="VBox/Nav" unique_id=1980820558]
+layout_mode = 2
+button_pressed = true
+text = "Hints"
+
+[node name="NextButton" type="Button" parent="VBox/Nav" unique_id=2003718253]
+layout_mode = 2
+text = "Next"
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=1859544217]
+stream = ExtResource("4_click")
+bus = &"SFX"
