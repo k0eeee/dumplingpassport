@@ -122,6 +122,14 @@ custom_minimum_size = Vector2(0, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_page")
 
+[node name="AllStampsBanner" type="Label" parent="VBox/StampsPage" unique_id=1817311188]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8784314, 0.2627451, 0.37254903, 1)
+theme_override_fonts/font = ExtResource("2_fredoka")
+theme_override_font_sizes/font_size = 34
+text = "You've cooked your way around the world! 🌍"
+horizontal_alignment = 1
+
 [node name="StarRows" type="HBoxContainer" parent="VBox/StampsPage" unique_id=1625175238]
 layout_mode = 2
 theme_override_constants/separation = 48

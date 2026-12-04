@@ -48,6 +48,7 @@ const LAST_PAGE := 2
 
 var _page: int = 0
 var _card_texts: Array[String] = []
+var _celebrated: bool = false
 
 
 func _ready() -> void:
@@ -90,6 +91,26 @@ func refresh() -> void:
 			stars = passport.call("get_stars", recipe_ids[i])
 		_set_stars(i, stars)
 		_set_card_unlocked(i, stars > 0)
+	_update_banner(passport)
+
+
+## Shows the "all stamps" banner once every country has a stamp, with a little pop
+## the first time it appears.
+func _update_banner(passport: Node) -> void:
+	var banner := get_node_or_null("VBox/StampsPage/AllStampsBanner") as Control
+	if banner == null:
+		return
+	var count: int = 0
+	if passport != null:
+		count = passport.call("stamp_count")
+	var all_stamps := count >= recipe_ids.size()
+	banner.visible = all_stamps
+	if all_stamps and not _celebrated and is_inside_tree():
+		_celebrated = true
+		banner.pivot_offset = banner.size / 2
+		banner.scale = Vector2(0.6, 0.6)
+		create_tween().tween_property(banner, "scale", Vector2.ONE, 0.35) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func _build_star_rows() -> void:

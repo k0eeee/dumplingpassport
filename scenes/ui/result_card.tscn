@@ -32,3 +32,7 @@ autowrap_mode = 3
 [node name="NextButton" type="Button" parent="VBox" unique_id=949971667]
 layout_mode = 2
 text = "Next"
+
+[node name="AgainButton" type="Button" parent="VBox" unique_id=1154388943]
+layout_mode = 2
+text = "Cook again"

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://8er8sd8q0dkp"]
+
+[ext_resource type="Theme" uid="uid://bcccvljl5bma1" path="res://assets/ui/dumpling_theme.tres" id="1_45d2a"]
+[ext_resource type="FontFile" uid="uid://bh81qrx8gelry" path="res://assets/ui/fonts/Fredoka-SemiBold.ttf" id="2_g54sw"]
+
+[node name="timer_badge" type="PanelContainer" unique_id=889644695]
+offset_right = 224.0
+offset_bottom = 134.0
+theme = ExtResource("1_45d2a")
+
+[node name="Time" type="Label" parent="." unique_id=2085516336]
+custom_minimum_size = Vector2(160, 70)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_g54sw")
+theme_override_font_sizes/font_size = 40
+text = "0:00"
+horizontal_alignment = 1
