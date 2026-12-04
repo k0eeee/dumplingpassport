@@ -21,6 +21,7 @@ signal result_ready(result: RecipeResult)
 	"burst": 30,
 	"overcooked": 25,
 	"undercooked": 25,
+	"not_squeezed": 25,
 }
 ## Most points the time penalty can take off. Reached when taking twice par_time.
 @export var max_time_penalty: int = 20

@@ -11,3 +11,10 @@ extends Resource
 
 ## Hint the guide character shows in learn mode. Hidden in challenge mode.
 @export_multiline var hint: String = ""
+
+@export_group("Culture card")
+## If set, a culture card with this title pops up when the step is completed.
+@export var culture_title: String = ""
+@export_multiline var culture_body: String = ""
+## A word to learn, e.g. "ser = cheese".
+@export var culture_word: String = ""

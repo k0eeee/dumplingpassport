@@ -1,7 +1,8 @@
 class_name Recipe
 extends Resource
-## A whole recipe as data: an ordered list of steps plus a few scoring settings.
+## A whole recipe as data: an ordered list of steps plus its feedback texts.
 ## Save one as a .tres file (see data/recipes/) and give it to a RecipeManager.
+## The texts come from content/<country>.md.
 
 ## Unique recipe id. The passport stores stamps under this id, e.g. &"pierogi_ruskie".
 @export var id: StringName = &""
@@ -13,6 +14,14 @@ extends Resource
 @export var par_time: float = 240.0
 
 @export var steps: Array[RecipeStep] = []
+
+@export_group("Feedback")
+## What the guide says after a mistake. Keys are the mistake names passed to
+## RecipeManager.report_mistake() (for example "burst"), values are the message.
+@export var mistake_messages: Dictionary = {}
+@export_multiline var tip_three_stars: String = ""
+@export_multiline var tip_two_stars: String = ""
+@export_multiline var tip_one_star: String = ""
 
 
 func step_count() -> int:
@@ -32,3 +41,18 @@ func find_step_index(step_id: StringName) -> int:
 		if steps[i] != null and steps[i].id == step_id:
 			return i
 	return -1
+
+
+## The guide's message for a mistake, or "" if the recipe has none for it.
+func get_mistake_message(reason: StringName) -> String:
+	return String(mistake_messages.get(String(reason), ""))
+
+
+## The result card tip for a star rating (1 to 3).
+func get_tip(stars: int) -> String:
+	match stars:
+		3:
+			return tip_three_stars
+		2:
+			return tip_two_stars
+	return tip_one_star
