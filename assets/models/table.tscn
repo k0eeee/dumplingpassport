@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://1xpprl4gtpdi"]
+
+[ext_resource type="PackedScene" uid="uid://qekeoolr4juu" path="res://assets/models/table.glb" id="1_uufhl"]
+[ext_resource type="Material" uid="uid://rfh7sawuyml6" path="res://assets/materials/table_wood.tres" id="2_8cndq"]
+
+[node name="table" type="Node3D" unique_id=1486490432]
+
+[node name="table2" parent="." unique_id=1267113626 instance=ExtResource("1_uufhl")]
+
+[node name="table" parent="table2" index="0" unique_id=696529737]
+surface_material_override/0 = ExtResource("2_8cndq")
+surface_material_override/1 = ExtResource("2_8cndq")
+
+[editable path="table2"]

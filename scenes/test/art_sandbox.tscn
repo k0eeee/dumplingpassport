@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dfwvc874uexjc"]
 
 [ext_resource type="PackedScene" uid="uid://70qflbflyaev" path="res://assets/models/pierogi.tscn" id="1_2ujgw"]
+[ext_resource type="PackedScene" uid="uid://1xpprl4gtpdi" path="res://assets/models/table.tscn" id="1_at7n0"]
 [ext_resource type="PackedScene" uid="uid://cuak8732kd3er" path="res://assets/models/doughball.tscn" id="2_bykxv"]
 [ext_resource type="PackedScene" uid="uid://6x52c1rlb6iw" path="res://assets/models/burst_pierogi.tscn" id="2_lvhr7"]
 [ext_resource type="PackedScene" uid="uid://b65bxlxcepjxs" path="res://assets/models/pot.tscn" id="3_pqb3d"]
@@ -31,10 +32,9 @@ sky_material = SubResource("ProceduralSkyMaterial_y434a")
 background_mode = 2
 sky = SubResource("Sky_n0vi3")
 
-[sub_resource type="BoxMesh" id="BoxMesh_toh0m"]
-size = Vector3(1.4, 0.75, 0.8)
-
 [node name="ArtSandbox" type="Node3D" unique_id=1716778543]
+
+[node name="table" parent="." unique_id=1486490432 instance=ExtResource("1_at7n0")]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=325039943]
 transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
@@ -44,10 +44,6 @@ environment = SubResource("Environment_toh0m")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=311421904]
 transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 1.2, 0.5)
-
-[node name="table" type="MeshInstance3D" parent="." unique_id=1022705235]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04377091, 0.3637275, 0.029695839)
-mesh = SubResource("BoxMesh_toh0m")
 
 [node name="pierogi" parent="." unique_id=319765386 instance=ExtResource("1_2ujgw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36519435, 0.75, -0.15800756)
