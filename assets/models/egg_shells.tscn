@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bor8qxckj3l8o"]
+
+[ext_resource type="PackedScene" uid="uid://61cx0rmdmq1m" path="res://assets/models/egg_shells.glb" id="1_ppt47"]
+[ext_resource type="Material" uid="uid://bjgd31kxlg7pi" path="res://assets/materials/egg.tres" id="2_od4dp"]
+
+[node name="egg_shells" type="Node3D" unique_id=17344946]
+
+[node name="egg_shells2" parent="." unique_id=231937194 instance=ExtResource("1_ppt47")]
+
+[node name="egg_shells" parent="egg_shells2" index="0" unique_id=1477036926]
+surface_material_override/0 = ExtResource("2_od4dp")
+
+[editable path="egg_shells2"]

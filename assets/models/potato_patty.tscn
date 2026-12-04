@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b6scl1y8q7tax"]
+
+[ext_resource type="PackedScene" uid="uid://bnbxrqpw7qdmj" path="res://assets/models/potato_dough.tscn" id="1_cjfmo"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_wuti7"]
+radius = 0.02
+height = 0.04
+
+[node name="potato_patty" type="Node3D" unique_id=1842669897]
+
+[node name="potato_dough" parent="." unique_id=1063720077 instance=ExtResource("1_cjfmo")]
+
+[node name="MeshInstance3D" parent="potato_dough/doughball" parent_id_path=PackedInt32Array(1063720077, 1259317800) index="0" unique_id=2031958670]
+transform = Transform3D(1.3, 0, 0, 0, 0.35, 0, 0, 0, 1.3, 0, 0.007100006, 0)
+mesh = SubResource("SphereMesh_wuti7")
+
+[editable path="potato_dough"]
+[editable path="potato_dough/doughball"]

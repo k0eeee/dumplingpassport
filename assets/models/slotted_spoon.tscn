@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cc51oncx6jrp5"]
+
+[ext_resource type="PackedScene" uid="uid://c8kxtpto7lwpv" path="res://assets/models/slotted_spoon.glb" id="1_sxmv6"]
+[ext_resource type="Shader" uid="uid://c78to1ddb3bor" path="res://assets/shaders/skimmer_holes.gdshader" id="2_6io6v"]
+[ext_resource type="Material" uid="uid://c7fl1lnrvnu4x" path="res://assets/materials/steel.tres" id="3_0dtc4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hlofo"]
+render_priority = 0
+shader = ExtResource("2_6io6v")
+shader_parameter/steel_color = Color(0.86, 0.85, 0.88, 1)
+shader_parameter/hole_color = Color(0.16, 0.15, 0.18, 1)
+shader_parameter/hole_spacing = 0.009
+shader_parameter/hole_size = 0.25
+
+[node name="slotted_spoon" type="Node3D" unique_id=206104056]
+
+[node name="slotted_spoon2" parent="." unique_id=491402802 instance=ExtResource("1_sxmv6")]
+
+[node name="slotted_spoon" parent="slotted_spoon2" index="0" unique_id=1665091740]
+surface_material_override/0 = SubResource("ShaderMaterial_hlofo")
+surface_material_override/1 = ExtResource("3_0dtc4")
+
+[editable path="slotted_spoon2"]

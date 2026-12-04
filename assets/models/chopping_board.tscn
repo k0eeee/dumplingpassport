@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://tqw52j86rvr2"]
+
+[ext_resource type="PackedScene" uid="uid://bbjsmhbfhlisr" path="res://assets/models/chopping_board.glb" id="1_olug5"]
+[ext_resource type="Material" uid="uid://d1e7ywkqgw3sx" path="res://assets/materials/bamboo_band.tres" id="2_dnoef"]
+
+[node name="chopping_board" type="Node3D" unique_id=1083050705]
+
+[node name="chopping_board2" parent="." unique_id=1992133098 instance=ExtResource("1_olug5")]
+
+[node name="chopping_board" parent="chopping_board2" index="0" unique_id=1617993039]
+surface_material_override/0 = ExtResource("2_dnoef")
+
+[editable path="chopping_board2"]

@@ -154,7 +154,7 @@ scene_properties_keys = PackedStringArray()
 [node name="tablecloth" parent="." unique_id=1772180598 instance=ExtResource("23_7alcq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 
-[node name="tablecloth" parent="tablecloth/tablecloth2" parent_id_path=PackedInt32Array(1772180598, 199959146) index="0" unique_id=1665485174]
+[node name="tablecloth" parent="tablecloth/tablecloth2" parent_id_path=PackedInt32Array(1772180598, 199959146) index="0" unique_id=2071838401]
 surface_material_override/0 = SubResource("ShaderMaterial_j73mr")
 
 [editable path="tablecloth"]

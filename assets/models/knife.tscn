@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dihb68aegjxeg"]
+
+[ext_resource type="PackedScene" uid="uid://b38sl7up8jmm3" path="res://assets/models/knife.glb" id="1_22ejq"]
+[ext_resource type="Material" uid="uid://c7fl1lnrvnu4x" path="res://assets/materials/steel.tres" id="2_mxaax"]
+[ext_resource type="Material" uid="uid://clfsn0rnsdruq" path="res://assets/materials/wood.tres" id="3_jiief"]
+
+[node name="knife" type="Node3D" unique_id=826559864]
+
+[node name="knife2" parent="." unique_id=1360955490 instance=ExtResource("1_22ejq")]
+
+[node name="knife" parent="knife2" index="0" unique_id=1748751542]
+surface_material_override/0 = ExtResource("2_mxaax")
+surface_material_override/1 = ExtResource("3_jiief")
+
+[editable path="knife2"]

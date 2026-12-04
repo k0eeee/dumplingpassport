@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b6s0qflvsgveg"]
+
+[ext_resource type="PackedScene" uid="uid://duafah057dmxl" path="res://assets/models/peeler.glb" id="1_n41nr"]
+[ext_resource type="Material" uid="uid://dxmdm7r67bcqp" path="res://assets/materials/burner.tres" id="2_7171t"]
+[ext_resource type="Material" uid="uid://c7fl1lnrvnu4x" path="res://assets/materials/steel.tres" id="3_7suas"]
+
+[node name="peeler" type="Node3D" unique_id=2071464254]
+
+[node name="peeler2" parent="." unique_id=1336390195 instance=ExtResource("1_n41nr")]
+
+[node name="peeler" parent="peeler2" index="0" unique_id=1752884811]
+surface_material_override/0 = ExtResource("2_7171t")
+surface_material_override/1 = ExtResource("3_7suas")
+
+[editable path="peeler2"]
