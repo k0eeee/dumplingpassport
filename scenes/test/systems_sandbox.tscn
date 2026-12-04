@@ -3,11 +3,18 @@
 [ext_resource type="Script" path="res://scenes/test/systems_sandbox.gd" id="1_sandbox"]
 [ext_resource type="Script" path="res://systems/recipe/recipe_manager.gd" id="2_manager"]
 [ext_resource type="Script" path="res://systems/recipe/recipe_scorer.gd" id="3_scorer"]
-[ext_resource type="Resource" path="res://data/recipes/pierogi_ruskie.tres" id="4_recipe"]
-[ext_resource type="PackedScene" path="res://scenes/systems/cooking_pot.tscn" id="5_pot"]
-[ext_resource type="PackedScene" path="res://scenes/systems/scoopable_bowl.tscn" id="6_bowl"]
-[ext_resource type="PackedScene" path="res://scenes/systems/filling_spoon.tscn" id="7_spoon"]
-[ext_resource type="PackedScene" uid="uid://cttj64c6abopq" path="res://assets/models/dough_sheet.tscn" id="8_dough"]
+[ext_resource type="Script" path="res://systems/recipe/recipe_presenter.gd" id="4_presenter"]
+[ext_resource type="Script" path="res://systems/effects/effect_spawner.gd" id="5_effects"]
+[ext_resource type="PackedScene" path="res://scenes/systems/cooking_pot.tscn" id="6_pot"]
+[ext_resource type="PackedScene" path="res://scenes/systems/scoopable_bowl.tscn" id="7_bowl"]
+[ext_resource type="PackedScene" path="res://scenes/systems/filling_spoon.tscn" id="8_spoon"]
+[ext_resource type="PackedScene" path="res://scenes/systems/flour_pile.tscn" id="9_flour"]
+[ext_resource type="PackedScene" uid="uid://cttj64c6abopq" path="res://assets/models/dough_sheet.tscn" id="10_dough"]
+[ext_resource type="PackedScene" uid="uid://bd67hscmdigj1" path="res://scenes/ui/hint_bubble.tscn" id="11_hint"]
+[ext_resource type="PackedScene" uid="uid://coa8h3q66ij7s" path="res://scenes/ui/culture_card.tscn" id="12_culture"]
+[ext_resource type="PackedScene" uid="uid://c57csnxny1wj" path="res://scenes/ui/result_card.tscn" id="13_result"]
+[ext_resource type="PackedScene" uid="uid://b5ghlc4i5hher" path="res://scenes/ui/passport_page.tscn" id="14_passport"]
+[ext_resource type="Resource" path="res://data/recipes/pierogi_ruskie.tres" id="15_recipe"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
 
@@ -39,22 +46,38 @@ mesh = SubResource("BoxMesh_table")
 
 [node name="RecipeManager" type="Node" parent="."]
 script = ExtResource("2_manager")
-recipe = ExtResource("4_recipe")
+recipe = ExtResource("15_recipe")
 
 [node name="RecipeScorer" type="Node" parent="."]
 script = ExtResource("3_scorer")
 manager = NodePath("../RecipeManager")
 
-[node name="CookingPot" parent="." instance=ExtResource("5_pot")]
+[node name="RecipePresenter" type="Node" parent="."]
+script = ExtResource("4_presenter")
+manager = NodePath("../RecipeManager")
+scorer = NodePath("../RecipeScorer")
+hint_bubble = NodePath("../UiLayer/Ui/HintBubble")
+culture_card = NodePath("../UiLayer/Ui/CultureCard")
+result_card = NodePath("../UiLayer/Ui/ResultCard")
+passport_page = NodePath("../UiLayer/Ui/PassportPage")
+
+[node name="EffectSpawner" type="Node3D" parent="."]
+script = ExtResource("5_effects")
+manager = NodePath("../RecipeManager")
+
+[node name="CookingPot" parent="." instance=ExtResource("6_pot")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.75, -0.15)
 
-[node name="ScoopableBowl" parent="." instance=ExtResource("6_bowl")]
+[node name="ScoopableBowl" parent="." instance=ExtResource("7_bowl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.75, -0.15)
 
-[node name="FillingSpoon" parent="." instance=ExtResource("7_spoon")]
+[node name="FillingSpoon" parent="." instance=ExtResource("8_spoon")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.75, 0)
 
-[node name="DoughSheet" parent="." instance=ExtResource("8_dough")]
+[node name="FlourPile" parent="." instance=ExtResource("9_flour")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.75, 0.12)
+
+[node name="DoughSheet" parent="." instance=ExtResource("10_dough")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.75, -0.05)
 
 [node name="Hud" type="CanvasLayer" parent="."]
@@ -64,3 +87,25 @@ offset_left = 16.0
 offset_top = 16.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 14
+
+[node name="UiLayer" type="CanvasLayer" parent="."]
+
+[node name="Ui" type="Control" parent="UiLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="HintBubble" parent="UiLayer/Ui" instance=ExtResource("11_hint")]
+layout_mode = 0
+
+[node name="CultureCard" parent="UiLayer/Ui" instance=ExtResource("12_culture")]
+layout_mode = 0
+
+[node name="ResultCard" parent="UiLayer/Ui" instance=ExtResource("13_result")]
+layout_mode = 0
+
+[node name="PassportPage" parent="UiLayer/Ui" instance=ExtResource("14_passport")]
+layout_mode = 0

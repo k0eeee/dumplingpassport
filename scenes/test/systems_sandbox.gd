@@ -2,31 +2,47 @@ extends Node3D
 ## Keyboard test bench for the game systems. No headset needed: open this scene and press F6.
 ##
 ##   SPACE  finish the current recipe step      M  report a mistake
-##   R      restart recipe + new pierogi        S  seal / unseal the pierogi
-##   C      put the pierogi in / out of the pot H  heat the pot on / off
-##   UP     more water                          DOWN  less water
+##   R      restart recipe + new dumpling       L  switch Polish / Lithuanian recipe
+##   S      seal / unseal the dumpling          C  put the dumpling in / out of the pot
+##   H      heat the pot on / off               UP / DOWN  more / less water
 ##   Q      scoop filling with the spoon        T  tip the spoon onto the dough
-##   B      refill the bowl                     X  wipe the passport
+##   B      refill the bowl                     F  use flour (puff + pile shrinks)
+##   V      sparkle by hand                     G  hints on / off (challenge mode)
+##   P      show / hide the passport page       X  wipe the passport
 ##
-## Try: press S so the pierogi is sealed, C to drop it in, wait for it to turn golden
-## (the "boil" step completes by itself), C to take it out, then walk through the rest
-## with SPACE. Leave it unsealed to see it burst, or leave it in too long to burn it.
+## Try: press S so the dumpling is sealed, C to drop it in, wait for it to turn golden
+## (the cooking step completes by itself), C to take it out, then finish the rest with
+## SPACE. Leave it unsealed to see it burst, or leave it in too long to burn it.
 
+const RECIPE_PATHS: Array[String] = [
+	"res://data/recipes/pierogi_ruskie.tres",
+	"res://data/recipes/cepelinai.tres",
+]
 const PIEROGI_SCENE := preload("res://scenes/systems/cookable_pierogi.tscn")
 const PIEROGI_REST_POSITION := Vector3(0.1, 0.75, 0.0)
-const MISTAKE_REASON := &"dough_too_dry"
+const COOKING_STEPS: Array[StringName] = [&"boil", &"simmer"]
+const UI_COLUMN_X := 560.0
 
+var _recipes: Array[Recipe] = []
+var _recipe_index: int = 0
 var _pierogi: Cookable
 var _in_pot: bool = false
 var _last_result: RecipeResult
 
 @onready var _manager: RecipeManager = $RecipeManager
 @onready var _scorer: RecipeScorer = $RecipeScorer
+@onready var _presenter: RecipePresenter = $RecipePresenter
+@onready var _effects: EffectSpawner = $EffectSpawner
 @onready var _pot: CookingPot = $CookingPot
 @onready var _bowl: FillingBowl = $ScoopableBowl
 @onready var _spoon: FillingSpoon = $FillingSpoon
+@onready var _flour: FlourPile = $FlourPile
 @onready var _dough: Node3D = $DoughSheet
 @onready var _label: Label = $Hud/Label
+@onready var _hint_bubble: Control = $UiLayer/Ui/HintBubble
+@onready var _culture_card: Control = $UiLayer/Ui/CultureCard
+@onready var _result_card: Control = $UiLayer/Ui/ResultCard
+@onready var _passport_page: Control = $UiLayer/Ui/PassportPage
 
 
 func _ready() -> void:
@@ -34,7 +50,11 @@ func _ready() -> void:
 	PassportData.persist = false
 	PassportData.reset()
 
+	for path in RECIPE_PATHS:
+		_recipes.append(load(path) as Recipe)
+
 	_scorer.result_ready.connect(_on_result_ready)
+	_layout_ui()
 	_restart()
 
 
@@ -50,8 +70,11 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_SPACE:
 			_complete_current_step()
 		KEY_M:
-			_manager.report_mistake(MISTAKE_REASON)
+			_report_example_mistake()
 		KEY_R:
+			_restart()
+		KEY_L:
+			_recipe_index = (_recipe_index + 1) % _recipes.size()
 			_restart()
 		KEY_S:
 			_pierogi.sealed = not _pierogi.sealed
@@ -69,6 +92,16 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			_tip_spoon()
 		KEY_B:
 			_bowl.refill()
+			_flour.refill()
+		KEY_F:
+			_use_flour()
+		KEY_V:
+			_effects.sparkle_at(PIEROGI_REST_POSITION)
+		KEY_G:
+			_presenter.hints_enabled = not _presenter.hints_enabled
+			_restart()
+		KEY_P:
+			_passport_page.visible = not _passport_page.visible
 		KEY_X:
 			PassportData.reset()
 
@@ -76,7 +109,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func _restart() -> void:
 	_last_result = null
 	_spawn_pierogi()
-	_manager.start()
+	_manager.start(_recipes[_recipe_index])
 
 
 func _spawn_pierogi() -> void:
@@ -90,6 +123,7 @@ func _spawn_pierogi() -> void:
 	_pierogi.position = PIEROGI_REST_POSITION
 	_pierogi.burst.connect(_on_pierogi_burst)
 	_pierogi.cook_state_changed.connect(_on_pierogi_cook_state_changed)
+	_effects.step_anchor = _pierogi
 
 
 func _toggle_pierogi_in_pot() -> void:
@@ -106,7 +140,7 @@ func _complete_current_step() -> void:
 	var step := _manager.current_step()
 	if step == null:
 		return
-	# Serving hands over the finished dish, so a raw or burnt pierogi costs points.
+	# Serving hands over the finished dish, so a raw or burnt dumpling costs points.
 	if step.id == &"serve":
 		var reason := _pierogi.get_cook_mistake()
 		if reason != &"":
@@ -114,9 +148,21 @@ func _complete_current_step() -> void:
 	_manager.complete_step(step.id)
 
 
+func _report_example_mistake() -> void:
+	if _recipes[_recipe_index].id == &"cepelinai":
+		_manager.report_mistake(&"not_squeezed")
+	else:
+		_manager.report_mistake(&"dough_too_thick")
+
+
 func _tip_spoon() -> void:
 	var jitter := Vector3(randf_range(-0.04, 0.04), 0.004, randf_range(-0.04, 0.04))
 	_spoon.tip_onto(_dough, _dough.global_position + jitter)
+
+
+func _use_flour() -> void:
+	if _flour.take_portion():
+		_effects.flour_puff_at(_dough.global_position + Vector3(0.0, 0.01, 0.0))
 
 
 func _on_pierogi_burst() -> void:
@@ -124,19 +170,35 @@ func _on_pierogi_burst() -> void:
 
 
 func _on_pierogi_cook_state_changed(state: Cookable.CookState) -> void:
-	# Ignored unless the current step really is "boil".
+	# Ignored unless the current step really is the cooking step.
 	if state == Cookable.CookState.COOKED:
-		_manager.complete_step(&"boil")
+		for step_id in COOKING_STEPS:
+			_manager.complete_step(step_id)
 
 
 func _on_result_ready(result: RecipeResult) -> void:
 	_last_result = result
 
 
+## Puts the UI scenes in a column on the right, away from the text on the left.
+func _layout_ui() -> void:
+	_hint_bubble.scale = Vector2.ONE * 0.8
+	_hint_bubble.position = Vector2(UI_COLUMN_X, 10.0)
+	_culture_card.scale = Vector2.ONE * 0.6
+	_culture_card.position = Vector2(UI_COLUMN_X, 150.0)
+	_result_card.scale = Vector2.ONE * 0.7
+	_result_card.position = Vector2(UI_COLUMN_X, 150.0)
+	_passport_page.scale = Vector2.ONE * 0.5
+	_passport_page.position = Vector2(UI_COLUMN_X, 330.0)
+	_passport_page.visible = false
+
+
 func _build_hud_text() -> String:
 	var recipe := _manager.recipe
 	var lines := PackedStringArray()
-	lines.append("%s   %.0fs" % [recipe.display_name, _manager.elapsed_seconds()])
+	lines.append("%s   %.0fs   hints %s" % [
+		recipe.display_name, _manager.elapsed_seconds(), _presenter.hints_enabled
+	])
 	for i in recipe.step_count():
 		var marker := "   "
 		if _manager.finished or i < _manager.current_index:
@@ -145,14 +207,9 @@ func _build_hud_text() -> String:
 			marker = " > "
 		lines.append("%s %s" % [marker, recipe.steps[i].title])
 
-	var step := _manager.current_step()
-	if step != null:
-		lines.append("")
-		lines.append("Hint: %s" % step.hint)
-
 	if is_instance_valid(_pierogi):
 		lines.append("")
-		lines.append("Pierogi: %s, cook_amount %.2f, sealed %s, burst %s, in pot %s" % [
+		lines.append("Dumpling: %s, cook_amount %.2f, sealed %s, burst %s, in pot %s" % [
 			Cookable.CookState.keys()[_pierogi.state],
 			_pierogi.cook_amount,
 			_pierogi.sealed,
@@ -162,18 +219,22 @@ func _build_hud_text() -> String:
 	lines.append("Pot: water %.2f, heated %s, boiling %s" % [
 		_pot.water_level, _pot.heated, _pot.is_boiling()
 	])
-	lines.append("Bowl: %.2f full   Spoon loaded: %s" % [_bowl.amount, _spoon.loaded])
+	lines.append("Bowl: %.2f   Flour: %.2f   Spoon loaded: %s" % [
+		_bowl.amount, _flour.amount, _spoon.loaded
+	])
 
 	lines.append("")
-	lines.append("Passport: %d stars for %s, %d stamp(s)" % [
+	lines.append("Passport: %d star(s) for %s, %d stamp(s)" % [
 		PassportData.get_stars(recipe.id), recipe.display_name, PassportData.stamp_count()
 	])
 	if _last_result != null:
-		lines.append("Result: score %d, %d star(s), new stamp %s, mistakes %s" % [
-			_last_result.score, _last_result.stars, _last_result.new_stamp, _last_result.mistakes
+		lines.append("Result: score %d, %d star(s), new stamp %s" % [
+			_last_result.score, _last_result.stars, _last_result.new_stamp
 		])
+		lines.append("Mistakes: %s" % [_last_result.mistakes])
 
 	lines.append("")
-	lines.append("SPACE step  M mistake  R restart  S seal  C pot in/out  H heat")
-	lines.append("UP/DOWN water  Q scoop  T tip  B refill bowl  X wipe passport")
+	lines.append("SPACE step  M mistake  R restart  L recipe  S seal  C pot in/out  H heat")
+	lines.append("UP/DOWN water  Q scoop  T tip  B refill  F flour  V sparkle")
+	lines.append("G hints  P passport  X wipe passport")
 	return "\n".join(lines)
