@@ -9,9 +9,9 @@ extends Node
 ##   passport      thumps the right stamp down when a dish earns its stamp for the
 ##                 first time, and shows the stamps already earned
 ##
-## Every UI reference is optional, so a scene can use only the parts it has. To show
-## these scenes in VR, put them in an XR Tools viewport_2d_in_3d and point the
-## references at the Control inside it.
+## Every UI reference is optional, so a scene can use only the parts it has. Each UI
+## path can point at a plain Control, or at an XR Tools Viewport2Din3D panel: then the
+## presenter uses the UI scene inside the panel (this is how the UI shows in VR).
 
 ## The player pressed Next on the result card.
 signal next_pressed
@@ -54,10 +54,6 @@ var _culture_token: int = 0
 func _ready() -> void:
 	manager = _resolve(manager_path) as RecipeManager
 	scorer = _resolve(scorer_path) as RecipeScorer
-	hint_bubble = _resolve(hint_bubble_path) as Control
-	culture_card = _resolve(culture_card_path) as Control
-	result_card = _resolve(result_card_path) as Control
-	passport_page = _resolve(passport_page_path) as Control
 	if manager == null:
 		push_warning("RecipePresenter: no RecipeManager found. Set manager_path.")
 
@@ -71,12 +67,48 @@ func _ready() -> void:
 	PassportData.stamp_earned.connect(_on_stamp_earned)
 	PassportData.passport_changed.connect(_sync_passport_page)
 
+	_resolve_ui()
+	if _ui_missing():
+		# A VR panel creates its UI scene a moment after it enters the tree.
+		await get_tree().process_frame
+		_resolve_ui()
+	_setup_ui()
+
+
+func _resolve_ui() -> void:
+	hint_bubble = _resolve_control(hint_bubble_path)
+	culture_card = _resolve_control(culture_card_path)
+	result_card = _resolve_control(result_card_path)
+	passport_page = _resolve_control(passport_page_path)
+
+
+func _ui_missing() -> bool:
+	return (
+		(not hint_bubble_path.is_empty() and hint_bubble == null)
+		or (not culture_card_path.is_empty() and culture_card == null)
+		or (not result_card_path.is_empty() and result_card == null)
+		or (not passport_page_path.is_empty() and passport_page == null)
+	)
+
+
+func _setup_ui() -> void:
 	_set_visible(culture_card, false)
 	_set_visible(result_card, false)
 	var next_button := _find(result_card, "VBox/NextButton") as Button
-	if next_button != null:
+	if next_button != null and not next_button.pressed.is_connected(_on_next_button_pressed):
 		next_button.pressed.connect(_on_next_button_pressed)
 	_sync_passport_page()
+	_show_current_hint()
+
+
+## A plain Control, or the UI scene inside an XR Tools Viewport2Din3D panel.
+func _resolve_control(path: NodePath) -> Control:
+	var node := _resolve(path)
+	if node == null:
+		return null
+	if node.has_method("get_scene_instance"):
+		return node.call("get_scene_instance") as Control
+	return node as Control
 
 
 ## Shows a message in the hint bubble for mistake_seconds, then brings the hint back.

@@ -37,6 +37,7 @@ var _was_boiling: bool = false
 
 
 func _ready() -> void:
+	add_to_group(&"cooking_pot")
 	_water = find_child("water", true, false) as Node3D
 	if _water == null:
 		push_warning("CookingPot: no node called 'water' found in the pot model.")

@@ -33,7 +33,14 @@ var _start_msec: int = -1
 var _end_msec: int = -1
 
 
+## The RecipeManager of the current scene, for scripts that have no path to it:
+##   var manager := RecipeManager.find_in(get_tree())
+static func find_in(tree: SceneTree) -> RecipeManager:
+	return tree.get_first_node_in_group(&"recipe_manager") as RecipeManager
+
+
 func _ready() -> void:
+	add_to_group(&"recipe_manager")
 	if auto_start and recipe != null:
 		start()
 

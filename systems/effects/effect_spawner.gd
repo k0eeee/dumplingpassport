@@ -26,7 +26,14 @@ var manager: RecipeManager
 var _mistake_in_step: bool = false
 
 
+## The EffectSpawner of the current scene, for scripts that have no path to it:
+##   EffectSpawner.find_in(get_tree()).flour_puff_at(position)
+static func find_in(tree: SceneTree) -> EffectSpawner:
+	return tree.get_first_node_in_group(&"effect_spawner") as EffectSpawner
+
+
 func _ready() -> void:
+	add_to_group(&"effect_spawner")
 	if manager == null and not manager_path.is_empty():
 		manager = get_node_or_null(manager_path) as RecipeManager
 	if manager != null:
