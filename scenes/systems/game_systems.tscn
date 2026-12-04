@@ -37,23 +37,23 @@ manager_path = NodePath("../RecipeManager")
 
 [node name="HintPanel" parent="." instance=ExtResource("6_panel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -1)
-screen_size = Vector2(0.5, 0.125)
+screen_size = Vector2(0.5, 0.234)
 scene = ExtResource("7_hint")
-viewport_size = Vector2(640, 160)
+viewport_size = Vector2(640, 300)
 transparent = 1
 
 [node name="CulturePanel" parent="." instance=ExtResource("6_panel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 1.05, -0.95)
-screen_size = Vector2(0.4, 0.1875)
+screen_size = Vector2(0.5, 0.406)
 scene = ExtResource("8_culture")
-viewport_size = Vector2(640, 300)
+viewport_size = Vector2(640, 520)
 transparent = 1
 
 [node name="ResultPanel" parent="." instance=ExtResource("6_panel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.9)
-screen_size = Vector2(0.45, 0.2625)
+screen_size = Vector2(0.5625, 0.375)
 scene = ExtResource("9_result")
-viewport_size = Vector2(720, 420)
+viewport_size = Vector2(720, 480)
 transparent = 1
 
 [node name="PassportPanel" parent="." instance=ExtResource("6_panel")]
