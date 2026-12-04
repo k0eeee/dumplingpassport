@@ -3,4 +3,4 @@
 [resource]
 diffuse_mode = 3
 specular_mode = 1
-albedo_color = Color(0.972549, 0.94509804, 0.91764706, 1)
+albedo_color = Color(0.93333334, 0.8901961, 0.76862746, 1)

@@ -3,5 +3,5 @@
 [resource]
 diffuse_mode = 3
 specular_mode = 1
-albedo_color = Color(0.83137256, 0.6666667, 0.44705883, 1)
-roughness = 0.9
+albedo_color = Color(0.5154857, 0.3896925, 0.17164549, 1)
+roughness = 0.7

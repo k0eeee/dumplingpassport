@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://3x5ojr62bbtn"]
+
+[ext_resource type="PackedScene" uid="uid://d3r4kxjmfyvha" path="res://assets/models/cepelinai_broken.glb" id="1_nlpye"]
+[ext_resource type="Material" uid="uid://wb0olb7ine61" path="res://assets/materials/cepelinai_cooking.tres" id="2_3dgwi"]
+[ext_resource type="Material" uid="uid://c3iuvqwnkrwiv" path="res://assets/materials/siomai_filling_cooking.tres" id="3_fluwh"]
+
+[node name="cepelinai_broken" type="Node3D" unique_id=657884398]
+
+[node name="cepelinai_broken2" parent="." unique_id=946541385 instance=ExtResource("1_nlpye")]
+
+[node name="cepelinai_broken" parent="cepelinai_broken2" index="0" unique_id=1081957215]
+surface_material_override/0 = ExtResource("2_3dgwi")
+surface_material_override/1 = ExtResource("3_fluwh")
+surface_material_override/2 = ExtResource("2_3dgwi")
+
+[editable path="cepelinai_broken2"]

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://biv7ovh6midgc"]
+
+[ext_resource type="PackedScene" uid="uid://baa3lb1ty4xqb" path="res://assets/models/cloth.glb" id="1_5h6pd"]
+[ext_resource type="Material" uid="uid://ckep0vb7voen4" path="res://assets/materials/linen.tres" id="2_tthiq"]
+
+[node name="cloth" type="Node3D" unique_id=985674507]
+
+[node name="cloth2" parent="." unique_id=1662450577 instance=ExtResource("1_5h6pd")]
+
+[node name="cloth" parent="cloth2" index="0" unique_id=964857270]
+surface_material_override/0 = ExtResource("2_tthiq")
+
+[editable path="cloth2"]

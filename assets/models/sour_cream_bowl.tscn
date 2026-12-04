@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dpa1bp18uo3h3"]
+
+[ext_resource type="PackedScene" uid="uid://jtsthdndm4u0" path="res://assets/models/filling_bowl.tscn" id="1_31wxs"]
+[ext_resource type="Material" uid="uid://b4ubcwfq16uk" path="res://assets/materials/sour_cream.tres" id="2_1ghj5"]
+[ext_resource type="Material" uid="uid://dxmdm7r67bcqp" path="res://assets/materials/burner.tres" id="3_ftod0"]
+
+[node name="sour_cream_bowl" type="Node3D" unique_id=1746036084]
+
+[node name="filling_bowl" parent="." unique_id=328524224 instance=ExtResource("1_31wxs")]
+
+[node name="filling" parent="filling_bowl" index="0" unique_id=1518776257]
+surface_material_override/0 = ExtResource("2_1ghj5")
+
+[node name="filling_bowl" parent="filling_bowl/model" parent_id_path=PackedInt32Array(328524224, 2086914182) index="0" unique_id=1102752269]
+surface_material_override/0 = ExtResource("3_ftod0")
+
+[editable path="filling_bowl"]
+[editable path="filling_bowl/model"]

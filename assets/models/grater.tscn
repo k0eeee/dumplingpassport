@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bpdunyb5vuq8j"]
+
+[ext_resource type="PackedScene" uid="uid://yh4yxlrdfekw" path="res://assets/models/grater.glb" id="1_um1m2"]
+[ext_resource type="Shader" uid="uid://binu2hs34q05p" path="res://assets/shaders/grater_holes.gdshader" id="2_xngpu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ctoe0"]
+render_priority = 0
+shader = ExtResource("2_xngpu")
+shader_parameter/steel_color = Color(0.812, 0.784, 0.827, 1)
+shader_parameter/hole_color = Color(0.29, 0.173, 0.227, 1)
+shader_parameter/coarse_spacing = 0.011
+shader_parameter/medium_spacing = 0.008
+shader_parameter/fine_spacing = 0.005
+shader_parameter/hole_size = 0.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iqcuf"]
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.2901961, 0.17254902, 0.22745098, 1)
+roughness = 0.5
+
+[node name="grater" type="Node3D" unique_id=1199177219]
+
+[node name="grater2" parent="." unique_id=1047908038 instance=ExtResource("1_um1m2")]
+
+[node name="grater" parent="grater2" index="0" unique_id=674571475]
+surface_material_override/0 = SubResource("ShaderMaterial_ctoe0")
+surface_material_override/1 = SubResource("StandardMaterial3D_iqcuf")
+
+[editable path="grater2"]

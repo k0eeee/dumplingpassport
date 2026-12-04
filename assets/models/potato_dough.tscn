@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bnbxrqpw7qdmj"]
+
+[ext_resource type="PackedScene" uid="uid://cuak8732kd3er" path="res://assets/models/doughball.tscn" id="1_kgf4h"]
+
+[node name="potato_dough" type="Node3D" unique_id=1063720077]
+
+[node name="doughball" parent="." unique_id=1259317800 instance=ExtResource("1_kgf4h")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[editable path="doughball"]

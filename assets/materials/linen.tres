@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ckep0vb7voen4"]
+
+[ext_resource type="Shader" uid="uid://c55vjtunpnps1" path="res://assets/shaders/linen.gdshader" id="1_xloyl"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_xloyl")
+shader_parameter/linen_light = Color(0.953, 0.929, 0.886, 1)
+shader_parameter/linen_dark = Color(0.867, 0.824, 0.749, 1)
+shader_parameter/thread_size = 0.003
+shader_parameter/texture_strength = 0.7
