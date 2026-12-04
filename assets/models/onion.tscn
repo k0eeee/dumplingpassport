@@ -2,12 +2,16 @@
 
 [ext_resource type="PackedScene" uid="uid://32pdvuhyk1w2" path="res://assets/models/onion.glb" id="1_rl33h"]
 [ext_resource type="Material" uid="uid://c67ol8gwwp8he" path="res://assets/materials/onion_shader.tres" id="2_575uo"]
+[ext_resource type="PackedScene" uid="uid://deb0nq7qoq1b0" path="res://scenes/ui/ingredient_label.tscn" id="3_575uo"]
 
 [node name="onion" type="Node3D" unique_id=830110632]
 
 [node name="onion2" parent="." unique_id=1541472393 instance=ExtResource("1_rl33h")]
 
-[node name="onion" parent="onion2" index="0" unique_id=2108308408]
+[node name="onion" parent="onion2" index="0" unique_id=941303034]
 material_override = ExtResource("2_575uo")
+
+[node name="ingredient_label" parent="." unique_id=136153048 instance=ExtResource("3_575uo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12736161, -0.00030252337)
 
 [editable path="onion2"]

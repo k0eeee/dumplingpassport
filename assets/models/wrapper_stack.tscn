@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cri0lwb24fcy0"]
 
 [ext_resource type="PackedScene" uid="uid://de8u50qklxchv" path="res://assets/models/siomai_wrapper.tscn" id="1_42o85"]
+[ext_resource type="PackedScene" uid="uid://deb0nq7qoq1b0" path="res://scenes/ui/ingredient_label.tscn" id="2_dphar"]
 
 [node name="wrapper_stack" type="Node3D" unique_id=403357608]
 
@@ -29,3 +30,20 @@ transform = Transform3D(0.9213557, 0, 0.38872048, 0, 1, 0, -0.38872048, 0, 0.921
 transform = Transform3D(0.9892073, 0, -0.14652237, 0, 1, 0, 0.14652237, 0, 0.9892073, 0, 0.009, 0)
 
 [node name="siomai_wrapper9" parent="." unique_id=355552191 instance=ExtResource("1_42o85")]
+
+[node name="ingredient_label" parent="." unique_id=136153048 instance=ExtResource("2_dphar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0969819, 0.0031840168)
+text = "wrapper"
+english = "wrapper"
+polish = ""
+lithuanian = ""
+filipino = "pambalot ng siomai"
+
+[editable path="siomai_wrapper2"]
+[editable path="siomai_wrapper"]
+[editable path="siomai_wrapper3"]
+[editable path="siomai_wrapper5"]
+[editable path="siomai_wrapper6"]
+[editable path="siomai_wrapper7"]
+[editable path="siomai_wrapper8"]
+[editable path="siomai_wrapper9"]

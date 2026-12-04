@@ -3,13 +3,22 @@
 [ext_resource type="PackedScene" uid="uid://cyleucp8q0agw" path="res://assets/models/shrimp.glb" id="1_iklex"]
 [ext_resource type="Material" uid="uid://cmemc6eygdn6d" path="res://assets/materials/shrimp.tres" id="2_bsm14"]
 [ext_resource type="Material" uid="uid://dqsubw3mf6pq7" path="res://assets/materials/shrimp_tail.tres" id="3_6mg5n"]
+[ext_resource type="PackedScene" uid="uid://deb0nq7qoq1b0" path="res://scenes/ui/ingredient_label.tscn" id="4_bsm14"]
 
 [node name="shrimp" type="Node3D" unique_id=1334494573]
 
 [node name="shrimp2" parent="." unique_id=923858915 instance=ExtResource("1_iklex")]
 
-[node name="shrimp" parent="shrimp2" index="0" unique_id=1995867779]
+[node name="shrimp" parent="shrimp2" index="0" unique_id=992316396]
 surface_material_override/0 = ExtResource("2_bsm14")
 surface_material_override/1 = ExtResource("3_6mg5n")
+
+[node name="ingredient_label" parent="." unique_id=136153048 instance=ExtResource("4_bsm14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06413459, 0.00030252337)
+text = "shrimp"
+english = "shrimp"
+polish = ""
+lithuanian = ""
+filipino = "hipon"
 
 [editable path="shrimp2"]

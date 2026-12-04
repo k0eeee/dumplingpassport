@@ -3,13 +3,22 @@
 [ext_resource type="PackedScene" uid="uid://nya0f1bfcjk4" path="res://assets/models/carrot.glb" id="1_eh7kh"]
 [ext_resource type="Material" uid="uid://do86fu0fa8nru" path="res://assets/materials/carrot.tres" id="2_3mb82"]
 [ext_resource type="Material" uid="uid://bf78200cqspy5" path="res://assets/materials/carrot_leaves.tres" id="3_4pxm8"]
+[ext_resource type="PackedScene" uid="uid://deb0nq7qoq1b0" path="res://scenes/ui/ingredient_label.tscn" id="4_3mb82"]
 
 [node name="carrot" type="Node3D" unique_id=2121254012]
 
 [node name="carrot2" parent="." unique_id=1249507403 instance=ExtResource("1_eh7kh")]
 
-[node name="carrot" parent="carrot2" index="0" unique_id=1793506371]
+[node name="carrot" parent="carrot2" index="0" unique_id=248275812]
 surface_material_override/0 = ExtResource("2_3mb82")
 surface_material_override/1 = ExtResource("3_4pxm8")
+
+[node name="ingredient_label" parent="." unique_id=136153048 instance=ExtResource("4_3mb82")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1011235, 0.0031840168)
+text = "carrot"
+english = "carrot"
+polish = ""
+lithuanian = ""
+filipino = "karot"
 
 [editable path="carrot2"]

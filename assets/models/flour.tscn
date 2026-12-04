@@ -2,12 +2,22 @@
 
 [ext_resource type="PackedScene" uid="uid://08sro6wo8o5m" path="res://assets/models/flour.glb" id="1_srgj8"]
 [ext_resource type="Material" uid="uid://dvxp58skgpadh" path="res://assets/materials/flour.tres" id="2_fg2at"]
+[ext_resource type="PackedScene" uid="uid://deb0nq7qoq1b0" path="res://scenes/ui/ingredient_label.tscn" id="3_fg2at"]
 
 [node name="flour" type="Node3D" unique_id=1459714677]
 
 [node name="flour2" parent="." unique_id=968455116 instance=ExtResource("1_srgj8")]
 
-[node name="flour" parent="flour2" index="0" unique_id=1932196839]
+[node name="flour" parent="flour2" index="0" unique_id=1867556562]
 surface_material_override/0 = ExtResource("2_fg2at")
+
+[node name="ingredient_label" parent="." unique_id=136153048 instance=ExtResource("3_fg2at")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0969819, 0.0031840168)
+text = "mąka
+(flour)"
+english = "flour"
+polish = "mąka"
+lithuanian = ""
+filipino = ""
 
 [editable path="flour2"]

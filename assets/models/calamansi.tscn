@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cdm0inc8gawby"]
 
 [ext_resource type="Material" uid="uid://bxia3cnw6f2p3" path="res://assets/materials/calamansi.tres" id="1_gjy4r"]
+[ext_resource type="PackedScene" uid="uid://deb0nq7qoq1b0" path="res://scenes/ui/ingredient_label.tscn" id="2_gopfu"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_toh0m"]
 radius = 0.013
@@ -12,3 +13,11 @@ height = 0.026
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.013, 0)
 material_override = ExtResource("1_gjy4r")
 mesh = SubResource("SphereMesh_toh0m")
+
+[node name="ingredient_label" parent="." unique_id=136153048 instance=ExtResource("2_gopfu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00047293305, 0.07680568, 0.0031840168)
+text = "calamansi"
+english = "calamansi"
+polish = ""
+lithuanian = ""
+filipino = "kalamansi"

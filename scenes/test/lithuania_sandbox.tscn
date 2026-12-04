@@ -159,7 +159,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21997009, 0.75, 0.327947)
 [node name="cepelinai_cooked" parent="." unique_id=1080461735 instance=ExtResource("20_kqi7y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52174467, 0.75, -0.22916451)
 
-[node name="cepelinai" parent="cepelinai_cooked/cepelinai2" parent_id_path=PackedInt32Array(1080461735, 1049383771) index="0" unique_id=575059002]
+[node name="cepelinai" parent="cepelinai_cooked/cepelinai2" parent_id_path=PackedInt32Array(1080461735, 1049383771) index="0" unique_id=1412654413]
 surface_material_override/0 = SubResource("ShaderMaterial_fdwml")
 
 [node name="cepelinai_broken" parent="." unique_id=657884398 instance=ExtResource("22_2c30k")]
@@ -171,7 +171,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27882364, 0.75, -0.2122579
 [node name="tablecloth" parent="." unique_id=1772180598 instance=ExtResource("24_2fsnq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 
-[node name="tablecloth" parent="tablecloth/tablecloth2" parent_id_path=PackedInt32Array(1772180598, 199959146) index="0" unique_id=1665485174]
+[node name="tablecloth" parent="tablecloth/tablecloth2" parent_id_path=PackedInt32Array(1772180598, 199959146) index="0" unique_id=1642991825]
 surface_material_override/0 = SubResource("ShaderMaterial_kqi7y")
 
 [node name="music" type="AudioStreamPlayer" parent="." unique_id=76796113]

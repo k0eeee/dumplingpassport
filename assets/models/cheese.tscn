@@ -2,12 +2,22 @@
 
 [ext_resource type="PackedScene" uid="uid://f5vbmkvcflc8" path="res://assets/models/cheese.glb" id="1_0anb0"]
 [ext_resource type="Material" uid="uid://dtoyihqjjxnim" path="res://assets/materials/cheese.tres" id="2_accf1"]
+[ext_resource type="PackedScene" uid="uid://deb0nq7qoq1b0" path="res://scenes/ui/ingredient_label.tscn" id="3_accf1"]
 
 [node name="cheese" type="Node3D" unique_id=1482511344]
 
 [node name="cheese2" parent="." unique_id=731917132 instance=ExtResource("1_0anb0")]
 
-[node name="cheese" parent="cheese2" index="0" unique_id=1544145620]
+[node name="cheese" parent="cheese2" index="0" unique_id=1930407186]
 surface_material_override/0 = ExtResource("2_accf1")
+
+[node name="ingredient_label" parent="." unique_id=136153048 instance=ExtResource("3_accf1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13260953, 0.0031840168)
+text = "twaróg
+(cheese)"
+english = "cheese"
+polish = "twaróg"
+lithuanian = ""
+filipino = ""
 
 [editable path="cheese2"]
