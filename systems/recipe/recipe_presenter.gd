@@ -16,6 +16,9 @@ extends Node
 ## The player pressed Next on the result card.
 signal next_pressed
 
+## The hint text never gets narrower than this, so it cannot be squashed to nothing.
+const HINT_LABEL_MIN_WIDTH := 380.0
+
 @export_group("Links (paths to nodes)")
 @export var manager_path: NodePath
 @export var scorer_path: NodePath
@@ -100,7 +103,9 @@ func _show_hint(text: String) -> void:
 	var label := _find(hint_bubble, "HBox/Text") as Label
 	if label != null:
 		label.text = text
+		label.custom_minimum_size.x = HINT_LABEL_MIN_WIDTH
 	_set_visible(hint_bubble, text != "")
+	_shrink_to_fit(hint_bubble)
 
 
 func _show_culture_card(step: RecipeStep) -> void:
@@ -115,6 +120,7 @@ func _show_culture_card(step: RecipeStep) -> void:
 	if word != null:
 		word.text = step.culture_word
 	_set_visible(culture_card, true)
+	_shrink_to_fit(culture_card)
 
 	_culture_token += 1
 	var token := _culture_token
@@ -184,6 +190,7 @@ func _on_result_ready(result: RecipeResult) -> void:
 	_hint_token += 1
 	_culture_token += 1
 	_set_visible(result_card, true)
+	_shrink_to_fit(result_card)
 	if stars != null and stars.has_method("show_stars"):
 		stars.call("show_stars", result.stars)
 
@@ -191,6 +198,17 @@ func _on_result_ready(result: RecipeResult) -> void:
 func _on_next_button_pressed() -> void:
 	_set_visible(result_card, false)
 	next_pressed.emit()
+
+
+## A Control grows to fit its text but never shrinks back by itself. After the text
+## changes, wait for the layout to settle, then reset the card to its smallest size.
+func _shrink_to_fit(control: Control) -> void:
+	if control == null:
+		return
+	for _i in 2:
+		await get_tree().process_frame
+		control.size = Vector2(control.custom_minimum_size.x, 0.0)
+	print("DEBUG card size: ", control.name, " ", control.size)
 
 
 func _resolve(path: NodePath) -> Node:
