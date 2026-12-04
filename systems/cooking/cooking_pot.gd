@@ -8,10 +8,15 @@ extends Node3D
 ## The pot is boiling when it has water and is heated. Heat it by setting heated
 ## (for example when the pot snaps onto the stove). Every Cookable inside the
 ## "CookZone" area cooks while the pot is boiling and pauses when it is not.
+## The model's steam and bubbles particles and its boil_sound run only while boiling,
+## and they ride up and down with the water surface.
 
 ## Boiling started or stopped.
 signal boiling_changed(boiling: bool)
 signal water_level_changed(level: float)
+
+## How far above the water surface the bubbles sit (matches the pot model).
+const BUBBLES_ABOVE_WATER := 0.005
 
 ## 0 = empty (water hidden), 1 = full.
 @export_range(0.0, 1.0, 0.01) var water_level: float = 1.0: set = set_water_level
@@ -23,6 +28,9 @@ signal water_level_changed(level: float)
 @export var water_full_y: float = 0.1
 
 var _water: Node3D
+var _steam: GPUParticles3D
+var _bubbles: GPUParticles3D
+var _boil_sound: AudioStreamPlayer3D
 var _zone: Area3D
 var _inside: Array[Cookable] = []
 var _was_boiling: bool = false
@@ -32,6 +40,9 @@ func _ready() -> void:
 	_water = find_child("water", true, false) as Node3D
 	if _water == null:
 		push_warning("CookingPot: no node called 'water' found in the pot model.")
+	_steam = find_child("steam", true, false) as GPUParticles3D
+	_bubbles = find_child("bubbles", true, false) as GPUParticles3D
+	_boil_sound = find_child("boil_sound", true, false) as AudioStreamPlayer3D
 	_zone = get_node_or_null("CookZone") as Area3D
 	if _zone != null:
 		_zone.body_entered.connect(_on_zone_entered)
@@ -39,6 +50,10 @@ func _ready() -> void:
 		_zone.area_entered.connect(_on_zone_entered)
 		_zone.area_exited.connect(_on_zone_exited)
 	_apply_water()
+	# Set the effects once now, so a pot that starts cold does not keep the scene's
+	# default steam running.
+	_was_boiling = is_boiling()
+	_set_boil_effects(_was_boiling)
 	_refresh()
 
 
@@ -93,6 +108,10 @@ func _apply_water() -> void:
 		return
 	_water.visible = water_level > 0.0
 	_water.position.y = lerpf(water_empty_y, water_full_y, water_level)
+	if _steam != null:
+		_steam.position.y = _water.position.y
+	if _bubbles != null:
+		_bubbles.position.y = _water.position.y + BUBBLES_ABOVE_WATER
 
 
 ## Starts or stops cooking for everything inside, and announces boiling changes.
@@ -105,7 +124,20 @@ func _refresh() -> void:
 		cookable.set_cooking(boiling)
 	if boiling != _was_boiling:
 		_was_boiling = boiling
+		_set_boil_effects(boiling)
 		boiling_changed.emit(boiling)
+
+
+func _set_boil_effects(boiling: bool) -> void:
+	if _steam != null:
+		_steam.emitting = boiling
+	if _bubbles != null:
+		_bubbles.emitting = boiling
+	if _boil_sound != null:
+		if boiling and not _boil_sound.playing:
+			_boil_sound.play()
+		elif not boiling:
+			_boil_sound.stop()
 
 
 func _on_zone_entered(node: Node3D) -> void:
