@@ -19,6 +19,8 @@ const RECIPE_PATHS: Array[String] = [
 	"res://data/recipes/cepelinai.tres",
 ]
 const PIEROGI_SCENE := preload("res://scenes/systems/cookable_pierogi.tscn")
+## Stand-in until the cepelinai are modelled: a plain capsule with the cooking colours.
+const CEPELIN_SCENE := preload("res://scenes/systems/cookable_cepelin_placeholder.tscn")
 const PIEROGI_REST_POSITION := Vector3(0.1, 0.75, 0.0)
 const COOKING_STEPS: Array[StringName] = [&"boil", &"simmer"]
 const UI_COLUMN_X := 560.0
@@ -123,7 +125,10 @@ func _spawn_pierogi() -> void:
 		_pierogi.queue_free()
 	_in_pot = false
 
-	_pierogi = PIEROGI_SCENE.instantiate() as Cookable
+	var scene: PackedScene = PIEROGI_SCENE
+	if _recipes[_recipe_index].id == &"cepelinai":
+		scene = CEPELIN_SCENE
+	_pierogi = scene.instantiate() as Cookable
 	add_child(_pierogi)
 	_pierogi.position = PIEROGI_REST_POSITION
 	_pierogi.burst.connect(_on_pierogi_burst)
