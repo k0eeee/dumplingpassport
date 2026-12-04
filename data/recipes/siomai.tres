@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" uid="uid://cvochx4w57kle" path="res://systems/recipe/recipe.gd" id="1_recipe"]
+[ext_resource type="Script" uid="uid://bkerx0h7mj6a1" path="res://systems/recipe/recipe_step.gd" id="2_step"]
+
+[sub_resource type="Resource" id="Resource_filling"]
+script = ExtResource("2_step")
+id = &"make_filling"
+title = "Make the filling"
+hint = "Let's make the filling! Mix the giniling na baboy (ground pork), hipon (shrimp), karot (carrot), sibuyas (onion) and itlog (egg)."
+
+[sub_resource type="Resource" id="Resource_scoop"]
+script = ExtResource("2_step")
+id = &"add_filling"
+title = "Fill the wrapper"
+hint = "Scoop a spoonful of filling onto the middle of a wrapper."
+
+[sub_resource type="Resource" id="Resource_pleat"]
+script = ExtResource("2_step")
+id = &"pleat"
+title = "Gather and pleat"
+hint = "Now gather the wrapper up around the filling – squeeze the sides so they pleat!"
+
+[sub_resource type="Resource" id="Resource_top"]
+script = ExtResource("2_step")
+id = &"add_topping"
+title = "Add the topping"
+hint = "Press the top flat, then add a little piece of carrot on top."
+
+[sub_resource type="Resource" id="Resource_steamer"]
+script = ExtResource("2_step")
+id = &"into_steamer"
+title = "Into the steamer"
+hint = "Put your siomai in the bamboo steamer and close the lid."
+
+[sub_resource type="Resource" id="Resource_steam"]
+script = ExtResource("2_step")
+id = &"steam"
+title = "Steam the siomai"
+hint = "Steam them until the wrapper turns shiny and yellow!"
+culture_title = "Siomai"
+culture_body = "Siomai came to the Philippines with Chinese cooks, from the dumplings known as shumai. Today it's one of the country's favourite street foods – often eaten as \"siomai rice\" with toyo, kalamansi and chili garlic."
+culture_word = "kain na! = let's eat!"
+
+[sub_resource type="Resource" id="Resource_serve"]
+script = ExtResource("2_step")
+id = &"serve"
+title = "Serve"
+hint = "Serve with toyo (soy sauce) and a squeeze of kalamansi. Kain na! (Let's eat!)"
+
+[resource]
+script = ExtResource("1_recipe")
+id = &"siomai"
+display_name = "Siomai"
+country = "Philippines"
+steps = Array[ExtResource("2_step")]([SubResource("Resource_filling"), SubResource("Resource_scoop"), SubResource("Resource_pleat"), SubResource("Resource_top"), SubResource("Resource_steamer"), SubResource("Resource_steam"), SubResource("Resource_serve")])
+mistake_messages = {
+"opened": "Oops, the wrapper opened up! Squeeze the sides a little tighter.",
+"overcooked": "They've dried out a bit – take them out when the wrapper is shiny.",
+"undercooked": "They're still a bit raw – leave them in the steamer a little longer!"
+}
+tip_three_stars = "Perfect siomai! Masarap! (Delicious!)"
+tip_two_stars = "So close! Try pleating the wrapper more tightly."
+tip_one_star = "Good try! Watch the steamer so they don't dry out."
