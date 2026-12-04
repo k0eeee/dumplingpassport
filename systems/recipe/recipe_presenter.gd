@@ -208,7 +208,6 @@ func _shrink_to_fit(control: Control) -> void:
 	for _i in 2:
 		await get_tree().process_frame
 		control.size = Vector2(control.custom_minimum_size.x, 0.0)
-	print("DEBUG card size: ", control.name, " ", control.size)
 
 
 func _resolve(path: NodePath) -> Node:
