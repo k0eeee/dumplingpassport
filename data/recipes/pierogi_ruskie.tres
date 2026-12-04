@@ -7,7 +7,7 @@
 script = ExtResource("2_step")
 id = &"make_dough"
 title = "Make the dough"
-hint = "Witaj! Let's make pierogi ruskie. First, mix mąka (flour), jajko (egg) and woda (water), then knead the dough until it's smooth and soft."
+hint = "Witaj! Let's make pierogi! Mix mąka (flour), jajko (egg) and woda (water), then knead until smooth and soft."
 
 [sub_resource type="Resource" id="Resource_roll"]
 script = ExtResource("2_step")

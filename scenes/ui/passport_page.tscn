@@ -3,7 +3,7 @@
 [ext_resource type="FontFile" uid="uid://bh81qrx8gelry" path="res://assets/ui/fonts/Fredoka-SemiBold.ttf" id="1_wnxo0"]
 [ext_resource type="PackedScene" uid="uid://n6plna3bddtu" path="res://scenes/ui/stamp.tscn" id="2_r8hxe"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_owog0"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wnxo0"]
 content_margin_left = 20.0
 content_margin_top = 20.0
 content_margin_right = 20.0
@@ -19,7 +19,7 @@ corner_radius_top_right = 110
 corner_radius_bottom_right = 110
 corner_radius_bottom_left = 110
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p1e62"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r8hxe"]
 content_margin_left = 20.0
 content_margin_top = 20.0
 content_margin_right = 20.0
@@ -35,7 +35,7 @@ corner_radius_top_right = 110
 corner_radius_bottom_right = 110
 corner_radius_bottom_left = 110
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p0oft"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_owog0"]
 content_margin_left = 20.0
 content_margin_top = 20.0
 content_margin_right = 20.0
@@ -81,18 +81,18 @@ alignment = 1
 
 [node name="StampPoland" parent="VBox/Stamps" unique_id=898308328 instance=ExtResource("2_r8hxe")]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_owog0")
+theme_override_styles/panel = SubResource("StyleBoxFlat_wnxo0")
 
 [node name="StampLithuania" parent="VBox/Stamps" unique_id=544585159 instance=ExtResource("2_r8hxe")]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_p1e62")
+theme_override_styles/panel = SubResource("StyleBoxFlat_r8hxe")
 country = "LIETUVA"
-dish = "Cepilinai"
+dish = "Cepelinai"
 stamp_color = Color(0.7882353, 0.5411765, 0.07058824, 1)
 
 [node name="StampPhilippines" parent="VBox/Stamps" unique_id=877976893 instance=ExtResource("2_r8hxe")]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_p0oft")
+theme_override_styles/panel = SubResource("StyleBoxFlat_owog0")
 country = "PILIPINAS"
 dish = "Siomai"
 stamp_color = Color(0.23137255, 0.50980395, 0.76862746, 1)
