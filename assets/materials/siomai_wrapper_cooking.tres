@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d2uchqpjwcto2"]
+
+[ext_resource type="Shader" uid="uid://xt78nmt2s44n" path="res://assets/shaders/cooking.gdshader" id="1_ke8t2"]
+
+[resource]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("1_ke8t2")
+shader_parameter/raw_color = Color(0.9843137, 0.92156863, 0.7607843, 1)
+shader_parameter/cooked_color = Color(0.9490196, 0.8235294, 0.47843137, 1)
+shader_parameter/burnt_color = Color(0.72156864, 0.5764706, 0.3529412, 1)
+shader_parameter/cook_amount = 0.0
