@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://coa8h3q66ij7s" path="res://scenes/ui/culture_card.tscn" id="12_culture"]
 [ext_resource type="PackedScene" uid="uid://c57csnxny1wj" path="res://scenes/ui/result_card.tscn" id="13_result"]
 [ext_resource type="PackedScene" uid="uid://b5ghlc4i5hher" path="res://scenes/ui/passport_page.tscn" id="14_passport"]
-[ext_resource type="Resource" path="res://data/recipes/pierogi_ruskie.tres" id="15_recipe"]
+[ext_resource type="Resource" uid="uid://yp3i8tr8emks" path="res://data/recipes/pierogi_ruskie.tres" id="15_recipe"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
 
