@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c4vue0myhryy8"]
+
+[ext_resource type="Material" uid="uid://bxia3cnw6f2p3" path="res://assets/materials/calamansi.tres" id="1_bpqa4"]
+[ext_resource type="Material" uid="uid://ch7du8l5u63x5" path="res://assets/materials/calamansi_flesh.tres" id="2_o6oov"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_toh0m"]
+radius = 0.015
+height = 0.013
+is_hemisphere = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_toh0m"]
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.001
+radial_segments = 24
+
+[node name="calamansi_halved" type="Node3D" unique_id=1810542011]
+
+[node name="half" type="MeshInstance3D" parent="." unique_id=1069830042]
+transform = Transform3D(1, 0, 0, 0, -0.7422173, -0.6701593, 0, 0.6701593, -0.7422173, 0, 0.013879742, 0.015297016)
+mesh = SubResource("SphereMesh_toh0m")
+surface_material_override/0 = ExtResource("1_bpqa4")
+
+[node name="flesh" type="MeshInstance3D" parent="." unique_id=2115880297]
+transform = Transform3D(1, 0, 0, 0, 0.74221724, 0.67015934, 0, -0.67015934, 0.74221724, -2.4883077e-05, 0.013817873, 0.015649986)
+mesh = SubResource("CylinderMesh_toh0m")
+surface_material_override/0 = ExtResource("2_o6oov")
+
+[node name="half2" type="MeshInstance3D" parent="." unique_id=547131187]
+transform = Transform3D(1, 0, 0, 0, -0.7718998, 0.63574415, 0, -0.63574415, -0.7718998, 0.006524384, 0.014516472, -0.021326069)
+mesh = SubResource("SphereMesh_toh0m")
+surface_material_override/0 = ExtResource("1_bpqa4")
+
+[node name="flesh2" type="MeshInstance3D" parent="." unique_id=558734569]
+transform = Transform3D(1, 0, 0, 0, 0.7718999, -0.6357441, 0, 0.6357441, 0.7718999, 0.006499501, 0.014158243, -0.021335423)
+mesh = SubResource("CylinderMesh_toh0m")
+surface_material_override/0 = ExtResource("2_o6oov")

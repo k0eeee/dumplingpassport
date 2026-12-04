@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cri0lwb24fcy0"]
+
+[ext_resource type="PackedScene" uid="uid://de8u50qklxchv" path="res://assets/models/siomai_wrapper.tscn" id="1_42o85"]
+
+[node name="wrapper_stack" type="Node3D" unique_id=403357608]
+
+[node name="siomai_wrapper4" parent="." unique_id=818847797 instance=ExtResource("1_42o85")]
+transform = Transform3D(0.7954745, 0, -0.605987, 0, 1, 0, 0.605987, 0, 0.7954745, 0, 0.002, 0)
+
+[node name="siomai_wrapper2" parent="." unique_id=2133844541 instance=ExtResource("1_42o85")]
+transform = Transform3D(0.9535244, 0, -0.30131584, 0, 1, 0, 0.30131584, 0, 0.9535244, 0, 0.001, 0)
+
+[node name="siomai_wrapper" parent="." unique_id=1981800306 instance=ExtResource("1_42o85")]
+transform = Transform3D(0.9677367, 0, 0.25196362, 0, 1, 0, -0.25196362, 0, 0.9677367, 0, 0.004, 0)
+
+[node name="siomai_wrapper3" parent="." unique_id=1948857683 instance=ExtResource("1_42o85")]
+transform = Transform3D(0.97262275, 0, 0.23238961, 0, 1, 0, -0.23238961, 0, 0.97262275, 0, 0.007, 0)
+
+[node name="siomai_wrapper5" parent="." unique_id=1184837181 instance=ExtResource("1_42o85")]
+transform = Transform3D(0.62517387, 0, -0.7804855, 0, 1, 0, 0.7804855, 0, 0.62517387, 0, 0.003, 0)
+
+[node name="siomai_wrapper6" parent="." unique_id=1994702636 instance=ExtResource("1_42o85")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
+
+[node name="siomai_wrapper7" parent="." unique_id=919488429 instance=ExtResource("1_42o85")]
+transform = Transform3D(0.9213557, 0, 0.38872048, 0, 1, 0, -0.38872048, 0, 0.9213557, 0, 0.001, 0)
+
+[node name="siomai_wrapper8" parent="." unique_id=1357582348 instance=ExtResource("1_42o85")]
+transform = Transform3D(0.9892073, 0, -0.14652237, 0, 1, 0, 0.14652237, 0, 0.9892073, 0, 0.009, 0)
+
+[node name="siomai_wrapper9" parent="." unique_id=355552191 instance=ExtResource("1_42o85")]
