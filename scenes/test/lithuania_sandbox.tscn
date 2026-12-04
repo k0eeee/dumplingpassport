@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://3x5ojr62bbtn" path="res://assets/models/cepelinai_broken.tscn" id="22_2c30k"]
 [ext_resource type="PackedScene" uid="uid://dpa1bp18uo3h3" path="res://assets/models/sour_cream_bowl.tscn" id="23_2fsnq"]
 [ext_resource type="PackedScene" uid="uid://bji5d52f1vn0e" path="res://assets/models/tablecloth.tscn" id="24_2fsnq"]
+[ext_resource type="AudioStream" uid="uid://d1iawbxgul4bh" path="res://assets/audio/music_lithuania.wav" id="25_kqi7y"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_y434a"]
 
@@ -172,6 +173,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 
 [node name="tablecloth" parent="tablecloth/tablecloth2" parent_id_path=PackedInt32Array(1772180598, 199959146) index="0" unique_id=1665485174]
 surface_material_override/0 = SubResource("ShaderMaterial_kqi7y")
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=76796113]
+stream = ExtResource("25_kqi7y")
+autoplay = true
+bus = &"Music"
 
 [editable path="cepelinai_cooked"]
 [editable path="cepelinai_cooked/cepelinai2"]
