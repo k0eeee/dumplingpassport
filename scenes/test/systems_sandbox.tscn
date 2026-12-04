@@ -1,10 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://do2eo46gqk3h2"]
 
-[ext_resource type="Script" path="res://scenes/test/systems_sandbox.gd" id="1_sandbox"]
-[ext_resource type="Script" path="res://systems/recipe/recipe_manager.gd" id="2_manager"]
-[ext_resource type="Script" path="res://systems/recipe/recipe_scorer.gd" id="3_scorer"]
-[ext_resource type="Script" path="res://systems/recipe/recipe_presenter.gd" id="4_presenter"]
-[ext_resource type="Script" path="res://systems/effects/effect_spawner.gd" id="5_effects"]
+[ext_resource type="Script" uid="uid://vva74tghp2rn" path="res://scenes/test/systems_sandbox.gd" id="1_sandbox"]
+[ext_resource type="Script" uid="uid://nmtov4157fuv" path="res://systems/recipe/recipe_manager.gd" id="2_manager"]
+[ext_resource type="Script" uid="uid://c57pjfm3p5d30" path="res://systems/recipe/recipe_scorer.gd" id="3_scorer"]
+[ext_resource type="Script" uid="uid://bn27jp1gtqi7c" path="res://systems/recipe/recipe_presenter.gd" id="4_presenter"]
+[ext_resource type="Script" uid="uid://ek1hbpm8md6y" path="res://systems/effects/effect_spawner.gd" id="5_effects"]
 [ext_resource type="PackedScene" path="res://scenes/systems/cooking_pot.tscn" id="6_pot"]
 [ext_resource type="PackedScene" path="res://scenes/systems/scoopable_bowl.tscn" id="7_bowl"]
 [ext_resource type="PackedScene" path="res://scenes/systems/filling_spoon.tscn" id="8_spoon"]
@@ -28,31 +28,31 @@ sky = SubResource("Sky_sky")
 [sub_resource type="BoxMesh" id="BoxMesh_table"]
 size = Vector3(1.4, 0.75, 0.8)
 
-[node name="SystemsSandbox" type="Node3D"]
+[node name="SystemsSandbox" type="Node3D" unique_id=389645245]
 script = ExtResource("1_sandbox")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1791202628]
 transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2065877399]
 environment = SubResource("Environment_sky")
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1861891208]
 transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 1.2, 0.5)
 
-[node name="Table" type="MeshInstance3D" parent="."]
+[node name="Table" type="MeshInstance3D" parent="." unique_id=873723834]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04377091, 0.3637275, 0.029695839)
 mesh = SubResource("BoxMesh_table")
 
-[node name="RecipeManager" type="Node" parent="."]
+[node name="RecipeManager" type="Node" parent="." unique_id=1916916818]
 script = ExtResource("2_manager")
 recipe = ExtResource("15_recipe")
 
-[node name="RecipeScorer" type="Node" parent="."]
+[node name="RecipeScorer" type="Node" parent="." unique_id=163928268]
 script = ExtResource("3_scorer")
 manager_path = NodePath("../RecipeManager")
 
-[node name="RecipePresenter" type="Node" parent="."]
+[node name="RecipePresenter" type="Node" parent="." unique_id=1889103310]
 script = ExtResource("4_presenter")
 manager_path = NodePath("../RecipeManager")
 scorer_path = NodePath("../RecipeScorer")
@@ -61,51 +61,58 @@ culture_card_path = NodePath("../UiLayer/Ui/CultureCard")
 result_card_path = NodePath("../UiLayer/Ui/ResultCard")
 passport_page_path = NodePath("../UiLayer/Ui/PassportPage")
 
-[node name="EffectSpawner" type="Node3D" parent="."]
+[node name="EffectSpawner" type="Node3D" parent="." unique_id=1892020490]
 script = ExtResource("5_effects")
 manager_path = NodePath("../RecipeManager")
 
-[node name="CookingPot" parent="." instance=ExtResource("6_pot")]
+[node name="CookingPot" parent="." unique_id=1719960098 instance=ExtResource("6_pot")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.75, -0.15)
 
-[node name="ScoopableBowl" parent="." instance=ExtResource("7_bowl")]
+[node name="ScoopableBowl" parent="." unique_id=836953713 instance=ExtResource("7_bowl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.75, -0.15)
 
-[node name="FillingSpoon" parent="." instance=ExtResource("8_spoon")]
+[node name="FillingSpoon" parent="." unique_id=2038708760 instance=ExtResource("8_spoon")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.75, 0)
 
-[node name="FlourPile" parent="." instance=ExtResource("9_flour")]
+[node name="FlourPile" parent="." unique_id=1745956855 instance=ExtResource("9_flour")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.75, 0.12)
 
-[node name="DoughSheet" parent="." instance=ExtResource("10_dough")]
+[node name="DoughSheet" parent="." unique_id=828821277 instance=ExtResource("10_dough")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.75, -0.05)
 
-[node name="Hud" type="CanvasLayer" parent="."]
+[node name="Hud" type="CanvasLayer" parent="." unique_id=1160896578]
 
-[node name="Label" type="Label" parent="Hud"]
+[node name="Label" type="Label" parent="Hud" unique_id=816320270]
 offset_left = 16.0
 offset_top = 16.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 14
 
-[node name="UiLayer" type="CanvasLayer" parent="."]
+[node name="UiLayer" type="CanvasLayer" parent="." unique_id=1326366855]
 
-[node name="Ui" type="Control" parent="UiLayer"]
+[node name="Ui" type="Control" parent="UiLayer" unique_id=2114572751]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 
-[node name="HintBubble" parent="UiLayer/Ui" instance=ExtResource("11_hint")]
+[node name="HintBubble" parent="UiLayer/Ui" unique_id=1493780383 instance=ExtResource("11_hint")]
 layout_mode = 0
+offset_right = 600.0
 
-[node name="CultureCard" parent="UiLayer/Ui" instance=ExtResource("12_culture")]
+[node name="CultureCard" parent="UiLayer/Ui" unique_id=2112333587 instance=ExtResource("12_culture")]
 layout_mode = 0
+offset_right = 600.0
 
-[node name="ResultCard" parent="UiLayer/Ui" instance=ExtResource("13_result")]
+[node name="ResultCard" parent="UiLayer/Ui" unique_id=1986665123 instance=ExtResource("13_result")]
 layout_mode = 0
+offset_right = 700.0
 
-[node name="PassportPage" parent="UiLayer/Ui" instance=ExtResource("14_passport")]
+[node name="PassportPage" parent="UiLayer/Ui" unique_id=781331247 instance=ExtResource("14_passport")]
 layout_mode = 0
+offset_right = 1000.0
+offset_bottom = 620.0

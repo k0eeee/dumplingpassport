@@ -56,6 +56,10 @@ func _ready() -> void:
 	_scorer.result_ready.connect(_on_result_ready)
 	_layout_ui()
 	_restart()
+	_result_card.visible = false
+	_culture_card.visible = false
+	print("DEBUG recipes loaded: ", _recipes)
+	print("DEBUG presenter links: ", _presenter.manager, " | ", _presenter.hint_bubble, " | ", _presenter.result_card)
 
 
 func _process(_delta: float) -> void:
@@ -75,6 +79,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			_restart()
 		KEY_L:
 			_recipe_index = (_recipe_index + 1) % _recipes.size()
+			print("DEBUG switching to recipe ", _recipe_index, ": ", _recipes[_recipe_index])
 			_restart()
 		KEY_S:
 			_pierogi.sealed = not _pierogi.sealed
