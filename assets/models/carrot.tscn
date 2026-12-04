@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cj2y8koqcm37h"]
+
+[ext_resource type="PackedScene" uid="uid://nya0f1bfcjk4" path="res://assets/models/carrot.glb" id="1_eh7kh"]
+[ext_resource type="Material" uid="uid://do86fu0fa8nru" path="res://assets/materials/carrot.tres" id="2_3mb82"]
+[ext_resource type="Material" uid="uid://bf78200cqspy5" path="res://assets/materials/carrot_leaves.tres" id="3_4pxm8"]
+
+[node name="carrot" type="Node3D" unique_id=2121254012]
+
+[node name="carrot2" parent="." unique_id=1249507403 instance=ExtResource("1_eh7kh")]
+
+[node name="carrot" parent="carrot2" index="0" unique_id=1793506371]
+surface_material_override/0 = ExtResource("2_3mb82")
+surface_material_override/1 = ExtResource("3_4pxm8")
+
+[editable path="carrot2"]

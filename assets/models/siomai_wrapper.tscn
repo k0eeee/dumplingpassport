@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://de8u50qklxchv"]
+
+[ext_resource type="Material" uid="uid://b47w4pv327il3" path="res://assets/materials/siomai_wrapper.tres" id="1_opxvj"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_toh0m"]
+size = Vector3(0.08, 0.001, 0.08)
+
+[node name="siomai_wrapper" type="Node3D" unique_id=818847797]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=715944968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, 0)
+material_override = ExtResource("1_opxvj")
+mesh = SubResource("BoxMesh_toh0m")

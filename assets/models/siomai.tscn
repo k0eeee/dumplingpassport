@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://7fm2o6ora421"]
+
+[ext_resource type="PackedScene" uid="uid://eh1phxdpyfr1" path="res://assets/models/siomai.glb" id="1_de5vb"]
+[ext_resource type="Material" uid="uid://d2uchqpjwcto2" path="res://assets/materials/siomai_wrapper_cooking.tres" id="2_m7yls"]
+[ext_resource type="Material" uid="uid://c3iuvqwnkrwiv" path="res://assets/materials/siomai_filling_cooking.tres" id="3_a84j7"]
+[ext_resource type="Material" uid="uid://d3u2buhxtc140" path="res://assets/materials/siomai_topping.tres" id="4_d56km"]
+
+[node name="siomai" type="Node3D" unique_id=445120391]
+
+[node name="siomai2" parent="." unique_id=1492878041 instance=ExtResource("1_de5vb")]
+
+[node name="siomai" parent="siomai2" index="0" unique_id=1115153183]
+surface_material_override/0 = ExtResource("2_m7yls")
+surface_material_override/1 = ExtResource("3_a84j7")
+surface_material_override/2 = ExtResource("4_d56km")
+
+[editable path="siomai2"]

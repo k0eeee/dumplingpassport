@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://dicya568gfo8w"]
+
+[ext_resource type="PackedScene" uid="uid://1xpprl4gtpdi" path="res://assets/models/table.tscn" id="1_mcwbp"]
+[ext_resource type="PackedScene" uid="uid://b65bxlxcepjxs" path="res://assets/models/pot.tscn" id="5_y4yq0"]
+[ext_resource type="PackedScene" uid="uid://jtsthdndm4u0" path="res://assets/models/filling_bowl.tscn" id="9_4jukv"]
+[ext_resource type="PackedScene" uid="uid://c5e8ibs56fcrx" path="res://assets/models/spoon.tscn" id="11_00hx5"]
+[ext_resource type="PackedScene" uid="uid://ce81wmoja3lme" path="res://assets/models/plate.tscn" id="12_r5mm5"]
+[ext_resource type="PackedScene" uid="uid://dhws40x2h45n2" path="res://assets/models/steamer_basket.tscn" id="12_rwqwi"]
+[ext_resource type="PackedScene" uid="uid://ci62y4h6cm0p4" path="res://assets/models/steamer_lid.tscn" id="13_8hf5y"]
+[ext_resource type="PackedScene" uid="uid://cy3q6lmrlmbi1" path="res://assets/models/stove.tscn" id="13_a4bud"]
+[ext_resource type="PackedScene" uid="uid://7fm2o6ora421" path="res://assets/models/siomai.tscn" id="14_mcwbp"]
+[ext_resource type="PackedScene" uid="uid://de8u50qklxchv" path="res://assets/models/siomai_wrapper.tscn" id="15_1pxxl"]
+[ext_resource type="PackedScene" uid="uid://5qtoo13e8dlx" path="res://assets/models/egg.tscn" id="15_20t7h"]
+[ext_resource type="PackedScene" uid="uid://bucu6kk3ae5ha" path="res://assets/models/pork_filling.tscn" id="16_118va"]
+[ext_resource type="PackedScene" uid="uid://oyv87qenlhjh" path="res://assets/models/onion.tscn" id="17_gdr2j"]
+[ext_resource type="PackedScene" uid="uid://c6rqqjrvm8vu6" path="res://assets/models/shrimp.tscn" id="17_gytdt"]
+[ext_resource type="PackedScene" uid="uid://cj2y8koqcm37h" path="res://assets/models/carrot.tscn" id="18_y4yq0"]
+[ext_resource type="PackedScene" uid="uid://cdm0inc8gawby" path="res://assets/models/calamansi.tscn" id="19_k2vh0"]
+[ext_resource type="PackedScene" uid="uid://delp63dyp66vl" path="res://assets/effects/sparkle.tscn" id="20_f0s7a"]
+[ext_resource type="PackedScene" uid="uid://dgluj66nm1x86" path="res://assets/models/toyo_dish.tscn" id="20_l46fr"]
+[ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="21_quq03"]
+[ext_resource type="PackedScene" uid="uid://b5ghlc4i5hher" path="res://scenes/ui/passport_page.tscn" id="22_xdti7"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_y434a"]
+
+[sub_resource type="Sky" id="Sky_n0vi3"]
+sky_material = SubResource("ProceduralSkyMaterial_y434a")
+
+[sub_resource type="Environment" id="Environment_toh0m"]
+background_mode = 2
+sky = SubResource("Sky_n0vi3")
+
+[node name="ArtSandbox" type="Node3D" unique_id=1716778543]
+
+[node name="table" parent="." unique_id=1486490432 instance=ExtResource("1_mcwbp")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=325039943]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2042498878]
+environment = SubResource("Environment_toh0m")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=311421904]
+transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 1.2, 0.5)
+
+[node name="pot" parent="." unique_id=719765429 instance=ExtResource("5_y4yq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49770457, 0.80149096, -0.24018124)
+
+[node name="filling_bowl" parent="." unique_id=328524224 instance=ExtResource("9_4jukv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00022707134, 0.75, -0.18)
+
+[node name="spoon" parent="." unique_id=1917428593 instance=ExtResource("11_00hx5")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.13634118, 0.75, -0.27725965)
+
+[node name="plate" parent="." unique_id=1798118557 instance=ExtResource("12_r5mm5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5180037, 0.75, -0.22800967)
+
+[node name="stove" parent="." unique_id=785685771 instance=ExtResource("13_a4bud")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.75, -0.200576)
+
+[node name="egg" parent="." unique_id=1032837576 instance=ExtResource("15_20t7h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52052945, 0.75, 0.20919321)
+
+[node name="onion" parent="." unique_id=830110632 instance=ExtResource("17_gdr2j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.61178386, 0.75, 0.20672534)
+
+[node name="sparkle" parent="." unique_id=502314192 instance=ExtResource("20_f0s7a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36598626, 0.79152143, -0.1544976)
+
+[node name="Viewport2Din3D" parent="." unique_id=617173746 instance=ExtResource("21_quq03")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -0.35)
+screen_size = Vector2(0.5, 0.31)
+scene = ExtResource("22_xdti7")
+viewport_size = Vector2(1000, 620)
+transparent = 1
+scene_properties_keys = PackedStringArray()
+
+[node name="steamer_basket" parent="." unique_id=1681945089 instance=ExtResource("12_rwqwi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4981563, 0.9449402, -0.23964155)
+
+[node name="steamer_lid" parent="." unique_id=1591740668 instance=ExtResource("13_8hf5y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5992162, 1.0090407, -0.2973414)
+
+[node name="siomai" parent="." unique_id=445120391 instance=ExtResource("14_mcwbp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4502327, 0.95902765, -0.21802826)
+
+[node name="siomai2" parent="." unique_id=122898705 instance=ExtResource("14_mcwbp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5021338, 0.95902765, -0.2889289)
+
+[node name="siomai3" parent="." unique_id=1683862168 instance=ExtResource("14_mcwbp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54523027, 0.95902765, -0.21478443)
+
+[node name="siomai4" parent="." unique_id=1461106386 instance=ExtResource("14_mcwbp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.542706, 0.7498605, -0.025350705)
+
+[node name="siomai_wrapper" parent="." unique_id=818847797 instance=ExtResource("15_1pxxl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6108347, 0.74901515, 0.036950916)
+
+[node name="pork_filling" parent="." unique_id=1056792528 instance=ExtResource("16_118va")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.61055577, 0.75030863, 0.03586395)
+
+[node name="shrimp" parent="." unique_id=1334494573 instance=ExtResource("17_gytdt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.61604375, 0.75, 0.29055703)
+
+[node name="carrot" parent="." unique_id=2121254012 instance=ExtResource("18_y4yq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48066097, 0.75, 0.27820244)
+
+[node name="calamansi" parent="." unique_id=1990499201 instance=ExtResource("19_k2vh0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4583352, 0.75, 0.20379782)
+
+[node name="toyo_dish" parent="." unique_id=576981750 instance=ExtResource("20_l46fr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39137167, 0.75, 0.21544732)

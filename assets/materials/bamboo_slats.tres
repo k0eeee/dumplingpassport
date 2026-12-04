@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cw80mvfc6iav8"]
+
+[ext_resource type="Shader" uid="uid://gg8nyliamjds" path="res://assets/shaders/bamboo_slats.gdshader" id="1_24gmv"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_24gmv")
+shader_parameter/light_color = Color(0.902, 0.796, 0.545, 1)
+shader_parameter/dark_color = Color(0.788, 0.651, 0.4, 1)
+shader_parameter/stripe_width = 0.006

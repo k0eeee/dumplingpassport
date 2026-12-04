@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://ci62y4h6cm0p4"]
+
+[ext_resource type="PackedScene" uid="uid://b12k4mc1itqjs" path="res://assets/models/steamer_lid.glb" id="1_qhj05"]
+[ext_resource type="Shader" uid="uid://bpelda3dalatj" path="res://assets/shaders/bamboo_wall.gdshader" id="2_y1hsy"]
+[ext_resource type="Shader" uid="uid://gg8nyliamjds" path="res://assets/shaders/bamboo_slats.gdshader" id="3_5psqm"]
+[ext_resource type="Material" uid="uid://d1e7ywkqgw3sx" path="res://assets/materials/bamboo_band.tres" id="4_gtu38"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l31vt"]
+render_priority = 0
+shader = ExtResource("2_y1hsy")
+shader_parameter/light_color = Color(0.902, 0.796, 0.545, 1)
+shader_parameter/dark_color = Color(0.788, 0.651, 0.4, 1)
+shader_parameter/line_spacing = 0.01
+shader_parameter/line_thickness = 0.12
+shader_parameter/seam_count = 24.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ml1mg"]
+render_priority = 0
+shader = ExtResource("3_5psqm")
+shader_parameter/light_color = Color(0.902, 0.796, 0.545, 1)
+shader_parameter/dark_color = Color(0.788, 0.651, 0.4, 1)
+shader_parameter/stripe_width = 0.006
+
+[node name="steamer_lid" type="Node3D" unique_id=1591740668]
+
+[node name="steamer_lid2" parent="." unique_id=1575867781 instance=ExtResource("1_qhj05")]
+
+[node name="steamer_lid" parent="steamer_lid2" index="0" unique_id=823267392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10111478, 0.010641559, 0.057952464)
+surface_material_override/0 = SubResource("ShaderMaterial_l31vt")
+surface_material_override/1 = SubResource("ShaderMaterial_ml1mg")
+surface_material_override/2 = ExtResource("4_gtu38")
+
+[editable path="steamer_lid2"]
