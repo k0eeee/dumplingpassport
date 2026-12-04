@@ -4,14 +4,19 @@
 [ext_resource type="Material" uid="uid://by0f2qgqwlxd2" path="res://assets/materials/bamboo_wall.tres" id="2_7nymh"]
 [ext_resource type="Material" uid="uid://cw80mvfc6iav8" path="res://assets/materials/bamboo_slats.tres" id="3_tv1vb"]
 [ext_resource type="Material" uid="uid://d1e7ywkqgw3sx" path="res://assets/materials/bamboo_band.tres" id="4_7gms6"]
+[ext_resource type="PackedScene" uid="uid://g0msbdxowvaq" path="res://assets/effects/steam.tscn" id="5_7nymh"]
 
 [node name="steamer_basket" type="Node3D" unique_id=1681945089]
 
 [node name="steamer_basket2" parent="." unique_id=1553823938 instance=ExtResource("1_7jep0")]
 
-[node name="steamer_basket" parent="steamer_basket2" index="0" unique_id=1660717919]
+[node name="steamer_basket" parent="steamer_basket2" index="0" unique_id=1952488589]
 surface_material_override/0 = ExtResource("2_7nymh")
 surface_material_override/1 = ExtResource("3_tv1vb")
 surface_material_override/2 = ExtResource("4_7gms6")
+
+[node name="steam" parent="." unique_id=585216950 instance=ExtResource("5_7nymh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+emitting = false
 
 [editable path="steamer_basket2"]
