@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dgluj66nm1x86"]
+
+[ext_resource type="PackedScene" uid="uid://jtsthdndm4u0" path="res://assets/models/filling_bowl.tscn" id="1_67k8i"]
+[ext_resource type="Material" uid="uid://qkjlm0ewxl1f" path="res://assets/materials/toyo.tres" id="2_wmg5y"]
+[ext_resource type="Material" uid="uid://b1vk04f7u8gqk" path="res://assets/materials/ceramic_rose.tres" id="3_wmg5y"]
+
+[node name="toyo_dish" type="Node3D" unique_id=576981750]
+
+[node name="filling_bowl" parent="." unique_id=328524224 instance=ExtResource("1_67k8i")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="filling" parent="filling_bowl" index="0" unique_id=1518776257]
+transform = Transform3D(1, 0, 0, 0, 0.1, 0, 0, 0, 1, 0, 0.045, 0)
+surface_material_override/0 = ExtResource("2_wmg5y")
+
+[node name="filling_bowl" parent="filling_bowl/model" parent_id_path=PackedInt32Array(328524224, 2086914182) index="0" unique_id=1102752269]
+surface_material_override/0 = ExtResource("3_wmg5y")
+
+[editable path="filling_bowl"]
+[editable path="filling_bowl/model"]

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bucu6kk3ae5ha"]
+
+[ext_resource type="PackedScene" uid="uid://b34jt4b5w3uw3" path="res://assets/models/filling_blob.tscn" id="1_a8ik5"]
+[ext_resource type="Material" uid="uid://c3iuvqwnkrwiv" path="res://assets/materials/siomai_filling_cooking.tres" id="2_x3u7h"]
+
+[node name="pork_filling" type="Node3D" unique_id=1056792528]
+
+[node name="filling_blob" parent="." unique_id=1935926106 instance=ExtResource("1_a8ik5")]
+
+[node name="MeshInstance3D" parent="filling_blob" index="0" unique_id=912407344]
+surface_material_override/0 = ExtResource("2_x3u7h")
+
+[editable path="filling_blob"]

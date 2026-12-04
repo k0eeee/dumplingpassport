@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cdm0inc8gawby"]
+
+[ext_resource type="Material" uid="uid://bxia3cnw6f2p3" path="res://assets/materials/calamansi.tres" id="1_gjy4r"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_toh0m"]
+radius = 0.013
+height = 0.026
+
+[node name="calamansi" type="Node3D" unique_id=1990499201]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1473493949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.013, 0)
+material_override = ExtResource("1_gjy4r")
+mesh = SubResource("SphereMesh_toh0m")
