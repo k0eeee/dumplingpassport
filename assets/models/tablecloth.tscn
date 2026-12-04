@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bji5d52f1vn0e"]
+
+[ext_resource type="PackedScene" uid="uid://dmq23r6aferw" path="res://assets/models/tablecloth.glb" id="1_a4e65"]
+[ext_resource type="Shader" uid="uid://bjyuugjuu7yfv" path="res://assets/shaders/gingham.gdshader" id="2_ry3tb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vjhe3"]
+render_priority = 0
+shader = ExtResource("2_ry3tb")
+shader_parameter/base_color = Color(1, 0.965, 0.969, 1)
+shader_parameter/check_color = Color(0.95686275, 0.6392157, 0.69803923, 1)
+shader_parameter/square_size = 0.04
+
+[node name="tablecloth" type="Node3D" unique_id=1772180598]
+
+[node name="tablecloth2" parent="." unique_id=199959146 instance=ExtResource("1_a4e65")]
+
+[node name="tablecloth" parent="tablecloth2" index="0" unique_id=1665485174]
+surface_material_override/0 = SubResource("ShaderMaterial_vjhe3")
+
+[editable path="tablecloth2"]
