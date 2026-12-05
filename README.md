@@ -1,61 +1,59 @@
 # Dumpling Passport 🥟
 ### A mixed-reality cooking journey through Poland, Lithuania and the Philippines
-
-<img width="1600" height="2240" alt="poster" src="https://github.com/user-attachments/assets/1cfab3a3-dfb4-405d-a6aa-cd48d6faad25" />
-
+ 
+<img width="1600" height="2240" alt="poster" src="content/poster.png" />
+ 
 **Team:** Patrycja, Saule, Chloe
 **Repository:** [github.com/k0eeee/dumplingpassport](https://github.com/k0eeee/dumplingpassport)
-
+ 
 ---
-
+ 
 ## The Idea
-
+ 
 *Dumpling Passport* is a mixed-reality cooking game for Meta Quest headsets. The player receives a passport and "travels" to three countries, each one of our home countries. Using **passthrough**, the game turns the player's own room into the kitchen: the cooking station appears on their real table, and a virtual window opens onto each country's kitchen, with a guide character, music and sounds from that place. In every kitchen the player learns to make a traditional dumpling with their own hands, and each finished dish earns a stamp in their passport.
-
+ 
 | Country | Dumpling | Kitchen setting |
 |---------|----------|-----------------|
 | 🇵🇱 Poland | **Pierogi** (e.g. ruskie, with potato and cheese) | A cosy family kitchen preparing for Wigilia (Christmas Eve) |
 | 🇱🇹 Lithuania | **Cepelinai** | A rustic countryside kitchen |
-| 🇵🇭 Philippines | **Siomai** or **Siopao** | A busy street-food stall |
-
-*(Final dish choices to be confirmed by the team.)*
-
+| 🇵🇭 Philippines | **Siomai** | A busy street-food stall |
+ 
 Dumplings exist in almost every culture, which makes them a great way to show how food connects people. The project is personal to us: each kitchen is based on dishes from our own families and backgrounds.
-
+ 
 ---
-
+ 
 ## What Will the Learner Learn?
-
+ 
 1. **Ingredients:** what goes into each dumpling, and which ingredients are typical of each country
 2. **Techniques:** mixing and kneading dough, rolling and cutting it, preparing fillings, and folding and sealing different dumpling shapes
 3. **Cooking methods:** boiling, frying and steaming, and how to tell when a dumpling is done
 4. **Recipe order:** how to sequence a recipe from raw ingredients to a finished plate
 5. **Culture and language:** where each dish comes from, when it is traditionally eaten, the names of key ingredients in Polish, Lithuanian and Filipino, and the similarities and differences between the three dumplings
-
+ 
 ---
-
+ 
 ## How Will They Learn It?
-
+ 
 Each kitchen follows the same pattern: **show → try → check**. The steps build on each other: making dough, then filling, then folding, then cooking. Each country also gets slightly harder, from the simple pierogi fold to the more delicate siomai pleats.
-
-**1. Show: learn mode.** A friendly guide character from each country demonstrates every step, with voice-over, highlighted objects and hints. The guide says each ingredient's name in its own language (e.g. cheese: *ser* in Polish, *sūris* in Lithuanian, *keso* in Filipino).
-
+ 
+**1. Show: learn mode.** A friendly dumpling guide from each country cheers the player on, with hints, highlighted objects and culture cards for every step. Each ingredient has a floating label with its name in the kitchen's language and English underneath (e.g. onion: *cebula* in Polish, *svogūnas* in Lithuanian, *sibuyas* in Filipino).
+ 
 **2. Try: learning by doing.** The player uses real hand movements rather than button presses. They pick up ingredients, crack eggs, knead and roll dough, press out circles, spoon in the filling and pinch the edges closed. This builds muscle memory of the actual technique, which is much closer to real cooking than clicking through a menu. Because the game is in passthrough, the player stays safely in their own space and can walk between stations placed around the room: the fridge for ingredients, the counter for preparing, and the stove for cooking.
-
+ 
 **3. Check: feedback, scoring and progression.**
 - The game reacts straight away to mistakes: dough that is too dry, a dumpling that bursts because it wasn't sealed, a pot left boiling too long.
 - At the end of each dish the player gets a score (out of three stars) and tips for improving.
-- *Challenge mode* removes the hints, so the player has to remember the recipe on their own, sometimes against a timer.
-- A short ingredient quiz checks the language and culture facts: the guide asks for an ingredient by its local name, and the player picks it up.
-
+- *Challenge mode* removes the hints, so the player has to remember the recipe on their own. A timer badge is ready in the UI for a possible timed version.
+- *(Stretch goal)* A short ingredient quiz checks the language and culture facts: the guide asks for an ingredient by its local name, and the player picks it up.
+ 
 **Culture cards and passport stamps.** Short facts, stories and traditions unlock as the player completes steps and are collected in their passport, giving a sense of progress and a reason to replay.
-
-**The final table.** After finishing all three kitchens, the player sets a table with all three dumplings side by side and compares them: dough, filling, shape and cooking method.
-
+ 
+**The final table** *(stretch goal)*. After finishing all three kitchens, the player sets a table with all three dumplings side by side and compares them: dough, filling, shape and cooking method.
+ 
 ---
-
+ 
 ## Technology and Interaction Libraries
-
+ 
 | Technology | Purpose |
 |------------|---------|
 | **Godot Engine 4** | Game engine for building the kitchens and game logic (GDScript) |
@@ -68,24 +66,31 @@ Each kitchen follows the same pattern: **show → try → check**. The steps bui
 | **Godot physics (Jolt or built-in)** | Realistic behaviour for ingredients, pots and utensils |
 | **Git + GitHub** | Version control and collaboration |
 | **Hand Pose Detector** | Recognising hand poses (pinch, fist, flat hand) for kneading, folding and sealing dumplings |
-
-We will start from [Godó Hands](https://github.com/skooter500/hands), which already has hand tracking, the Hand Pose Detector, OpenXR Vendors and XR Tools set up, and use [Quest:SDG](https://github.com/skooter500/questsdg) as a reference for Scene SDK placement, voice-over and 3D UI.
-
+ 
+We will start from [Godó Hands](https://github.com/skooter500/hands), which already has hand tracking, the Hand Pose Detector, OpenXR Vendors and XR Tools set up, and use [Quest:SDG](https://github.com/skooter500/questsdg) as a reference for Scene SDK placement and 3D UI.
+ 
 ### Godot systems we plan to use
-
+ 
+<details>
+<summary>Show the Godot systems</summary>
+ 
 | System | What it does in our game |
 |--------|--------------------------|
 | **Signals** | Tell the game when a step is completed (dough kneaded, dumpling sealed), which unlocks the next step and updates the score |
-| **Timers** | Cooking times, challenge-mode countdowns, and cooking states (raw → cooked → burnt) |
-| **Tweens** | Smooth animations: dough changing shape, stamps landing in the passport, UI popping in |
+| **Timers** | Cooking times and cooking states (raw → cooked → burnt) |
+| **Tweens** | Smooth animations: dough changing shape, stamps landing in the passport, UI popping in, the dumpling guides hopping and spinning |
 | **Particles** | Steam from pots, flour puffs when kneading, sparkles when a step is done well |
 | **Shaders** | Dough and dumplings changing colour as they cook or brown |
-| **AnimationPlayer** | Guide characters' gestures and demonstrations |
 | **Scene switching** | Moving between the passport menu, the three kitchens and the final table |
 | **Reusable scenes** | One `Ingredient`, `Dumpling` and `CookingStation` scene used in all three kitchens, configured per recipe |
-
+ 
+</details>
+ 
 ### Key interactions
-
+ 
+<details>
+<summary>Show the key interactions</summary>
+ 
 - **Grab:** picking up and placing ingredients and tools
 - **Gesture:** kneading, rolling, folding and pinching with hand tracking
 - **Point and press:** choosing a country in the passport menu and pressing physical buttons on the stove
@@ -93,87 +98,185 @@ We will start from [Godó Hands](https://github.com/skooter500/hands), which alr
 - **Pour and stir:** adding water, flour and fillings
 - **Move around the room:** walking between the fridge, counter and stove stations
 - **Speak (stretch goal):** saying an ingredient's name out loud to ask for it; we will investigate speech recognition options on Quest, with pointing as the fallback
-
+ 
+</details>
+ 
 ---
-
+ 
 ## Look, Sound and Feel
-
+ 
 - **Visual style:** a cosy, cute style with rounded shapes and warm colours. We will make our **own models** of the dumplings, ingredients, tools and guide characters, with materials and UI that match the style of our poster.
-- **Sound:** spatial sound effects for every main action (sizzling, boiling, chopping, the stamp), music inspired by each country, and **voice-over that we record ourselves** in Polish, Lithuanian and Filipino with English subtitles.
+- **Sound:** spatial sound effects for every main action (boiling, kneading, rolling, chopping, the stamp) and music for each kitchen. Hints are written in English with the key ingredient words in Polish, Lithuanian and Filipino. *(We planned to record voice-over too, but cut it to focus on the cooking interactions.)*
 - **Juice:** tweens, particles, glowing highlights and **haptics** (a small vibration when kneading, pinching a seal or landing a stamp) so every interaction feels good.
 - **Comfort:** passthrough and no artificial movement to avoid motion sickness, large readable text, objects at real-world scale, and everything within reach. Any asset we don't make ourselves will be credited with a link.
-
+ 
 ---
-
+ 
 ## Testing Plan
-
+ 
+<details>
+<summary>Show the testing plan</summary>
+ 
 - Test each kitchen on the Quest as soon as it is playable, starting with ourselves.
 - Test with classmates, friends and family, including people who have never cooked these dishes, and watch where they get stuck.
 - Record what we change after each round of testing and include it in the reflection.
-
+ 
+</details>
+ 
 ---
-
+ 
 ## Project Management
-
+ 
+<details>
+<summary>Show how we managed the project</summary>
+ 
 - **Branches:** one feature branch per feature (e.g. `feature/dough-kneading`, `feature/polish-kitchen`), merged into `main` through pull requests.
 - **Commits:** 30–40 commits with clear messages, spread evenly across the three of us.
 - **Contributing back:** if we fix or improve anything in a starter repo, we will open a pull request for it.
 - **Video:** a public YouTube video showing all features, embedded in this README.
-
-
+ 
+</details>
+ 
 ## Plan and Milestones
-
+ 
+<details>
+<summary>Show our original four-week plan</summary>
+ 
 We have about four weeks, so we build one complete kitchen first and get it on the Quest straight away. The other two kitchens reuse the same scenes with different ingredients, steps, guide and window view, so each new kitchen is mostly content rather than new code.
-
+ 
 | Week | Milestone |
 |------|-----------|
 | 1    | Starter project (Godó Hands) running on the Quest in passthrough. Cooking station placed on the real table with the Scene SDK. Reusable `Ingredient`, `Dumpling` and `CookingStation` scenes. Pick up ingredients, fold one pierogi with hand gestures, and boil it. |
 | 2    | Recipe step system using signals (each recipe defined as data so kitchens can share it). Guide hints, feedback for mistakes, timers for cooking states, star score and passport stamp. Polish kitchen complete with show → try → check. First test with classmates. |
-| 3    | Lithuanian and Filipino kitchens built from the shared scenes. Passport menu and scene switching. Voice-over and culture cards for all three. Second round of testing, then fixes. |
+| 3    | Lithuanian and Filipino kitchens built from the shared scenes. Passport menu and scene switching. Culture cards for all three. Second round of testing, then fixes. |
 | 4    | Juice: tweens, particles, haptics, cooking shader. Challenge mode (hints off). Bug fixing on the Quest, README sections, YouTube video and demo practice. |
-
+ 
 **Minimum version (end of week 2):** one full kitchen (Poland) with show → try → check, scoring and a passport stamp, running on the Quest.
 **If time is short:** the second and third kitchens use simpler fold gestures and fewer steps.
 **Stretch goals:** the final table comparing all three dumplings, the ingredient quiz, and speech input for ingredient names.
-
+ 
+</details>
+ 
 ---
-
+ 
 ## How to Use It
-
-*[To be completed: how to install the game on a Quest, start it and play.]*
-
+ 
+**You need:** a Meta Quest 3 / 3S (or Quest Pro) with developer mode on, a USB-C cable, and a table to cook at.
+ 
+**Install** *[Pati/Saule: check these steps]*
+1. Open the project in **Godot 4.7** (standard version, not .NET). Install the Android build template (Project → Install Android Build Template) and set the Java and Android SDK paths in Editor Settings → Export → Android.
+2. Plug in the Quest, put it on and allow USB debugging.
+3. Press the **Remote Deploy** (Android) button at the top right of the Godot editor. The game builds and starts on the headset.
+ 
+**Play** *[Pati/Saule: correct to match the final game]*
+1. Stand at a table. The cooking station appears on your real table through passthrough.
+2. Open your passport and choose a country.
+3. Follow the guide's hints: pick up ingredients and tools with your hands, then knead, roll, cut, fill, fold and cook your dumplings.
+4. Mistakes have consequences: an unsealed pierogi bursts in the water, cepelinai made with wet potato fall apart, and anything left too long overcooks.
+5. Finish the dish to get up to **three stars**, a tip, a culture card and a **passport stamp**. Collect all three stamps!
+ 
+**Controls:** hand tracking (pinch or grab to pick things up) or the Touch controllers (grip to grab).
+ 
+**Testing without a headset:** open `scenes/ui/passport_book.tscn` and press **F6** to flip through the passport with the mouse. For the game systems, open `scenes/test/systems_sandbox.tscn` and press **F6**. Keys are shown on screen (SPACE completes a step, S seals, C puts the dumpling in or out of the pot, L switches to the Lithuanian recipe).
+ 
 ## How It Works
-
-*[To be completed: overview of the main scenes and scripts and how they connect.]*
-
+ 
+### Project layout
+ 
+| Folder | What's inside |
+|--------|---------------|
+| `assets/` | Models, materials, shaders, particle effects, audio and UI theme |
+| `art_source/` | Blender source files for every model |
+| `data/recipes/` | Recipe data for pierogi, cepelinai and siomai |
+| `systems/` | Game logic scripts: recipe, cooking, filling, effects, passport |
+| `scenes/` | Kitchens, UI, gameplay objects and test sandboxes |
+| `content/` | Kitchen text (hints, tips, culture cards), the colour palette, the poster and the full credits list |
+ 
+### Recipes as data *[Saule: check/expand]*
+Each dumpling is a **Recipe** resource in `data/recipes/` made of **RecipeSteps**. Each step has an id, a title, a hint, and optionally a culture card. The recipe also holds the mistake messages and the tips for one, two and three stars. All three kitchens share the same code: adding a kitchen means writing a new recipe file, not new scripts.
+ 
+The **RecipeManager** runs the current recipe. Interaction code tells it what happened with `complete_step(&"roll_dough")` and `report_mistake(&"burst")`, and it emits **signals** (step completed, mistake made, recipe completed) that the rest of the game listens to. Any script can find it with `RecipeManager.find_in(get_tree())`, so nothing depends on fixed node paths.
+ 
+### Scoring and the passport *[Saule: check/expand]*
+The **scorer** turns mistakes and time into a **three-star** score. **PassportData** is an autoload that remembers which stamps the player has earned across scenes. The **RecipePresenter** drives the UI: it shows each step's hint, pops up culture cards, fills in the result card and stamps the passport.
+ 
+The **passport book** (`scenes/ui/passport_book.tscn`) is the player's menu: a cover, a stamps page with each country's stars and a **Visit** button, and a culture page whose cards unlock as stamps are earned. It reads PassportData by itself, plays a banner once all three stamps are collected, and has a hints on/off switch for challenge mode. The result card has a **Cook again** button, and a **Passport** button takes the player back from a kitchen.
+ 
+### Cooking
+Every dumpling uses our **cooking shader**, which blends between raw, cooked and burnt colours with one value, `cook_amount` (0 → 1 → 2). The **Cookable** script runs a cooking timer and sets `cook_amount` on every cooking material on the dumpling, so pierogi, cepelinai and siomai all cook the same way. Each material is *local to scene*, so every dumpling cooks separately.
+ 
+The **CookingPot** has a water level and turns on its steam, bubbles and boiling sound while it's heated. A **SnapHeatSource** makes the pot boil while it sits in the stove's snap zone, and stop when it's lifted off.
+ 
+### Mistakes
+Each kitchen has a "you didn't seal it" version that gets swapped in at the same spot: a **burst pierogi**, **broken cepelinai** (potato not squeezed enough) and an **opened siomai**. Under- and over-cooking come from the shader, and a **SnapStepTrigger** on the plate checks whether the dumpling you serve is cooked properly.
+ 
+### Filling, scooping and prep
+The **filling bowl**, **sour cream** and **flour pile** shrink in tweened steps as the player uses them. The **filling spoon** scoops from a bowl and tips a filling blob onto the dough. Ingredients are prepared with tools (knife, peeler, cracking an egg on a bowl's rim), which swaps them into chopped, peeled or cracked versions. Each kitchen has an empty **mixing bowl** whose contents grow as ingredients go in.
+ 
+### Language labels and guides
+Every starting ingredient has an **IngredientLabel**: a floating name that asks the RecipeManager which country's recipe is running and shows the word in Polish, Lithuanian or Filipino with English underneath. The same onion says *cebula*, *svogūnas* or *sibuyas* depending on the kitchen. Each kitchen also has a **dumpling guide** (a 2D cut-out in the poster style) that turns to face the player, bobs, hops on every new step, shakes "no" on a mistake and spins when the dish is done, all by listening to the RecipeManager's signals.
+ 
+### Interactions *[Pati: please write this part]*
+*Pickables, snap zones, hand pose gestures (kneading, pinching, rolling, pressing), table placement with the Scene SDK, and how they call the RecipeManager.*
+ 
+### Look and feel
+- **Toon shading** on every material, with colours taken from our poster (`content/PALETTE.md`), so all three kitchens match.
+- **Shaders** add detail without textures: bamboo slats and grain, stainless steel grater holes, woven linen, wet grated potato shreds and a gingham tablecloth in each country's stamp colour.
+- **Particles** for steam, bubbles, flour, sparkles and water drips, and **tweens** for the stars popping in and the stamp thumping down.
+- **UI** is made of 2D scenes with one shared theme (Fredoka and Nunito fonts, cream panels, raspberry buttons), shown in VR on XR Tools' Viewport2Din3D panels.
+ 
 ## What We Built Ourselves
-
-*[To be completed.]*
-
+ 
+**Chloe – look and sound**
+- **3D models (Blender):** pierogi, burst pierogi, cepelinai, broken cepelinai, siomai, opened siomai, pot, stove, plate, spoon, glass (dough cutter), rolling pin, filling bowl, bamboo steamer (basket and lid), box grater, squeezing cloth, knife, chopping board, peeler, slotted spoon, water jug, egg shells, table, tablecloth, and ingredients (potato, cheese, onion, flour, egg, shrimp, carrot)
+- **Prepared ingredients and props:** chopped, peeled, cracked and mashed versions of the ingredients, dough sheets and circles, fillings, toppings, wrappers, dipping sauce and mixing bowls
+- **Shaders:** cooking (raw → cooked → burnt), onion colour gradient, bamboo slats and wall, grater holes, skimmer holes, linen, grated potato, gingham
+- **Particles:** steam, boiling bubbles, flour puff, sparkle, water drip
+- **UI:** theme from our poster, the passport book (cover, stamps page with stars and Visit buttons, culture-card page, hints switch, all-stamps banner), star score, country stamps, result card with Cook again, Passport button, timer badge, hint bubble, culture card, star and heart icons
+- **Language labels:** floating ingredient names that switch between Polish, Lithuanian and Filipino with the kitchen
+- **Dumpling guides:** 2D pierogi, cepelinai and siomai mascots and the script that makes them react to the recipe
+- **Poster:** original design, updated for cepelinai
+- **Sound:** audio buses, sound effects and music for each kitchen, sounds on the pot, stars and stamp
+- **Content:** colour palette, kitchen text and culture cards for all three kitchens, siomai recipe data, credits list
+- **Art sandboxes** for each kitchen
+- **Fix:** made two XR Tools scripts load in Godot 4.7
+ 
+**Saule – game systems** *[Saule: check/expand]*
+- Recipe step system: `Recipe` / `RecipeStep` resources, `RecipeManager` with signals, pierogi and cepelinai recipes
+- Cooking: `Cookable` (raw / cooked / burnt timer with burst swap) and `CookingPot` (water level, steam, bubbles, boil sound)
+- Filling: scoopable bowl, filling spoon, flour pile and stock that shrink in tweened steps
+- Three-star scoring, `PassportData` autoload, `RecipePresenter` driving all the UI on VR panels, `EffectSpawner`
+- Snap helpers (`SnapHeatSource`, `SnapStepTrigger`) and the keyboard systems test bench
+ 
+**Patrycja – interactions** *[Pati: fill in]*
+- Polish kitchen scene, pickables, snap zones, hand gestures, table placement, …
+ 
 ## What We Borrowed
+ 
+- **Starter kit and addons:** [Godó Hands](https://github.com/skooter500/hands) by Bryan Duggan, [Godot XR Tools](https://github.com/GodotVR/godot-xr-tools), [Godot OpenXR Vendors](https://github.com/GodotVR/godot_openxr_vendors), [Hand Pose Detector](https://github.com/Malcolm-Nixon/GodotXRHandPoseDetector) and [Debug Draw 3D](https://github.com/DmitriySalnikov/godot_debug_draw_3d) (all MIT). We fixed two XR Tools scripts so they load in Godot 4.7.
+- **Fonts:** [Fredoka](https://fonts.google.com/specimen/Fredoka) and [Nunito](https://fonts.google.com/specimen/Nunito) from Google Fonts (SIL Open Font License).
+- **Sound effects and music:** 11 sound effects and the kitchen music from [Freesound](https://freesound.org), all CC0.
+ 
+**Full list with every author, licence and link:** [content/credits.md](content/credits.md)
 
-*[To be completed: assets, code and tutorials used, with links.]*
 
 ## Video
-
-*[YouTube video to be embedded here.]*
-
+ 
+*[Video coming soon.]*
+ 
 ## Reflection
-
+ 
 *[To be completed: what we learned, what went well, and what we would do differently.]*
-
+ 
 ---
-
+ 
 ## Team
-
-[Can be revised/changed.]
-
+ 
 | Name     | Main role                                   | Kitchen lead          |
 |----------|---------------------------------------------|-----------------------|
 | Patrycja | Interactions: hand tracking, gestures (Hand Pose Detector), XR Tools pickables and snap zones | 🇵🇱 Poland – Pierogi |
 | Saule    | Game systems: recipe step system, signals, scoring, timers, passport, scene switching | 🇱🇹 Lithuania – Cepelinai |
-| Chloe    | Look and sound: models, shaders, particles, UI, spatial audio, voice-over recording | 🇵🇭 Philippines – Siomai |
-
-Each of us leads the kitchen from our own country: its recipe steps, culture cards, guide character and voice-over in our language. We all work on shared systems through feature branches and pull requests, and aim for an even spread of commits.
-
-*Roles to be decided.*
+| Chloe    | Look and sound: models, shaders, particles, UI, sound effects and music | 🇵🇭 Philippines – Siomai |
+ 
+Each of us leads the kitchen from our own country: its recipe steps, culture cards, guide character and the words in our language. We all work on shared systems through feature branches and pull requests, and aim for an even spread of commits.
+ 
