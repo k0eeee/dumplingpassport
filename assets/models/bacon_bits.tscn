@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://fdn7uao5fudj"]
 
 [ext_resource type="Material" uid="uid://7svp8dosl6ov" path="res://assets/materials/bacon.tres" id="1_k2l6h"]
+[ext_resource type="PackedScene" uid="uid://deb0nq7qoq1b0" path="res://scenes/ui/ingredient_label.tscn" id="2_cahk2"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_toh0m"]
 size = Vector3(0.008, 0.006, 0.01)
@@ -56,3 +57,11 @@ surface_material_override/0 = ExtResource("1_k2l6h")
 transform = Transform3D(-0.94776845, 0, 0.3189592, 0, 1, 0, -0.3189592, 0, -0.94776845, -0.031119818, 0.00904976, 0.042570733)
 mesh = SubResource("BoxMesh_toh0m")
 surface_material_override/0 = ExtResource("1_k2l6h")
+
+[node name="ingredient_label" parent="." unique_id=136153048 instance=ExtResource("2_cahk2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0004054606, 0.09611925, 0.0031840168)
+text = "crispy bacon"
+english = "crispy bacon"
+polish = ""
+lithuanian = "spirgai"
+filipino = ""

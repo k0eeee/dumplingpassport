@@ -8,7 +8,7 @@
 
 [node name="spoon2" parent="." unique_id=1419292457 instance=ExtResource("1_l8xje")]
 
-[node name="spoon" parent="spoon2" index="0" unique_id=1805833615]
+[node name="spoon" parent="spoon2" index="0" unique_id=306134234]
 surface_material_override/0 = ExtResource("2_8jpcn")
 
 [node name="filling" parent="." unique_id=1935926106 instance=ExtResource("3_8jpcn")]

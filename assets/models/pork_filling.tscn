@@ -1,13 +1,33 @@
 [gd_scene format=3 uid="uid://bucu6kk3ae5ha"]
 
 [ext_resource type="PackedScene" uid="uid://b34jt4b5w3uw3" path="res://assets/models/filling_blob.tscn" id="1_a8ik5"]
-[ext_resource type="Material" uid="uid://c3iuvqwnkrwiv" path="res://assets/materials/siomai_filling_cooking.tres" id="2_x3u7h"]
+[ext_resource type="Shader" uid="uid://xt78nmt2s44n" path="res://assets/shaders/cooking.gdshader" id="2_x3u7h"]
+[ext_resource type="PackedScene" uid="uid://deb0nq7qoq1b0" path="res://scenes/ui/ingredient_label.tscn" id="3_m1lvl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x3u7h"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("2_x3u7h")
+shader_parameter/raw_color = Color(0.9137255, 0.6627451, 0.60784316, 1)
+shader_parameter/cooked_color = Color(0.78431374, 0.5411765, 0.41568628, 1)
+shader_parameter/burnt_color = Color(0.47843137, 0.2901961, 0.18039216, 1)
+shader_parameter/cook_amount = 0.0
 
 [node name="pork_filling" type="Node3D" unique_id=1056792528]
 
 [node name="filling_blob" parent="." unique_id=1935926106 instance=ExtResource("1_a8ik5")]
 
 [node name="MeshInstance3D" parent="filling_blob" index="0" unique_id=912407344]
-surface_material_override/0 = ExtResource("2_x3u7h")
+surface_material_override/0 = SubResource("ShaderMaterial_x3u7h")
+
+[node name="ingredient_label" parent="." unique_id=136153048 instance=ExtResource("3_m1lvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00030252337, 0.06776485, 0)
+text = "giniling na baboy
+(meat)"
+english = "meat"
+polish = ""
+lithuanian = "mėsa"
+filipino = "giniling na baboy"
+preview_country = "Philippines"
 
 [editable path="filling_blob"]

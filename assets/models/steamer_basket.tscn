@@ -10,7 +10,7 @@
 
 [node name="steamer_basket2" parent="." unique_id=1553823938 instance=ExtResource("1_7jep0")]
 
-[node name="steamer_basket" parent="steamer_basket2" index="0" unique_id=1952488589]
+[node name="steamer_basket" parent="steamer_basket2" index="0" unique_id=818535081]
 surface_material_override/0 = ExtResource("2_7nymh")
 surface_material_override/1 = ExtResource("3_tv1vb")
 surface_material_override/2 = ExtResource("4_7gms6")

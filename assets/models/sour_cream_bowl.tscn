@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://jtsthdndm4u0" path="res://assets/models/filling_bowl.tscn" id="1_31wxs"]
 [ext_resource type="Material" uid="uid://b4ubcwfq16uk" path="res://assets/materials/sour_cream.tres" id="2_1ghj5"]
 [ext_resource type="Material" uid="uid://dxmdm7r67bcqp" path="res://assets/materials/burner.tres" id="3_ftod0"]
+[ext_resource type="PackedScene" uid="uid://deb0nq7qoq1b0" path="res://scenes/ui/ingredient_label.tscn" id="4_1ghj5"]
 
 [node name="sour_cream_bowl" type="Node3D" unique_id=1746036084]
 
@@ -13,6 +14,14 @@ surface_material_override/0 = ExtResource("2_1ghj5")
 
 [node name="filling_bowl" parent="filling_bowl/model" parent_id_path=PackedInt32Array(328524224, 2086914182) index="0" unique_id=1102752269]
 surface_material_override/0 = ExtResource("3_ftod0")
+
+[node name="ingredient_label" parent="." unique_id=136153048 instance=ExtResource("4_1ghj5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11565325, -0.00082315505)
+text = "sour cream"
+english = "sour cream"
+polish = ""
+lithuanian = "grietinė"
+filipino = ""
 
 [editable path="filling_bowl"]
 [editable path="filling_bowl/model"]

@@ -14,6 +14,9 @@ size = Vector3(0.025, 0.002, 0.003)
 [node name="flour" parent="flour/flour2" parent_id_path=PackedInt32Array(1459714677, 968455116) index="0" unique_id=1867556562]
 surface_material_override/0 = ExtResource("2_nqmho")
 
+[node name="ingredient_label" parent="flour" index="1" unique_id=136153048]
+visible = false
+
 [node name="shred" type="MeshInstance3D" parent="." unique_id=608808692]
 transform = Transform3D(-0.9715491, 0, -0.23683818, 0, 1, 0, 0.23683818, 0, -0.9715491, 0.07402343, 0.0023248156, 0.015956916)
 material_override = ExtResource("3_o2eev")

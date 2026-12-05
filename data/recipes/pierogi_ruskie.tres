@@ -38,8 +38,8 @@ script = ExtResource("2_step")
 id = &"boil"
 title = "Boil the pierogi"
 hint = "Drop your pierogi into the boiling water. When they float to the top, they're ready!"
-culture_title = "Wigilia"
-culture_body = "On Christmas Eve, Polish families share a meatless dinner of twelve dishes – and pierogi are always on the table. \"Ruskie\" doesn't mean Russian: it comes from Ruś Czerwona, an old region that is now part of Poland and Ukraine."
+culture_title = "Pierogi"
+culture_body = "On Wigilia (Christmas Eve), Polish families share a meatless dinner of twelve dishes – and pierogi are always on the table. \"Ruskie\" doesn't mean Russian: it comes from Ruś Czerwona, an old region now in Poland and Ukraine."
 culture_word = "smacznego! = enjoy your meal!"
 
 [sub_resource type="Resource" id="Resource_serve"]

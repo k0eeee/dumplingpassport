@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="21_quq03"]
 [ext_resource type="AudioStream" uid="uid://ccy1bxgeohlgh" path="res://assets/audio/music_philippines.wav" id="22_mcwbp"]
 [ext_resource type="PackedScene" uid="uid://b5ghlc4i5hher" path="res://scenes/ui/passport_page.tscn" id="22_xdti7"]
+[ext_resource type="PackedScene" uid="uid://ctr28kpklgmqk" path="res://scenes/mascots/mascot_siomai.tscn" id="23_1pxxl"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_y434a"]
 
@@ -123,13 +124,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39137167, 0.75, 0.21544732
 [node name="tablecloth" parent="." unique_id=1772180598 instance=ExtResource("20_8hf5y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 
-[node name="tablecloth" parent="tablecloth/tablecloth2" parent_id_path=PackedInt32Array(1772180598, 199959146) index="0" unique_id=1665485174]
+[node name="tablecloth" parent="tablecloth/tablecloth2" parent_id_path=PackedInt32Array(1772180598, 199959146) index="0" unique_id=317912055]
 surface_material_override/0 = SubResource("ShaderMaterial_1pxxl")
 
 [node name="music" type="AudioStreamPlayer" parent="." unique_id=528914650]
 stream = ExtResource("22_mcwbp")
 autoplay = true
 bus = &"Music"
+
+[node name="mascot_siomai" parent="." unique_id=1997431138 instance=ExtResource("23_1pxxl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1, -0.35)
 
 [editable path="tablecloth"]
 [editable path="tablecloth/tablecloth2"]

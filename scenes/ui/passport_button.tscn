@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://k0e0gq28tfr4"]
+
+[ext_resource type="Theme" uid="uid://bcccvljl5bma1" path="res://assets/ui/dumpling_theme.tres" id="1_fgijq"]
+
+[node name="passport_button" type="PanelContainer" unique_id=1809946169]
+custom_minimum_size = Vector2(260, 80)
+offset_right = 313.0
+offset_bottom = 137.0
+theme = ExtResource("1_fgijq")
+
+[node name="PassportButton" type="Button" parent="." unique_id=417864305]
+custom_minimum_size = Vector2(260, 80)
+layout_mode = 2
+theme = ExtResource("1_fgijq")
+theme_override_font_sizes/font_size = 34
+text = "📖 Passport"

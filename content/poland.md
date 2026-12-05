@@ -22,6 +22,6 @@
 - 1 star: "Good try! Keep an eye on the pot so they don't overcook."
 
 ## Culture card
-- Title: Wigilia
-- Body: On Christmas Eve, Polish families share a meatless dinner of twelve dishes – and pierogi are always on the table. "Ruskie" doesn't mean Russian: it comes from Ruś Czerwona, an old region that is now part of Poland and Ukraine.
+- Title: Pierogi
+- Body: On Wigilia (Christmas Eve), Polish families share a meatless dinner of twelve dishes – and pierogi are always on the table. "Ruskie" doesn't mean Russian: it comes from Ruś Czerwona, an old region now in Poland and Ukraine.
 - Word: smacznego! = enjoy your meal!
