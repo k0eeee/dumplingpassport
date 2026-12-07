@@ -36,6 +36,7 @@
 [ext_resource type="PackedScene" uid="uid://caclyxcro7t0e" path="res://scenes/interactables/cheese_pickable.tscn" id="34_p3m2k"]
 [ext_resource type="PackedScene" uid="uid://bvflqvdlgqmo3" path="res://scenes/interactables/onion_pickable.tscn" id="35_a0s5q"]
 [ext_resource type="PackedScene" uid="uid://m5lvmkbek5jd" path="res://scenes/interactables/knife_pickable.tscn" id="36_vr13h"]
+[ext_resource type="PackedScene" uid="uid://bckpusrjk3cw0" path="res://scenes/interactables/rolling_pin_pickable.tscn" id="37_ldxow"]
 
 [sub_resource type="Resource" id="Resource_c8e3v"]
 script = ExtResource("11_ii477")
@@ -441,6 +442,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.454, 0.75, -0.85)
 
 [node name="Knife" parent="." unique_id=1475841526 instance=ExtResource("36_vr13h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.75, -0.3)
+
+[node name="RollingPin" parent="." unique_id=1278591206 instance=ExtResource("37_ldxow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.75, -0.25)
 
 [connection signal="pose_ended" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_ended"]
 [connection signal="pose_started" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_started"]
