@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://7ovtgp3xrbc0"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_5uauq"]
+[ext_resource type="PackedScene" path="res://scenes/systems/filling_spoon.tscn" id="2_apvnr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tqcqc"]
+size = Vector3(0.04, 0.03, 0.172)
+
+[node name="Spoon" unique_id=1440538136 instance=ExtResource("1_5uauq")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+shape = SubResource("BoxShape3D_tqcqc")
+
+[node name="FillingSpoon" parent="." index="1" unique_id=1458241130 instance=ExtResource("2_apvnr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.018, 0, 0)
