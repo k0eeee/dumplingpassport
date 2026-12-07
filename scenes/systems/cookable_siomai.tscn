@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://systems/cooking/cookable.gd" id="1_cookable"]
+[ext_resource type="PackedScene" path="res://assets/models/siomai.tscn" id="2_siomai"]
+[ext_resource type="PackedScene" path="res://assets/models/siomai_opened.tscn" id="3_opened"]
+
+[node name="CookableSiomai" type="Node3D"]
+script = ExtResource("1_cookable")
+burst_scene = ExtResource("3_opened")
+burst_mistake = &"opened"
+
+[node name="Model" parent="." instance=ExtResource("2_siomai")]

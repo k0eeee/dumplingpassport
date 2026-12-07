@@ -26,6 +26,10 @@ const MAX_COOK_AMOUNT := 2.0
 
 ## Scene to swap in when the dumpling bursts, e.g. assets/models/burst_pierogi.tscn.
 @export var burst_scene: PackedScene
+## The mistake to report when it bursts. Pierogi and cepelinai "burst"; siomai "opened".
+## CookWatcher passes this on to the recipe, so it must match a key in the recipe's
+## mistake_messages.
+@export var burst_mistake: StringName = &"burst"
 ## Seconds of cooking to go from raw (0) to cooked (1).
 @export var raw_to_cooked_seconds: float = 20.0
 ## Seconds of cooking to go from cooked (1) to burnt (2).

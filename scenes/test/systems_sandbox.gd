@@ -2,7 +2,7 @@ extends Node3D
 ## Keyboard test bench for the game systems. No headset needed: open this scene and press F6.
 ##
 ##   SPACE  finish the current recipe step      M  report a mistake
-##   R      restart recipe + new dumpling       L  switch Polish / Lithuanian recipe
+##   R      restart recipe + new dumpling       L  switch Polish / Lithuanian / Filipino recipe
 ##   S      seal / unseal the dumpling          C  put the dumpling in / out of the pot
 ##   H      heat the pot on / off               UP / DOWN  more / less water
 ##   Q      scoop filling with the spoon        T  tip the spoon onto the dough
@@ -18,11 +18,13 @@ extends Node3D
 const RECIPE_PATHS: Array[String] = [
 	"res://data/recipes/pierogi_ruskie.tres",
 	"res://data/recipes/cepelinai.tres",
+	"res://data/recipes/siomai.tres",
 ]
 const PIEROGI_SCENE := preload("res://scenes/systems/cookable_pierogi.tscn")
 const CEPELIN_SCENE := preload("res://scenes/systems/cookable_cepelinai.tscn")
+const SIOMAI_SCENE := preload("res://scenes/systems/cookable_siomai.tscn")
 const PIEROGI_REST_POSITION := Vector3(0.1, 0.75, 0.0)
-const COOKING_STEPS: Array[StringName] = [&"boil", &"simmer"]
+const COOKING_STEPS: Array[StringName] = [&"boil", &"simmer", &"steam"]
 const UI_COLUMN_X := 560.0
 
 var _recipes: Array[Recipe] = []
@@ -60,8 +62,6 @@ func _ready() -> void:
 	_restart()
 	_result_card.visible = false
 	_culture_card.visible = false
-	print("DEBUG recipes loaded: ", _recipes)
-	print("DEBUG presenter links: ", _presenter.manager, " | ", _presenter.hint_bubble, " | ", _presenter.result_card)
 
 
 func _process(_delta: float) -> void:
@@ -81,7 +81,6 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			_restart()
 		KEY_L:
 			_recipe_index = (_recipe_index + 1) % _recipes.size()
-			print("DEBUG switching to recipe ", _recipe_index, ": ", _recipes[_recipe_index])
 			_restart()
 		KEY_S:
 			_pierogi.sealed = not _pierogi.sealed
@@ -130,6 +129,8 @@ func _spawn_pierogi() -> void:
 	var scene: PackedScene = PIEROGI_SCENE
 	if _recipes[_recipe_index].id == &"cepelinai":
 		scene = CEPELIN_SCENE
+	elif _recipes[_recipe_index].id == &"siomai":
+		scene = SIOMAI_SCENE
 	_pierogi = scene.instantiate() as Cookable
 	add_child(_pierogi)
 	_pierogi.position = PIEROGI_REST_POSITION
@@ -161,10 +162,13 @@ func _complete_current_step() -> void:
 
 
 func _report_example_mistake() -> void:
-	if _recipes[_recipe_index].id == &"cepelinai":
-		_manager.report_mistake(&"not_squeezed")
-	else:
-		_manager.report_mistake(&"dough_too_thick")
+	match _recipes[_recipe_index].id:
+		&"cepelinai":
+			_manager.report_mistake(&"not_squeezed")
+		&"siomai":
+			_manager.report_mistake(&"opened")
+		_:
+			_manager.report_mistake(&"dough_too_thick")
 
 
 func _tip_spoon() -> void:
@@ -178,7 +182,7 @@ func _use_flour() -> void:
 
 
 func _on_pierogi_burst() -> void:
-	_manager.report_mistake(&"burst")
+	_manager.report_mistake(_pierogi.burst_mistake)
 
 
 func _on_pierogi_cook_state_changed(state: Cookable.CookState) -> void:
