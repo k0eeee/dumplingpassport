@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://m5lvmkbek5jd"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_t1inl"]
+[ext_resource type="PackedScene" uid="uid://dihb68aegjxeg" path="res://assets/models/knife.tscn" id="2_64f2g"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a0s5q"]
+size = Vector3(0.22, 0.014, 0.03)
+
+[node name="Knife" unique_id=1475841526 instance=ExtResource("1_t1inl")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.007, 0)
+shape = SubResource("BoxShape3D_a0s5q")
+
+[node name="knife" parent="." index="1" unique_id=826559864 instance=ExtResource("2_64f2g")]

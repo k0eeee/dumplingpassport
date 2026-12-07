@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bvflqvdlgqmo3"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_hc1aj"]
+[ext_resource type="PackedScene" uid="uid://oyv87qenlhjh" path="res://assets/models/onion.tscn" id="2_45fbd"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_p3m2k"]
+radius = 0.036
+
+[node name="Onion" unique_id=1792677095 instance=ExtResource("1_hc1aj")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.038, 0)
+shape = SubResource("SphereShape3D_p3m2k")
+
+[node name="onion" parent="." index="1" unique_id=830110632 instance=ExtResource("2_45fbd")]

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ckycfyg2fxq87"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_hqa2d"]
+[ext_resource type="PackedScene" uid="uid://7wndfjx5ubd5" path="res://assets/models/water_jug.tscn" id="2_mksmr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8k5fs"]
+size = Vector3(0.146, 0.165, 0.09)
+
+[node name="WaterJug" unique_id=1029234404 instance=ExtResource("1_hqa2d")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.083, 0)
+shape = SubResource("BoxShape3D_8k5fs")
+
+[node name="water_jug" parent="." index="1" unique_id=1347801827 instance=ExtResource("2_mksmr")]

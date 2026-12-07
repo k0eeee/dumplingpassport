@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b1tmga3r5v65e"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_tw5fn"]
+[ext_resource type="PackedScene" path="res://scenes/systems/flour_pile.tscn" id="2_skpmt"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_orku8"]
+height = 0.032
+radius = 0.06
+
+[node name="Flour" unique_id=403444861 instance=ExtResource("1_tw5fn")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, 0)
+shape = SubResource("CylinderShape3D_orku8")
+
+[node name="FlourPile" parent="." index="1" unique_id=119495668 instance=ExtResource("2_skpmt")]
