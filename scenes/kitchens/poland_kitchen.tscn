@@ -30,6 +30,7 @@
 [ext_resource type="Script" uid="uid://dfygca7osfakf" path="res://systems/glue/snap_step_trigger.gd" id="28_ii477"]
 [ext_resource type="PackedScene" uid="uid://d0kfkaaabu325" path="res://scenes/interactables/filling_bowl_pickable.tscn" id="29_6wrxu"]
 [ext_resource type="PackedScene" uid="uid://7ovtgp3xrbc0" path="res://scenes/interactables/spoon_pickable.tscn" id="30_tqcqc"]
+[ext_resource type="PackedScene" uid="uid://b1tmga3r5v65e" path="res://scenes/interactables/flour_pickable.tscn" id="31_orku8"]
 
 [sub_resource type="Resource" id="Resource_c8e3v"]
 script = ExtResource("11_ii477")
@@ -417,6 +418,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.75, -0.45)
 
 [node name="Spoon" parent="." unique_id=1440538136 instance=ExtResource("30_tqcqc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.75, -0.3)
+
+[node name="Flour" parent="." unique_id=403444861 instance=ExtResource("31_orku8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.75, -0.45)
 
 [connection signal="pose_ended" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_ended"]
 [connection signal="pose_started" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_started"]
