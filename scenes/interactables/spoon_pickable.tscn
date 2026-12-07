@@ -6,7 +6,7 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_tqcqc"]
 size = Vector3(0.04, 0.03, 0.172)
 
-[node name="Spoon" unique_id=1440538136 instance=ExtResource("1_5uauq")]
+[node name="Spoon" unique_id=1440538136 groups=["spoon"] instance=ExtResource("1_5uauq")]
 
 [node name="CollisionShape3D" parent="." index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
