@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c3t2v27w2ya3i"]
+
+[ext_resource type="PackedScene" uid="uid://jtsthdndm4u0" path="res://assets/models/filling_bowl.tscn" id="1_5mha4"]
+[ext_resource type="Material" uid="uid://bsxe0ytschmrj" path="res://assets/materials/mashed_potato.tres" id="2_b2cwj"]
+
+[node name="mashed_potato_bowl" type="Node3D" unique_id=986905266]
+
+[node name="filling_bowl" parent="." unique_id=328524224 instance=ExtResource("1_5mha4")]
+
+[node name="filling" parent="filling_bowl" index="0" unique_id=1518776257]
+surface_material_override/0 = ExtResource("2_b2cwj")
+
+[editable path="filling_bowl"]
+[editable path="filling_bowl/model"]

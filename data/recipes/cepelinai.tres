@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://systems/recipe/recipe.gd" id="1_recipe"]
+[ext_resource type="Script" path="res://systems/recipe/recipe_step.gd" id="2_step"]
+
+[sub_resource type="Resource" id="Resource_grate"]
+script = ExtResource("2_step")
+id = &"grate_potatoes"
+title = "Grate the potatoes"
+hint = "Labas! Let's make cepelinai. First, grate the bulvės (potatoes) – back and forth on the grater!"
+
+[sub_resource type="Resource" id="Resource_squeeze"]
+script = ExtResource("2_step")
+id = &"squeeze_potatoes"
+title = "Squeeze out the water"
+hint = "Wrap the grated potato in the cloth and squeeze hard – get all the water out!"
+
+[sub_resource type="Resource" id="Resource_dough"]
+script = ExtResource("2_step")
+id = &"make_dough"
+title = "Make the dough"
+hint = "Now mix it with the mashed potato and knead it into a soft dough."
+
+[sub_resource type="Resource" id="Resource_flatten"]
+script = ExtResource("2_step")
+id = &"flatten_dough"
+title = "Flatten a ball of dough"
+hint = "Take a ball of dough and press it flat in your palm."
+
+[sub_resource type="Resource" id="Resource_filling"]
+script = ExtResource("2_step")
+id = &"add_filling"
+title = "Add the meat filling"
+hint = "Spoon some mėsa (meat) filling into the middle."
+
+[sub_resource type="Resource" id="Resource_shape"]
+script = ExtResource("2_step")
+id = &"shape"
+title = "Close and shape"
+hint = "Close it up and roll it between your hands into a zeppelin shape!"
+
+[sub_resource type="Resource" id="Resource_simmer"]
+script = ExtResource("2_step")
+id = &"simmer"
+title = "Simmer"
+hint = "Into the pot! Let them simmer gently."
+culture_title = "Cepelinai"
+culture_body = "Cepelinai are Lithuania's national dish. They're named after the zeppelin airships because of their shape – their older name is didžkukuliai, meaning \"big dumplings\"."
+culture_word = "skanaus! = enjoy your meal!"
+
+[sub_resource type="Resource" id="Resource_serve"]
+script = ExtResource("2_step")
+id = &"serve"
+title = "Serve"
+hint = "Top them with grietinė (sour cream) and spirgai (crispy bacon and onion). Skanaus! (Enjoy!)"
+
+[resource]
+script = ExtResource("1_recipe")
+id = &"cepelinai"
+display_name = "Cepelinai"
+country = "Lithuania"
+par_time = 300.0
+steps = Array[ExtResource("2_step")]([SubResource("Resource_grate"), SubResource("Resource_squeeze"), SubResource("Resource_dough"), SubResource("Resource_flatten"), SubResource("Resource_filling"), SubResource("Resource_shape"), SubResource("Resource_simmer"), SubResource("Resource_serve")])
+mistake_messages = {
+"burst": "The filling escaped! Close the dough all the way round.",
+"not_squeezed": "Oh no, it fell apart in the water! Squeeze the potato harder next time.",
+"overcooked": "They've cooked a bit too long – take them out a little sooner.",
+"undercooked": "They're still raw inside – give them a little longer in the pot."
+}
+tip_three_stars = "Perfect cepelinai! Skanu! (Delicious!)"
+tip_two_stars = "So close! Squeeze the potato a little more."
+tip_one_star = "Good try! Keep an eye on the pot while they simmer."

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://7wndfjx5ubd5"]
+
+[ext_resource type="PackedScene" uid="uid://dt5kn0gmk456p" path="res://assets/models/water_jug.glb" id="1_qxeto"]
+[ext_resource type="Material" uid="uid://b1443yqe0tvld" path="res://assets/materials/glass.tres" id="2_rs3y1"]
+[ext_resource type="Material" uid="uid://c88oj8c5rhgw1" path="res://assets/materials/water.tres" id="3_53m2k"]
+[ext_resource type="PackedScene" uid="uid://deb0nq7qoq1b0" path="res://scenes/ui/ingredient_label.tscn" id="4_rs3y1"]
+
+[node name="water_jug" type="Node3D" unique_id=1347801827]
+
+[node name="water_jug2" parent="." unique_id=408241976 instance=ExtResource("1_qxeto")]
+
+[node name="water_jug" parent="water_jug2" index="0" unique_id=900133371]
+surface_material_override/0 = ExtResource("2_rs3y1")
+surface_material_override/1 = ExtResource("3_53m2k")
+
+[node name="ingredient_label" parent="." unique_id=136153048 instance=ExtResource("4_rs3y1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20184419, 0)
+text = "woda
+(water)"
+english = "water"
+polish = "woda"
+lithuanian = ""
+filipino = "tubig"
+
+[editable path="water_jug2"]

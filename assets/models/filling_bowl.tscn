@@ -18,7 +18,7 @@ surface_material_override/0 = ExtResource("2_fyk8b")
 
 [node name="model" parent="." unique_id=2086914182 instance=ExtResource("2_w64k0")]
 
-[node name="filling_bowl" parent="model" index="0" unique_id=135724602]
+[node name="filling_bowl" parent="model" index="0" unique_id=1102752269]
 surface_material_override/0 = ExtResource("1_d66u7")
 
 [editable path="model"]

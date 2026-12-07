@@ -1,0 +1,189 @@
+[gd_scene format=3 uid="uid://fkfy50ajc4un"]
+
+[ext_resource type="PackedScene" uid="uid://1xpprl4gtpdi" path="res://assets/models/table.tscn" id="1_8hgco"]
+[ext_resource type="PackedScene" uid="uid://b65bxlxcepjxs" path="res://assets/models/pot.tscn" id="2_lpsgw"]
+[ext_resource type="PackedScene" uid="uid://jtsthdndm4u0" path="res://assets/models/filling_bowl.tscn" id="3_smq14"]
+[ext_resource type="PackedScene" uid="uid://c5e8ibs56fcrx" path="res://assets/models/spoon.tscn" id="4_2c30k"]
+[ext_resource type="PackedScene" uid="uid://ce81wmoja3lme" path="res://assets/models/plate.tscn" id="5_2fsnq"]
+[ext_resource type="PackedScene" uid="uid://cy3q6lmrlmbi1" path="res://assets/models/stove.tscn" id="6_kqi7y"]
+[ext_resource type="PackedScene" uid="uid://5qtoo13e8dlx" path="res://assets/models/egg.tscn" id="7_fdwml"]
+[ext_resource type="PackedScene" uid="uid://oyv87qenlhjh" path="res://assets/models/onion.tscn" id="8_u8x0y"]
+[ext_resource type="PackedScene" uid="uid://delp63dyp66vl" path="res://assets/effects/sparkle.tscn" id="9_tephm"]
+[ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="10_ex7wn"]
+[ext_resource type="PackedScene" uid="uid://b5ghlc4i5hher" path="res://scenes/ui/passport_page.tscn" id="11_fiqnd"]
+[ext_resource type="PackedScene" uid="uid://fdn7uao5fudj" path="res://assets/models/bacon_bits.tscn" id="13_02gii"]
+[ext_resource type="PackedScene" uid="uid://cuq1ct50bujy8" path="res://assets/models/potato.tscn" id="14_150sm"]
+[ext_resource type="PackedScene" uid="uid://ceha4vg2ye0fn" path="res://assets/models/peeled_potato.tscn" id="15_150sm"]
+[ext_resource type="PackedScene" uid="uid://bpdunyb5vuq8j" path="res://assets/models/grater.tscn" id="16_lpsgw"]
+[ext_resource type="PackedScene" uid="uid://bucu6kk3ae5ha" path="res://assets/models/pork_filling.tscn" id="16_qoemb"]
+[ext_resource type="PackedScene" uid="uid://dnms7vx7chyu1" path="res://assets/models/grated_potato.tscn" id="17_smq14"]
+[ext_resource type="PackedScene" uid="uid://biv7ovh6midgc" path="res://assets/models/cloth.tscn" id="18_2c30k"]
+[ext_resource type="PackedScene" uid="uid://bnbxrqpw7qdmj" path="res://assets/models/potato_dough.tscn" id="19_2fsnq"]
+[ext_resource type="PackedScene" uid="uid://dsq8exrb3gks" path="res://assets/models/cepelinai.tscn" id="20_kqi7y"]
+[ext_resource type="Shader" uid="uid://xt78nmt2s44n" path="res://assets/shaders/cooking.gdshader" id="21_fdwml"]
+[ext_resource type="PackedScene" uid="uid://3x5ojr62bbtn" path="res://assets/models/cepelinai_broken.tscn" id="22_2c30k"]
+[ext_resource type="PackedScene" uid="uid://dpa1bp18uo3h3" path="res://assets/models/sour_cream_bowl.tscn" id="23_2fsnq"]
+[ext_resource type="PackedScene" uid="uid://bji5d52f1vn0e" path="res://assets/models/tablecloth.tscn" id="24_2fsnq"]
+[ext_resource type="AudioStream" uid="uid://d1iawbxgul4bh" path="res://assets/audio/music_lithuania.wav" id="25_kqi7y"]
+[ext_resource type="PackedScene" uid="uid://c8dadro57yauj" path="res://scenes/mascots/mascot_cepelinai.tscn" id="26_fdwml"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_y434a"]
+
+[sub_resource type="Sky" id="Sky_n0vi3"]
+sky_material = SubResource("ProceduralSkyMaterial_y434a")
+
+[sub_resource type="Environment" id="Environment_toh0m"]
+background_mode = 2
+sky = SubResource("Sky_n0vi3")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fdwml"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("21_fdwml")
+shader_parameter/raw_color = Color(0.9137255, 0.88235295, 0.8, 1)
+shader_parameter/cooked_color = Color(0.8509804, 0.79607844, 0.6509804, 1)
+shader_parameter/burnt_color = Color(0.5411765, 0.41568628, 0.27058825, 1)
+shader_parameter/cook_amount = 1.14800005453
+
+[sub_resource type="Shader" id="Shader_2fsnq"]
+code = "shader_type spatial;
+render_mode diffuse_toon, specular_toon;
+
+uniform vec3 base_color : source_color = vec3(1.0, 0.965, 0.969);  // #FFF6F7 Cream White
+uniform vec3 check_color : source_color = vec3(0.957, 0.639, 0.698); // #F4A3B2 Rose
+uniform float square_size = 0.04; // size of each check in metres
+
+varying vec3 local_pos;
+varying vec3 local_normal;
+
+void vertex() {
+    local_pos = VERTEX;
+    local_normal = NORMAL;
+}
+
+void fragment() {
+    // use the right two directions for the top and for the hanging sides
+    vec2 uv;
+    if (abs(local_normal.y) > 0.5) {
+        uv = local_pos.xz;
+    } else if (abs(local_normal.x) > 0.5) {
+        uv = local_pos.zy;
+    } else {
+        uv = local_pos.xy;
+    }
+    float a = step(0.5, fract(uv.x / square_size));
+    float b = step(0.5, fract(uv.y / square_size));
+    // white where neither stripe, light pink where one, rose where both cross
+    ALBEDO = mix(base_color, check_color, (a + b) * 0.5);
+    ROUGHNESS = 0.9;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kqi7y"]
+render_priority = 0
+shader = SubResource("Shader_2fsnq")
+shader_parameter/base_color = Color(1, 0.965, 0.969, 1)
+shader_parameter/check_color = Color(0.9044758, 0.70815456, 0, 1)
+shader_parameter/square_size = 0.04
+
+[node name="ArtSandbox" type="Node3D" unique_id=1716778543]
+
+[node name="table" parent="." unique_id=1486490432 instance=ExtResource("1_8hgco")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=325039943]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2042498878]
+environment = SubResource("Environment_toh0m")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=311421904]
+transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 1.2, 0.5)
+
+[node name="pot" parent="." unique_id=719765429 instance=ExtResource("2_lpsgw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49770457, 0.80149096, -0.24018124)
+
+[node name="filling_bowl" parent="." unique_id=328524224 instance=ExtResource("3_smq14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00022707134, 0.75, -0.18)
+
+[node name="spoon" parent="." unique_id=1917428593 instance=ExtResource("4_2c30k")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.13634118, 0.75, -0.27725965)
+
+[node name="plate" parent="." unique_id=1798118557 instance=ExtResource("5_2fsnq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5180037, 0.75, -0.22800967)
+
+[node name="stove" parent="." unique_id=785685771 instance=ExtResource("6_kqi7y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.75, -0.200576)
+
+[node name="egg" parent="." unique_id=1032837576 instance=ExtResource("7_fdwml")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52052945, 0.75, 0.20919321)
+
+[node name="onion" parent="." unique_id=830110632 instance=ExtResource("8_u8x0y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.61178386, 0.75, 0.20672534)
+
+[node name="sparkle" parent="." unique_id=502314192 instance=ExtResource("9_tephm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36598626, 0.79152143, -0.1544976)
+
+[node name="Viewport2Din3D" parent="." unique_id=617173746 instance=ExtResource("10_ex7wn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -0.35)
+screen_size = Vector2(0.5, 0.31)
+scene = ExtResource("11_fiqnd")
+viewport_size = Vector2(1000, 620)
+transparent = 1
+scene_properties_keys = PackedStringArray()
+
+[node name="pork_filling" parent="." unique_id=1056792528 instance=ExtResource("16_qoemb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.059373558, 0.75030863, 0.17369802)
+
+[node name="bacon_bits" parent="." unique_id=1769071898 instance=ExtResource("13_02gii")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15168774, 0.75, 0.1703496)
+
+[node name="potato" parent="." unique_id=2146244192 instance=ExtResource("14_150sm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6192883, 0.75, 0.31904572)
+
+[node name="peeled_potato" parent="." unique_id=1651928826 instance=ExtResource("15_150sm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52494943, 0.75, 0.3231711)
+
+[node name="grater" parent="." unique_id=1199177219 instance=ExtResource("16_lpsgw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20871726, 0.75, -0.24405372)
+
+[node name="grated_potato" parent="." unique_id=886988661 instance=ExtResource("17_smq14")]
+transform = Transform3D(-0.14695261, 0, -0.98914355, 0, 1, 0, 0.98914355, 0, -0.14695261, -0.38905174, 0.75, 0.28916612)
+
+[node name="cloth" parent="." unique_id=985674507 instance=ExtResource("18_2c30k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3951263, 0.75, 0.16412157)
+
+[node name="potato_dough" parent="." unique_id=1063720077 instance=ExtResource("19_2fsnq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2665925, 0.75, 0.22056597)
+
+[node name="cepelinai" parent="." unique_id=2009253103 instance=ExtResource("20_kqi7y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21997009, 0.75, 0.327947)
+
+[node name="cepelinai_cooked" parent="." unique_id=1080461735 instance=ExtResource("20_kqi7y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52174467, 0.75, -0.22916451)
+
+[node name="cepelinai" parent="cepelinai_cooked/cepelinai2" parent_id_path=PackedInt32Array(1080461735, 1049383771) index="0" unique_id=1840414255]
+surface_material_override/0 = SubResource("ShaderMaterial_fdwml")
+
+[node name="cepelinai_broken" parent="." unique_id=657884398 instance=ExtResource("22_2c30k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08324811, 0.75, 0.3246007)
+
+[node name="sour_cream_bowl" parent="." unique_id=1746036084 instance=ExtResource("23_2fsnq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27882364, 0.75, -0.21225792)
+
+[node name="tablecloth" parent="." unique_id=1772180598 instance=ExtResource("24_2fsnq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+
+[node name="tablecloth" parent="tablecloth/tablecloth2" parent_id_path=PackedInt32Array(1772180598, 199959146) index="0" unique_id=317912055]
+surface_material_override/0 = SubResource("ShaderMaterial_kqi7y")
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=76796113]
+stream = ExtResource("25_kqi7y")
+autoplay = true
+bus = &"Music"
+
+[node name="mascot_cepelinai" parent="." unique_id=1997431138 instance=ExtResource("26_fdwml")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1, -0.35)
+
+[editable path="cepelinai_cooked"]
+[editable path="cepelinai_cooked/cepelinai2"]
+[editable path="tablecloth"]
+[editable path="tablecloth/tablecloth2"]

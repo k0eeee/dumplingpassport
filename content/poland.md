@@ -3,7 +3,7 @@
 > Draft – Pati, please check the Polish words and change anything that doesn't sound right!
 
 ## Guide hints (hint bubble, one per step)
-1. "Witaj! Let's make pierogi ruskie. First, mix mąka (flour), jajko (egg) and woda (water), then knead the dough until it's smooth and soft."
+1. "Witaj! Let's make pierogi! Mix mąka (flour), jajko (egg) and woda (water), then knead until smooth and soft."
 2. "Roll the dough out nice and thin with the wałek (rolling pin)."
 3. "Press the glass into the dough to cut out circles – that's how Polish grandmas do it!"
 4. "Scoop a spoonful of filling – ziemniaki (potato), twaróg (cheese) and cebula (onion) – onto each circle."
@@ -22,6 +22,6 @@
 - 1 star: "Good try! Keep an eye on the pot so they don't overcook."
 
 ## Culture card
-- Title: Wigilia
-- Body: On Christmas Eve, Polish families share a meatless dinner of twelve dishes – and pierogi are always on the table. "Ruskie" doesn't mean Russian: it comes from Ruś Czerwona, an old region that is now part of Poland and Ukraine.
+- Title: Pierogi
+- Body: On Wigilia (Christmas Eve), Polish families share a meatless dinner of twelve dishes – and pierogi are always on the table. "Ruskie" doesn't mean Russian: it comes from Ruś Czerwona, an old region now in Poland and Ukraine.
 - Word: smacznego! = enjoy your meal!

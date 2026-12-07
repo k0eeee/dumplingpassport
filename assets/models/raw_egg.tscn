@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b8e2gmgvptv4x"]
+
+[ext_resource type="Material" uid="uid://bnw7tgl486cha" path="res://assets/materials/egg_white.tres" id="1_iixck"]
+[ext_resource type="Material" uid="uid://dtqpoehsq45un" path="res://assets/materials/egg_yolk.tres" id="2_wf4lj"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_toh0m"]
+radius = 0.03
+height = 0.008
+
+[sub_resource type="SphereMesh" id="SphereMesh_n0vi3"]
+radius = 0.011
+height = 0.016
+
+[node name="raw_egg" type="Node3D" unique_id=723277854]
+
+[node name="white" type="MeshInstance3D" parent="." unique_id=467457837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, 0)
+mesh = SubResource("SphereMesh_toh0m")
+surface_material_override/0 = ExtResource("1_iixck")
+
+[node name="yolk" type="MeshInstance3D" parent="." unique_id=1215652470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.009, 0)
+mesh = SubResource("SphereMesh_n0vi3")
+skeleton = NodePath("../white")
+surface_material_override/0 = ExtResource("2_wf4lj")

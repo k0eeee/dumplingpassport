@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://systems/cooking/cooking_pot.gd" id="1_pot"]
+[ext_resource type="PackedScene" uid="uid://b65bxlxcepjxs" path="res://assets/models/pot.tscn" id="2_pot"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_zone"]
+height = 0.1
+radius = 0.085
+
+[node name="CookingPot" type="Node3D"]
+script = ExtResource("1_pot")
+
+[node name="Model" parent="." instance=ExtResource("2_pot")]
+
+[node name="CookZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+collision_layer = 0
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CookZone"]
+shape = SubResource("CylinderShape3D_zone")

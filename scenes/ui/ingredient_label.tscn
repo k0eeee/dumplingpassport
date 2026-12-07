@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://deb0nq7qoq1b0"]
+
+[ext_resource type="Script" uid="uid://bhitcmu6td31u" path="res://scenes/ui/ingredient_label.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://bh81qrx8gelry" path="res://assets/ui/fonts/Fredoka-SemiBold.ttf" id="2_fredoka"]
+
+[node name="ingredient_label" type="Label3D" unique_id=136153048]
+pixel_size = 0.0005
+billboard = 1
+modulate = Color(0.29, 0.173, 0.227, 1)
+outline_modulate = Color(1, 1, 1, 1)
+text = "cebula
+(onion)"
+font = ExtResource("2_fredoka")
+font_size = 48
+outline_size = 14
+line_spacing = -6.0
+script = ExtResource("1_script")
+polish = "cebula"
+lithuanian = "svogūnas"
+filipino = "sibuyas"

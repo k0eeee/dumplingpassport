@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://dnms7vx7chyu1"]
+
+[ext_resource type="PackedScene" uid="uid://dccnmj2heydaj" path="res://assets/models/flour.tscn" id="1_slxyc"]
+[ext_resource type="Material" uid="uid://cenw7r7s3s2qf" path="res://assets/materials/grated_potato.tres" id="2_nqmho"]
+[ext_resource type="Material" uid="uid://dr38aemrp62g3" path="res://assets/materials/potato_shred.tres" id="3_o2eev"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_toh0m"]
+size = Vector3(0.025, 0.002, 0.003)
+
+[node name="grated_potato" type="Node3D" unique_id=886988661]
+
+[node name="flour" parent="." unique_id=1459714677 instance=ExtResource("1_slxyc")]
+
+[node name="flour" parent="flour/flour2" parent_id_path=PackedInt32Array(1459714677, 968455116) index="0" unique_id=1867556562]
+surface_material_override/0 = ExtResource("2_nqmho")
+
+[node name="ingredient_label" parent="flour" index="1" unique_id=136153048]
+visible = false
+
+[node name="shred" type="MeshInstance3D" parent="." unique_id=608808692]
+transform = Transform3D(-0.9715491, 0, -0.23683818, 0, 1, 0, 0.23683818, 0, -0.9715491, 0.07402343, 0.0023248156, 0.015956916)
+material_override = ExtResource("3_o2eev")
+mesh = SubResource("BoxMesh_toh0m")
+
+[node name="shred2" type="MeshInstance3D" parent="." unique_id=1210802922]
+transform = Transform3D(-0.37136775, 0, 0.9284858, 0, 1, 0, -0.9284858, 0, -0.37136775, 0.052070595, 0.0023248156, 0.05072665)
+material_override = ExtResource("3_o2eev")
+mesh = SubResource("BoxMesh_toh0m")
+
+[node name="shred3" type="MeshInstance3D" parent="." unique_id=1905291982]
+transform = Transform3D(0.42893514, 0, 0.9033352, 0, 1, 0, -0.9033352, 0, 0.42893514, 0.06958921, 0.0023248156, 0.01959296)
+material_override = ExtResource("3_o2eev")
+mesh = SubResource("BoxMesh_toh0m")
+
+[node name="shred4" type="MeshInstance3D" parent="." unique_id=779161534]
+transform = Transform3D(0.42893514, 0, 0.9033352, 0, 1, 0, -0.9033352, 0, 0.42893514, 0.06867042, 0.0023248156, -0.024196718)
+material_override = ExtResource("3_o2eev")
+mesh = SubResource("BoxMesh_toh0m")
+
+[node name="shred5" type="MeshInstance3D" parent="." unique_id=294376273]
+transform = Transform3D(0.30901694, 0, -0.9510565, 0, 1, 0, 0.9510565, 0, 0.30901694, 0.04543665, 0.0023248156, -0.060072474)
+material_override = ExtResource("3_o2eev")
+mesh = SubResource("BoxMesh_toh0m")
+
+[node name="shred6" type="MeshInstance3D" parent="." unique_id=1181367139]
+transform = Transform3D(0.30901694, 0, -0.9510565, 0, 1, 0, 0.9510565, 0, 0.30901694, 0.071466334, 0.0023248156, -0.009099696)
+material_override = ExtResource("3_o2eev")
+mesh = SubResource("BoxMesh_toh0m")
+
+[node name="shred7" type="MeshInstance3D" parent="." unique_id=968443180]
+transform = Transform3D(-0.9329534, 0, -0.35999689, 0, 1, 0, 0.35999689, 0, -0.9329534, 0.049843207, 0.0023248156, -0.03634513)
+material_override = ExtResource("3_o2eev")
+mesh = SubResource("BoxMesh_toh0m")
+
+[editable path="flour"]
+[editable path="flour/flour2"]

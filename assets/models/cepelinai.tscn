@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dsq8exrb3gks"]
+
+[ext_resource type="PackedScene" uid="uid://dpff42tai487u" path="res://assets/models/cepelinai.glb" id="1_5f36s"]
+[ext_resource type="Material" uid="uid://wb0olb7ine61" path="res://assets/materials/cepelinai_cooking.tres" id="2_uu5uy"]
+
+[node name="cepelinai" type="Node3D" unique_id=2009253103]
+
+[node name="cepelinai2" parent="." unique_id=1049383771 instance=ExtResource("1_5f36s")]
+
+[node name="cepelinai" parent="cepelinai2" index="0" unique_id=1203576033]
+surface_material_override/0 = ExtResource("2_uu5uy")
+
+[editable path="cepelinai2"]

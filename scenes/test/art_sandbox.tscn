@@ -22,6 +22,8 @@
 [ext_resource type="PackedScene" uid="uid://delp63dyp66vl" path="res://assets/effects/sparkle.tscn" id="19_710vw"]
 [ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="20_yumg8"]
 [ext_resource type="PackedScene" uid="uid://b5ghlc4i5hher" path="res://scenes/ui/passport_page.tscn" id="21_7xdj6"]
+[ext_resource type="PackedScene" uid="uid://bji5d52f1vn0e" path="res://assets/models/tablecloth.tscn" id="23_7alcq"]
+[ext_resource type="PackedScene" uid="uid://bvmknmk0fjxqt" path="res://scenes/mascots/mascot_pierogi.tscn" id="24_7alcq"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_y434a"]
 
@@ -31,6 +33,46 @@ sky_material = SubResource("ProceduralSkyMaterial_y434a")
 [sub_resource type="Environment" id="Environment_toh0m"]
 background_mode = 2
 sky = SubResource("Sky_n0vi3")
+
+[sub_resource type="Shader" id="Shader_wvamb"]
+code = "shader_type spatial;
+render_mode diffuse_toon, specular_toon;
+
+uniform vec3 base_color : source_color = vec3(1.0, 0.965, 0.969);  // #FFF6F7 Cream White
+uniform vec3 check_color : source_color = vec3(0.957, 0.639, 0.698); // #F4A3B2 Rose
+uniform float square_size = 0.04; // size of each check in metres
+
+varying vec3 local_pos;
+varying vec3 local_normal;
+
+void vertex() {
+    local_pos = VERTEX;
+    local_normal = NORMAL;
+}
+
+void fragment() {
+    // use the right two directions for the top and for the hanging sides
+    vec2 uv;
+    if (abs(local_normal.y) > 0.5) {
+        uv = local_pos.xz;
+    } else if (abs(local_normal.x) > 0.5) {
+        uv = local_pos.zy;
+    } else {
+        uv = local_pos.xy;
+    }
+    float a = step(0.5, fract(uv.x / square_size));
+    float b = step(0.5, fract(uv.y / square_size));
+    // white where neither stripe, light pink where one, rose where both cross
+    ALBEDO = mix(base_color, check_color, (a + b) * 0.5);
+    ROUGHNESS = 0.9;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j73mr"]
+render_priority = 0
+shader = SubResource("Shader_wvamb")
+shader_parameter/base_color = Color(1, 0.965, 0.969, 1)
+shader_parameter/check_color = Color(0.96489936, 0.50948685, 0.5607993, 1)
+shader_parameter/square_size = 0.04
 
 [node name="ArtSandbox" type="Node3D" unique_id=1716778543]
 
@@ -109,3 +151,15 @@ scene = ExtResource("21_7xdj6")
 viewport_size = Vector2(1000, 620)
 transparent = 1
 scene_properties_keys = PackedStringArray()
+
+[node name="tablecloth" parent="." unique_id=1772180598 instance=ExtResource("23_7alcq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+
+[node name="tablecloth" parent="tablecloth/tablecloth2" parent_id_path=PackedInt32Array(1772180598, 199959146) index="0" unique_id=317912055]
+surface_material_override/0 = SubResource("ShaderMaterial_j73mr")
+
+[node name="mascot_pierogi" parent="." unique_id=1997431138 instance=ExtResource("24_7alcq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1, -0.35)
+
+[editable path="tablecloth"]
+[editable path="tablecloth/tablecloth2"]

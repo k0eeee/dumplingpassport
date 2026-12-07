@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://b8p0dcmobbksw" path="res://assets/models/potato.glb" id="1_xacmd"]
 [ext_resource type="Material" uid="uid://b7nmihmo6opvb" path="res://assets/materials/potato.tres" id="2_l8d1q"]
+[ext_resource type="PackedScene" uid="uid://deb0nq7qoq1b0" path="res://scenes/ui/ingredient_label.tscn" id="3_l8d1q"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gc68g"]
 resource_name = "potato"
@@ -47,8 +48,18 @@ shadow_mesh = SubResource("ArrayMesh_ai4fd")
 
 [node name="potato2" parent="." unique_id=894993099 instance=ExtResource("1_xacmd")]
 
-[node name="potato" parent="potato2" index="0" unique_id=1278871139]
+[node name="potato" parent="potato2" index="0" unique_id=1742621707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.008)
 mesh = SubResource("ArrayMesh_v0nco")
 surface_material_override/0 = ExtResource("2_l8d1q")
+
+[node name="ingredient_label" parent="." unique_id=136153048 instance=ExtResource("3_l8d1q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0969819, 0.0031840168)
+text = "ziemniak
+(potato)"
+english = "potato"
+polish = "ziemniak"
+lithuanian = "bulvė"
+filipino = ""
 
 [editable path="potato2"]
