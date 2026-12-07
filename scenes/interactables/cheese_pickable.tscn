@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://caclyxcro7t0e"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_2sqxh"]
+[ext_resource type="PackedScene" uid="uid://baj243d3jw2wr" path="res://assets/models/cheese.tscn" id="2_1dcqx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6y7hu"]
+size = Vector3(0.08, 0.065, 0.074)
+
+[node name="Cheese" unique_id=1944320884 instance=ExtResource("1_2sqxh")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.033, 0)
+shape = SubResource("BoxShape3D_6y7hu")
+
+[node name="cheese" parent="." index="1" unique_id=1482511344 instance=ExtResource("2_1dcqx")]
