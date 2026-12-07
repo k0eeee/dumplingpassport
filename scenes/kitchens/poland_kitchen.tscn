@@ -25,6 +25,8 @@
 [ext_resource type="PackedScene" uid="uid://iufr2gh6jbls" path="res://scenes/interactables/dough_ball.tscn" id="23_sb57c"]
 [ext_resource type="PackedScene" path="res://scenes/systems/game_systems.tscn" id="24_2rhj2"]
 [ext_resource type="PackedScene" uid="uid://cxrlcb3u2necn" path="res://scenes/interactables/pot_pickable.tscn" id="25_akppx"]
+[ext_resource type="PackedScene" uid="uid://ce7vysyvondf8" path="res://addons/godot-xr-tools/objects/snap_zone.tscn" id="26_w3gm6"]
+[ext_resource type="Script" uid="uid://deq2fljwuo2ie" path="res://systems/glue/snap_heat_source.gd" id="27_ii477"]
 
 [sub_resource type="Resource" id="Resource_c8e3v"]
 script = ExtResource("11_ii477")
@@ -427,8 +429,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.5)
 
 [node name="GameSystems" parent="." unique_id=238529883 instance=ExtResource("24_2rhj2")]
 
-[node name="Pot" parent="." unique_id=761712035 instance=ExtResource("25_akppx")]
+[node name="Pot" parent="." unique_id=761712035 groups=["pot"] instance=ExtResource("25_akppx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.75, -0.7)
+
+[node name="BurnerSnap" parent="." unique_id=879650113 instance=ExtResource("26_w3gm6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.804, -0.63)
+grab_distance = 0.1
+snap_require = "pot"
+
+[node name="SnapHeatSource" type="Node" parent="." unique_id=802216732]
+script = ExtResource("27_ii477")
+snap_zone_path = NodePath("../BurnerSnap")
+metadata/_custom_type_script = "uid://deq2fljwuo2ie"
 
 [connection signal="value_changed" from="content/record" to="content/recieve_signals" method="_on_record_value_changed"]
 [connection signal="value_changed" from="content/play" to="content/recieve_signals" method="_on_play_value_changed"]
