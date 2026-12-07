@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c7bku3wto3tep"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_7s5kk"]
+[ext_resource type="PackedScene" uid="uid://cuq1ct50bujy8" path="res://assets/models/potato.tscn" id="2_cskuc"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_6y7hu"]
+radius = 0.03
+
+[node name="Potato" unique_id=2032274573 instance=ExtResource("1_7s5kk")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+shape = SubResource("SphereShape3D_6y7hu")
+
+[node name="potato" parent="." index="1" unique_id=2146244192 instance=ExtResource("2_cskuc")]
