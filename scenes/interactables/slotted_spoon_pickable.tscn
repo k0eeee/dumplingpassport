@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://d3agpwu4qw2xb"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_lbpci"]
+[ext_resource type="PackedScene" uid="uid://cc51oncx6jrp5" path="res://assets/models/slotted_spoon.tscn" id="2_e0rfp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0ybu0"]
+size = Vector3(0.275, 0.056, 0.08)
+
+[node name="SlottedSpoon" unique_id=1686263615 instance=ExtResource("1_lbpci")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.028, 0)
+shape = SubResource("BoxShape3D_0ybu0")
+
+[node name="slotted_spoon" parent="." index="1" unique_id=206104056 instance=ExtResource("2_e0rfp")]
