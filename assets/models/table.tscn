@@ -3,12 +3,21 @@
 [ext_resource type="PackedScene" uid="uid://qekeoolr4juu" path="res://assets/models/table.glb" id="1_uufhl"]
 [ext_resource type="Material" uid="uid://rfh7sawuyml6" path="res://assets/materials/table_wood.tres" id="2_8cndq"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_toh0m"]
+size = Vector3(1.4, 0.04, 0.8)
+
 [node name="table" type="Node3D" unique_id=1486490432]
 
 [node name="table2" parent="." unique_id=1267113626 instance=ExtResource("1_uufhl")]
 
-[node name="table" parent="table2" index="0" unique_id=696529737]
+[node name="table" parent="table2" index="0" unique_id=315091690]
 surface_material_override/0 = ExtResource("2_8cndq")
 surface_material_override/1 = ExtResource("2_8cndq")
+
+[node name="TableCollision" type="StaticBody3D" parent="." unique_id=146704814]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TableCollision" unique_id=1172848434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.73, 0)
+shape = SubResource("BoxShape3D_toh0m")
 
 [editable path="table2"]

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cs1mqbxgsftn"]
+
+[ext_resource type="PackedScene" uid="uid://k12wrb1geb3b" path="res://assets/models/pierogi_half.glb" id="1_tlpq2"]
+[ext_resource type="Material" uid="uid://bfackiiero0kn" path="res://assets/materials/dough.tres" id="2_k46ww"]
+[ext_resource type="PackedScene" uid="uid://b34jt4b5w3uw3" path="res://assets/models/filling_blob.tscn" id="3_gyp0l"]
+
+[node name="pierogi_half" type="Node3D" unique_id=474496615]
+
+[node name="pierogi_half2" parent="." unique_id=1387806674 instance=ExtResource("1_tlpq2")]
+
+[node name="pierogi_half" parent="pierogi_half2" index="0" unique_id=853638187]
+material_override = ExtResource("2_k46ww")
+
+[node name="filling_blob" parent="." unique_id=1935926106 instance=ExtResource("3_gyp0l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.002, 0.015)
+
+[editable path="pierogi_half2"]
