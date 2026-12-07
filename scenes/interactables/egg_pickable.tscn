@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bln86yynx4k4l"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_njecm"]
+[ext_resource type="PackedScene" uid="uid://5qtoo13e8dlx" path="res://assets/models/egg.tscn" id="2_4rjcq"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_orku8"]
+radius = 0.25
+
+[node name="PickableObject" unique_id=1921228196 instance=ExtResource("1_njecm")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.031, 0)
+shape = SubResource("SphereShape3D_orku8")
+
+[node name="egg" parent="." index="1" unique_id=1032837576 instance=ExtResource("2_4rjcq")]
