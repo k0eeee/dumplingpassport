@@ -60,6 +60,7 @@ hint_bubble_path = NodePath("../UiLayer/Ui/HintBubble")
 culture_card_path = NodePath("../UiLayer/Ui/CultureCard")
 result_card_path = NodePath("../UiLayer/Ui/ResultCard")
 passport_page_path = NodePath("../UiLayer/Ui/PassportPage")
+use_game_flow = false
 
 [node name="EffectSpawner" type="Node3D" parent="." unique_id=1892020490]
 script = ExtResource("5_effects")

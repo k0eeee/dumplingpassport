@@ -15,6 +15,10 @@ extends Node
 
 ## The player pressed Next on the result card.
 signal next_pressed
+## The player pressed "Cook again" on the result card.
+signal again_pressed
+## The player pressed the passport button.
+signal passport_pressed
 
 ## The hint text never gets narrower than this, so it cannot be squashed to nothing.
 const HINT_LABEL_MIN_WIDTH := 380.0
@@ -26,9 +30,18 @@ const HINT_LABEL_MIN_WIDTH := 380.0
 @export var culture_card_path: NodePath
 @export var result_card_path: NodePath
 @export var passport_page_path: NodePath
+## The small "Passport" button panel (scenes/ui/passport_button.tscn). Optional.
+@export var passport_button_path: NodePath
 @export_group("")
 ## Turn off for challenge mode: hints stay hidden (mistake messages still show).
+## With use_game_flow on, this follows the Hints switch in the passport book.
 @export var hints_enabled: bool = true
+## Put "Step 3 of 7 · " in front of every hint.
+@export var show_step_numbers: bool = true
+## Let the buttons move between scenes through the GameFlow autoload: Next goes to
+## the passport, "Cook again" reloads the kitchen, the passport button goes to the
+## passport. Turn off in test scenes that should stay where they are.
+@export var use_game_flow: bool = true
 ## How long a mistake message stays before the step's hint comes back.
 @export var mistake_seconds: float = 4.0
 ## How long a culture card stays on screen.
@@ -46,6 +59,7 @@ var hint_bubble: Control
 var culture_card: Control
 var result_card: Control
 var passport_page: Control
+var passport_button: Control
 
 var _hint_token: int = 0
 var _culture_token: int = 0
@@ -54,6 +68,8 @@ var _culture_token: int = 0
 func _ready() -> void:
 	manager = _resolve(manager_path) as RecipeManager
 	scorer = _resolve(scorer_path) as RecipeScorer
+	if use_game_flow:
+		hints_enabled = GameFlow.hints_enabled
 	if manager == null:
 		push_warning("RecipePresenter: no RecipeManager found. Set manager_path.")
 
@@ -80,6 +96,7 @@ func _resolve_ui() -> void:
 	culture_card = _resolve_control(culture_card_path)
 	result_card = _resolve_control(result_card_path)
 	passport_page = _resolve_control(passport_page_path)
+	passport_button = _resolve_control(passport_button_path)
 
 
 func _ui_missing() -> bool:
@@ -88,6 +105,7 @@ func _ui_missing() -> bool:
 		or (not culture_card_path.is_empty() and culture_card == null)
 		or (not result_card_path.is_empty() and result_card == null)
 		or (not passport_page_path.is_empty() and passport_page == null)
+		or (not passport_button_path.is_empty() and passport_button == null)
 	)
 
 
@@ -97,6 +115,12 @@ func _setup_ui() -> void:
 	var next_button := _find(result_card, "VBox/NextButton") as Button
 	if next_button != null and not next_button.pressed.is_connected(_on_next_button_pressed):
 		next_button.pressed.connect(_on_next_button_pressed)
+	var again_button := _find(result_card, "VBox/AgainButton") as Button
+	if again_button != null and not again_button.pressed.is_connected(_on_again_button_pressed):
+		again_button.pressed.connect(_on_again_button_pressed)
+	var passport_btn := _find(passport_button, "PassportButton") as Button
+	if passport_btn != null and not passport_btn.pressed.is_connected(_on_passport_button_pressed):
+		passport_btn.pressed.connect(_on_passport_button_pressed)
 	_sync_passport_page()
 	_show_current_hint()
 
@@ -128,7 +152,12 @@ func _show_current_hint() -> void:
 	if step == null or not hints_enabled:
 		_set_visible(hint_bubble, false)
 		return
-	_show_hint(step.hint)
+	var text := step.hint
+	if show_step_numbers and manager.recipe != null:
+		text = "Step %d of %d · %s" % [
+			manager.current_index + 1, manager.recipe.step_count(), step.hint
+		]
+	_show_hint(text)
 
 
 func _show_hint(text: String) -> void:
@@ -230,6 +259,21 @@ func _on_result_ready(result: RecipeResult) -> void:
 func _on_next_button_pressed() -> void:
 	_set_visible(result_card, false)
 	next_pressed.emit()
+	if use_game_flow:
+		GameFlow.go_to_passport(1)
+
+
+func _on_again_button_pressed() -> void:
+	_set_visible(result_card, false)
+	again_pressed.emit()
+	if use_game_flow:
+		GameFlow.restart_kitchen()
+
+
+func _on_passport_button_pressed() -> void:
+	passport_pressed.emit()
+	if use_game_flow:
+		GameFlow.go_to_passport(1)
 
 
 ## A Control grows to fit its text but never shrinks back by itself. After the text

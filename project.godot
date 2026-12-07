@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Dumpling Passport"
-run/main_scene="uid://yy16rpwuvkb"
+run/main_scene="res://scenes/start/start_screen.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 
 [audio]
@@ -28,6 +28,7 @@ driver/enable_input=true
 XRToolsUserSettings="*uid://bqgb8i74tm0t"
 XRToolsRumbleManager="*uid://by853dk86g1qw"
 PassportData="*res://systems/passport/passport_data.gd"
+GameFlow="*res://systems/flow/game_flow.gd"
 
 [debug_draw_3d]
 
