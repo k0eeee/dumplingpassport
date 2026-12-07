@@ -18,6 +18,9 @@ radius = 0.06
 [sub_resource type="SphereShape3D" id="SphereShape3D_h1x1s"]
 radius = 0.06
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_qexid"]
+radius = 0.06
+
 [node name="DoughBall" unique_id=613666557 instance=ExtResource("1_susht")]
 
 [node name="CollisionShape3D" parent="." index="0"]
@@ -55,3 +58,12 @@ show_when_done = ExtResource("5_5igqw")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CutTrigger" index="0" unique_id=934952925]
 shape = SubResource("SphereShape3D_h1x1s")
+
+[node name="FillTrigger" type="Area3D" parent="." index="5" unique_id=1235680100]
+script = ExtResource("3_ql1gf")
+step_id = &"add_filling"
+toucher_group = &"spoon"
+action = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FillTrigger" index="0" unique_id=1649167675]
+shape = SubResource("SphereShape3D_qexid")
