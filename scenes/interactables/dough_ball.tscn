@@ -2,9 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_susht"]
 [ext_resource type="PackedScene" uid="uid://cuak8732kd3er" path="res://assets/models/doughball.tscn" id="2_kskpe"]
+[ext_resource type="Script" uid="uid://dfgk48d61b3ik" path="res://interactions/step_touch_trigger.gd" id="3_ql1gf"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ha5b8"]
 radius = 0.02
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_irama"]
+radius = 0.05
 
 [node name="DoughBall" unique_id=613666557 instance=ExtResource("1_susht")]
 
@@ -13,3 +17,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
 shape = SubResource("SphereShape3D_ha5b8")
 
 [node name="doughball" parent="." index="1" unique_id=1259317800 instance=ExtResource("2_kskpe")]
+
+[node name="KneadTrigger" type="Area3D" parent="." index="2" unique_id=1324489363]
+script = ExtResource("3_ql1gf")
+step_id = &"make_dough"
+toucher_group = &"finger_tip"
+touches_needed = 5
+flour_puff = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KneadTrigger" index="0" unique_id=272840847]
+shape = SubResource("SphereShape3D_irama")
