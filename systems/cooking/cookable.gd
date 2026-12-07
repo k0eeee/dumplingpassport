@@ -115,6 +115,7 @@ func get_cook_mistake() -> StringName:
 func _burst() -> void:
 	has_burst = true
 	_swap_to_burst_model()
+	Sfx.play_at(get_tree(), Sfx.BURST, global_position)
 	burst.emit()
 
 

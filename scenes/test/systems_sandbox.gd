@@ -7,7 +7,7 @@ extends Node3D
 ##   H      heat the pot on / off               UP / DOWN  more / less water
 ##   Q      scoop filling with the spoon        T  tip the spoon onto the dough
 ##   B      refill the bowl                     F  use flour (puff + pile shrinks)
-##   V      sparkle by hand                     G  hints on / off (challenge mode)
+##   V      sparkle by hand                     G  hints on / off (challenge mode: the timer shows)
 ##   W      water drip (squeezing the cloth)
 ##   P      show / hide the passport page       X  wipe the passport
 ##
@@ -47,6 +47,7 @@ var _last_result: RecipeResult
 @onready var _culture_card: Control = $UiLayer/Ui/CultureCard
 @onready var _result_card: Control = $UiLayer/Ui/ResultCard
 @onready var _passport_page: Control = $UiLayer/Ui/PassportPage
+@onready var _timer_badge: Control = $UiLayer/Ui/TimerBadge
 
 
 func _ready() -> void:
@@ -207,6 +208,8 @@ func _layout_ui() -> void:
 	_passport_page.scale = Vector2.ONE * 0.5
 	_passport_page.position = Vector2(UI_COLUMN_X, 330.0)
 	_passport_page.visible = false
+	_timer_badge.scale = Vector2.ONE * 0.6
+	_timer_badge.position = Vector2(1000.0, 10.0)
 
 
 func _build_hud_text() -> String:

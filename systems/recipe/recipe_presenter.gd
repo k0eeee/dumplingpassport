@@ -22,6 +22,7 @@ signal passport_pressed
 
 ## The hint text never gets narrower than this, so it cannot be squashed to nothing.
 const HINT_LABEL_MIN_WIDTH := 380.0
+const TIMER_LATE_COLOR := Color(0.85, 0.2, 0.2)
 
 @export_group("Links (paths to nodes)")
 @export var manager_path: NodePath
@@ -32,6 +33,10 @@ const HINT_LABEL_MIN_WIDTH := 380.0
 @export var passport_page_path: NodePath
 ## The small "Passport" button panel (scenes/ui/passport_button.tscn). Optional.
 @export var passport_button_path: NodePath
+## The challenge-mode timer (scenes/ui/timer_badge.tscn). Optional. It only shows while
+## hints are off, counts up from the start of the dish, and turns red once the dish
+## takes longer than the recipe's par time.
+@export var timer_badge_path: NodePath
 @export_group("")
 ## Turn off for challenge mode: hints stay hidden (mistake messages still show).
 ## With use_game_flow on, this follows the Hints switch in the passport book.
@@ -60,9 +65,11 @@ var culture_card: Control
 var result_card: Control
 var passport_page: Control
 var passport_button: Control
+var timer_badge: Control
 
 var _hint_token: int = 0
 var _culture_token: int = 0
+var _timer_late: bool = false
 
 
 func _ready() -> void:
@@ -91,12 +98,17 @@ func _ready() -> void:
 	_setup_ui()
 
 
+func _process(_delta: float) -> void:
+	_update_timer()
+
+
 func _resolve_ui() -> void:
 	hint_bubble = _resolve_control(hint_bubble_path)
 	culture_card = _resolve_control(culture_card_path)
 	result_card = _resolve_control(result_card_path)
 	passport_page = _resolve_control(passport_page_path)
 	passport_button = _resolve_control(passport_button_path)
+	timer_badge = _resolve_control(timer_badge_path)
 
 
 func _ui_missing() -> bool:
@@ -106,6 +118,7 @@ func _ui_missing() -> bool:
 		or (not result_card_path.is_empty() and result_card == null)
 		or (not passport_page_path.is_empty() and passport_page == null)
 		or (not passport_button_path.is_empty() and passport_button == null)
+		or (not timer_badge_path.is_empty() and timer_badge == null)
 	)
 
 
@@ -133,6 +146,30 @@ func _resolve_control(path: NodePath) -> Control:
 	if node.has_method("get_scene_instance"):
 		return node.call("get_scene_instance") as Control
 	return node as Control
+
+
+## Challenge mode (hints off): shows the time since the dish started, red once it is
+## over the recipe's par time. The time stops when the dish is finished.
+func _update_timer() -> void:
+	if timer_badge == null or manager == null or manager.recipe == null:
+		return
+	var show_timer := not hints_enabled and (manager.running or manager.finished)
+	timer_badge.visible = show_timer
+	if not show_timer:
+		return
+	var label := _find(timer_badge, "Time") as Label
+	if label == null:
+		return
+	var elapsed := manager.elapsed_seconds()
+	var whole := int(elapsed)
+	label.text = "%d:%02d" % [floori(whole / 60.0), whole % 60]
+	var late := elapsed > manager.recipe.par_time
+	if late != _timer_late:
+		_timer_late = late
+		if late:
+			label.add_theme_color_override("font_color", TIMER_LATE_COLOR)
+		else:
+			label.remove_theme_color_override("font_color")
 
 
 ## Shows a message in the hint bubble for mistake_seconds, then brings the hint back.

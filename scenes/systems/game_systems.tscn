@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://c57csnxny1wj" path="res://scenes/ui/result_card.tscn" id="9_result"]
 [ext_resource type="PackedScene" uid="uid://b5ghlc4i5hher" path="res://scenes/ui/passport_page.tscn" id="10_passport"]
 [ext_resource type="PackedScene" uid="uid://k0e0gq28tfr4" path="res://scenes/ui/passport_button.tscn" id="11_button"]
+[ext_resource type="PackedScene" uid="uid://8er8sd8q0dkp" path="res://scenes/ui/timer_badge.tscn" id="12_timer"]
 
 [node name="GameSystems" type="Node3D"]
 
@@ -32,6 +33,7 @@ culture_card_path = NodePath("../CulturePanel")
 result_card_path = NodePath("../ResultPanel")
 passport_page_path = NodePath("../PassportPanel")
 passport_button_path = NodePath("../PassportButtonPanel")
+timer_badge_path = NodePath("../TimerPanel")
 
 [node name="EffectSpawner" type="Node3D" parent="."]
 script = ExtResource("4_effects")
@@ -70,4 +72,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 1.42, -0.95)
 screen_size = Vector2(0.25, 0.0781)
 scene = ExtResource("11_button")
 viewport_size = Vector2(320, 100)
+transparent = 1
+
+[node name="TimerPanel" parent="." instance=ExtResource("6_panel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.42, -0.95)
+screen_size = Vector2(0.1875, 0.1094)
+scene = ExtResource("12_timer")
+viewport_size = Vector2(240, 140)
 transparent = 1
