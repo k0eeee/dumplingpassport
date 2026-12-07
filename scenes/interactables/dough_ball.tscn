@@ -3,12 +3,16 @@
 [ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_susht"]
 [ext_resource type="PackedScene" uid="uid://cuak8732kd3er" path="res://assets/models/doughball.tscn" id="2_kskpe"]
 [ext_resource type="Script" uid="uid://dfgk48d61b3ik" path="res://interactions/step_touch_trigger.gd" id="3_ql1gf"]
+[ext_resource type="PackedScene" uid="uid://cttj64c6abopq" path="res://assets/models/dough_sheet.tscn" id="4_ftl6j"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ha5b8"]
 radius = 0.02
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_irama"]
 radius = 0.05
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1cwrj"]
+radius = 0.06
 
 [node name="DoughBall" unique_id=613666557 instance=ExtResource("1_susht")]
 
@@ -27,3 +31,14 @@ flour_puff = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="KneadTrigger" index="0" unique_id=272840847]
 shape = SubResource("SphereShape3D_irama")
+
+[node name="RollTrigger" type="Area3D" parent="." index="3" unique_id=1329277226]
+script = ExtResource("3_ql1gf")
+step_id = &"roll_dough"
+toucher_group = &"rolling_pin"
+hold_seconds = 1.0
+hide_when_done = NodePath("../doughball")
+show_when_done = ExtResource("4_ftl6j")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RollTrigger" index="0" unique_id=273363045]
+shape = SubResource("SphereShape3D_1cwrj")
