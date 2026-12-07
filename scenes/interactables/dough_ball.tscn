@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cuak8732kd3er" path="res://assets/models/doughball.tscn" id="2_kskpe"]
 [ext_resource type="Script" uid="uid://dfgk48d61b3ik" path="res://interactions/step_touch_trigger.gd" id="3_ql1gf"]
 [ext_resource type="PackedScene" uid="uid://cttj64c6abopq" path="res://assets/models/dough_sheet.tscn" id="4_ftl6j"]
+[ext_resource type="PackedScene" uid="uid://bcea28nelg5vs" path="res://assets/models/dough_circle.tscn" id="5_5igqw"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ha5b8"]
 radius = 0.02
@@ -12,6 +13,9 @@ radius = 0.02
 radius = 0.05
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_1cwrj"]
+radius = 0.06
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_h1x1s"]
 radius = 0.06
 
 [node name="DoughBall" unique_id=613666557 instance=ExtResource("1_susht")]
@@ -42,3 +46,12 @@ show_when_done = ExtResource("4_ftl6j")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RollTrigger" index="0" unique_id=273363045]
 shape = SubResource("SphereShape3D_1cwrj")
+
+[node name="CutTrigger" type="Area3D" parent="." index="4" unique_id=971360679]
+script = ExtResource("3_ql1gf")
+step_id = &"cut_circles"
+toucher_group = &"glass"
+show_when_done = ExtResource("5_5igqw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CutTrigger" index="0" unique_id=934952925]
+shape = SubResource("SphereShape3D_h1x1s")
