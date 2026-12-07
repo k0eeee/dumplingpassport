@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d0kfkaaabu325"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_kaxuw"]
+[ext_resource type="PackedScene" path="res://scenes/systems/scoopable_bowl.tscn" id="2_aeydb"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_tqcqc"]
+height = 0.07
+radius = 0.07
+
+[node name="FillingBowl" unique_id=705647187 instance=ExtResource("1_kaxuw")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
+shape = SubResource("CylinderShape3D_tqcqc")
+
+[node name="ScoopableBowl" parent="." index="1" unique_id=195889047 instance=ExtResource("2_aeydb")]
