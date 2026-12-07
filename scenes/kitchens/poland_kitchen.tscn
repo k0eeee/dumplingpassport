@@ -27,6 +27,7 @@
 [ext_resource type="PackedScene" uid="uid://cxrlcb3u2necn" path="res://scenes/interactables/pot_pickable.tscn" id="25_akppx"]
 [ext_resource type="PackedScene" uid="uid://ce7vysyvondf8" path="res://addons/godot-xr-tools/objects/snap_zone.tscn" id="26_w3gm6"]
 [ext_resource type="Script" uid="uid://deq2fljwuo2ie" path="res://systems/glue/snap_heat_source.gd" id="27_ii477"]
+[ext_resource type="Script" uid="uid://dfygca7osfakf" path="res://systems/glue/snap_step_trigger.gd" id="28_ii477"]
 
 [sub_resource type="Resource" id="Resource_c8e3v"]
 script = ExtResource("11_ii477")
@@ -441,6 +442,18 @@ snap_require = "pot"
 script = ExtResource("27_ii477")
 snap_zone_path = NodePath("../BurnerSnap")
 metadata/_custom_type_script = "uid://deq2fljwuo2ie"
+
+[node name="PlateSnap" parent="." unique_id=2141824398 instance=ExtResource("26_w3gm6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.77, -0.5)
+grab_distance = 0.1
+snap_require = "pierogi"
+
+[node name="SnapStepTrigger" type="Node" parent="." unique_id=163304923]
+script = ExtResource("28_ii477")
+snap_zone_path = NodePath("../PlateSnap")
+step_id = &"serve"
+report_cook_mistake = true
+metadata/_custom_type_script = "uid://dfygca7osfakf"
 
 [connection signal="value_changed" from="content/record" to="content/recieve_signals" method="_on_record_value_changed"]
 [connection signal="value_changed" from="content/play" to="content/recieve_signals" method="_on_play_value_changed"]
