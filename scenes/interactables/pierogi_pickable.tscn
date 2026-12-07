@@ -2,9 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_344fp"]
 [ext_resource type="PackedScene" path="res://scenes/systems/cookable_pierogi.tscn" id="2_oyjmo"]
+[ext_resource type="Script" uid="uid://dfgk48d61b3ik" path="res://interactions/step_touch_trigger.gd" id="3_oyjmo"]
+[ext_resource type="Script" uid="uid://cwo3eeghtq7e3" path="res://interactions/cook_watcher.gd" id="4_qnffh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_w3gm6"]
 size = Vector3(0.077, 0.04, 0.024)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_irama"]
+radius = 0.06
 
 [node name="Pierogi" unique_id=687771067 groups=["pierogi"] instance=ExtResource("1_344fp")]
 
@@ -13,3 +18,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
 shape = SubResource("BoxShape3D_w3gm6")
 
 [node name="CookablePierogi" parent="." index="1" unique_id=2136197011 instance=ExtResource("2_oyjmo")]
+
+[node name="SealTrigger" type="Area3D" parent="." index="2" unique_id=1392062220]
+script = ExtResource("3_oyjmo")
+step_id = &"fold_seal"
+toucher_group = &"finger_tip"
+touches_needed = 3
+action = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SealTrigger" index="0" unique_id=911802003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+shape = SubResource("SphereShape3D_irama")
+
+[node name="CookWatcher" type="Node" parent="." index="3" unique_id=1938866502]
+script = ExtResource("4_qnffh")
