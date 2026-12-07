@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://iufr2gh6jbls"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_susht"]
+[ext_resource type="PackedScene" uid="uid://cuak8732kd3er" path="res://assets/models/doughball.tscn" id="2_kskpe"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ha5b8"]
+radius = 0.02
+
+[node name="DoughBall" unique_id=613666557 instance=ExtResource("1_susht")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+shape = SubResource("SphereShape3D_ha5b8")
+
+[node name="doughball" parent="." index="1" unique_id=1259317800 instance=ExtResource("2_kskpe")]

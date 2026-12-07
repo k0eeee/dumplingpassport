@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://cy3q6lmrlmbi1" path="res://assets/models/stove.tscn" id="20_sb57c"]
 [ext_resource type="PackedScene" uid="uid://b65bxlxcepjxs" path="res://assets/models/pot.tscn" id="21_2rhj2"]
 [ext_resource type="PackedScene" uid="uid://ce81wmoja3lme" path="res://assets/models/plate.tscn" id="22_akppx"]
+[ext_resource type="PackedScene" uid="uid://iufr2gh6jbls" path="res://scenes/interactables/dough_ball.tscn" id="23_sb57c"]
 
 [sub_resource type="Resource" id="Resource_c8e3v"]
 script = ExtResource("11_ii477")
@@ -418,6 +419,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.305, 0.804, -0.63)
 
 [node name="plate" parent="." unique_id=1798118557 instance=ExtResource("22_akppx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.75, -0.5)
+
+[node name="DoughBall" parent="." unique_id=613666557 instance=ExtResource("23_sb57c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.5)
 
 [connection signal="value_changed" from="content/record" to="content/recieve_signals" method="_on_record_value_changed"]
 [connection signal="value_changed" from="content/play" to="content/recieve_signals" method="_on_play_value_changed"]
