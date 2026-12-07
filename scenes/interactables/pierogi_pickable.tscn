@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cmu1qraim5b38"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_344fp"]
+[ext_resource type="PackedScene" path="res://scenes/systems/cookable_pierogi.tscn" id="2_oyjmo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w3gm6"]
+size = Vector3(0.077, 0.04, 0.024)
+
+[node name="Pierogi" unique_id=687771067 groups=["pierogi"] instance=ExtResource("1_344fp")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+shape = SubResource("BoxShape3D_w3gm6")
+
+[node name="CookablePierogi" parent="." index="1" unique_id=2136197011 instance=ExtResource("2_oyjmo")]
