@@ -423,25 +423,25 @@ metadata/_custom_type_script = "uid://dfygca7osfakf"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.75, -0.42)
 
 [node name="Spoon" parent="." unique_id=1440538136 instance=ExtResource("29_a08qc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.75, -0.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.76, -0.3)
 
 [node name="Egg" parent="." unique_id=1921228196 instance=ExtResource("31_w52bm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.75, -0.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.76, -0.75)
 
 [node name="Onion" parent="." unique_id=1792677095 instance=ExtResource("34_lwokm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.454, 0.75, -0.85)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.454, 0.76, -0.85)
 
 [node name="Knife" parent="." unique_id=1475841526 instance=ExtResource("35_6lfo8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.75, -0.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.76, -0.3)
 
 [node name="mascot_siomai" parent="." unique_id=1997431138 instance=ExtResource("30_1uhfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1, -0.6)
 
 [node name="Shrimp" parent="." unique_id=2105897579 instance=ExtResource("31_dcowr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.75, -0.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.76, -0.7)
 
 [node name="Carrot" parent="." unique_id=2102473131 instance=ExtResource("32_7arg0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.75, -0.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.76, -0.8)
 
 [node name="PorkFilling" parent="." unique_id=167337502 instance=ExtResource("33_ntr71")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.77, -0.8)
@@ -453,10 +453,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.75, -0.45)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.77, -0.42)
 
 [node name="DicedCarrot" parent="." unique_id=82756328 instance=ExtResource("35_bf5d3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.75, -0.35)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.76, -0.35)
 
 [node name="Steamer" parent="." unique_id=608000941 instance=ExtResource("36_cjc2l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.75, -0.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.76, -0.7)
 
 [node name="steamer_lid" parent="." unique_id=1591740668 instance=ExtResource("37_pyfo1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.682, 0.75, -0.674)

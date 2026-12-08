@@ -385,7 +385,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.5)
 [node name="GameSystems" parent="." unique_id=238529883 instance=ExtResource("24_2rhj2")]
 
 [node name="Pot" parent="." unique_id=761712035 groups=["pot"] instance=ExtResource("25_akppx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.75, -0.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.76, -0.7)
 
 [node name="BurnerSnap" parent="." unique_id=879650113 instance=ExtResource("26_w3gm6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.804, -0.63)
@@ -419,40 +419,40 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.75, -0.7)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1, -0.6)
 
 [node name="FillingBowl" parent="." unique_id=705647187 instance=ExtResource("29_6wrxu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.75, -0.45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.76, -0.45)
 
 [node name="Spoon" parent="." unique_id=1440538136 instance=ExtResource("30_tqcqc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.75, -0.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.76, -0.3)
 
 [node name="Flour" parent="." unique_id=403444861 instance=ExtResource("31_orku8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.75, -0.45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.76, -0.45)
 
 [node name="Egg" parent="." unique_id=1921228196 instance=ExtResource("32_7blfm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.75, -0.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.76, -0.75)
 
 [node name="Potato" parent="." unique_id=2032274573 instance=ExtResource("33_6y7hu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.555, 0.75, -0.516)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.555, 0.76, -0.516)
 
 [node name="Cheese" parent="." unique_id=1944320884 instance=ExtResource("34_p3m2k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.75, -0.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.76, -0.6)
 
 [node name="Onion" parent="." unique_id=1792677095 instance=ExtResource("35_a0s5q")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.454, 0.75, -0.85)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.454, 0.76, -0.85)
 
 [node name="Knife" parent="." unique_id=1475841526 instance=ExtResource("36_vr13h")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.75, -0.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.76, -0.3)
 
 [node name="RollingPin" parent="." unique_id=1278591206 instance=ExtResource("37_ldxow")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.75, -0.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.76, -0.25)
 
 [node name="Glass" parent="." unique_id=2121493182 instance=ExtResource("38_8k5fs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.75, -0.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.76, -0.3)
 
 [node name="WaterJug" parent="." unique_id=1029234404 instance=ExtResource("39_0ybu0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.75, -0.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.76, -0.75)
 
 [node name="SlottedSpoon" parent="." unique_id=1686263615 instance=ExtResource("40_lcrcj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.75, -0.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.76, -0.9)
 
 [connection signal="pose_ended" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_ended"]
 [connection signal="pose_started" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_started"]
