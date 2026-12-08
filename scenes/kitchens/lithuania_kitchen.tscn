@@ -35,6 +35,8 @@
 [ext_resource type="PackedScene" uid="uid://435b52ouy6uk" path="res://scenes/interactables/peeler_pickable.tscn" id="35_4j5fy"]
 [ext_resource type="PackedScene" uid="uid://m5lvmkbek5jd" path="res://scenes/interactables/knife_pickable.tscn" id="35_wcmex"]
 [ext_resource type="PackedScene" uid="uid://crqp3hbxxqprf" path="res://scenes/interactables/cepelinai_potato.tscn" id="36_fiq6c"]
+[ext_resource type="PackedScene" uid="uid://birhji7wt75tf" path="res://scenes/interactables/sour_cream_pickable.tscn" id="37_q11x1"]
+[ext_resource type="PackedScene" uid="uid://fdn7uao5fudj" path="res://assets/models/bacon_bits.tscn" id="38_p8yo8"]
 [ext_resource type="PackedScene" uid="uid://d3agpwu4qw2xb" path="res://scenes/interactables/slotted_spoon_pickable.tscn" id="39_watlj"]
 
 [sub_resource type="Resource" id="Resource_c8e3v"]
@@ -453,6 +455,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.75, -0.25)
 
 [node name="CepelinaiPotato" parent="." unique_id=1131653812 instance=ExtResource("36_fiq6c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.77, -0.42)
+
+[node name="SourCream" parent="." unique_id=222155246 instance=ExtResource("37_q11x1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.75, -0.3)
+
+[node name="bacon_bits" parent="." unique_id=1769071898 instance=ExtResource("38_p8yo8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.75, -0.3)
 
 [connection signal="pose_ended" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_ended"]
 [connection signal="pose_started" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_started"]
