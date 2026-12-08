@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bxtmt0wf6k82k"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_fe5wr"]
+[ext_resource type="PackedScene" uid="uid://bpdunyb5vuq8j" path="res://assets/models/grater.tscn" id="2_awwqm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eydjg"]
+size = Vector3(0.108, 0.236, 0.084)
+
+[node name="Grater" unique_id=1717711006 groups=["grater"] instance=ExtResource("1_fe5wr")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.118, 0)
+shape = SubResource("BoxShape3D_eydjg")
+
+[node name="grater" parent="." index="1" unique_id=1199177219 instance=ExtResource("2_awwqm")]
