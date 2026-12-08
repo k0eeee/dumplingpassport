@@ -6,7 +6,7 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_p3m2k"]
 radius = 0.036
 
-[node name="Onion" unique_id=1792677095 instance=ExtResource("1_hc1aj")]
+[node name="Onion" unique_id=1792677095 groups=["siomai_ingredient"] instance=ExtResource("1_hc1aj")]
 axis_lock_angular_x = true
 axis_lock_angular_y = true
 axis_lock_angular_z = true
