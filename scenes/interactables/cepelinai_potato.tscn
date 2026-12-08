@@ -3,9 +3,17 @@
 [ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_wksh7"]
 [ext_resource type="PackedScene" uid="uid://ceha4vg2ye0fn" path="res://assets/models/peeled_potato.tscn" id="2_i2kb6"]
 [ext_resource type="PackedScene" path="res://scenes/systems/cookable_cepelinai.tscn" id="3_nul24"]
+[ext_resource type="Script" uid="uid://dfgk48d61b3ik" path="res://interactions/step_touch_trigger.gd" id="4_nul24"]
+[ext_resource type="PackedScene" uid="uid://dnms7vx7chyu1" path="res://assets/models/grated_potato.tscn" id="5_oxpoo"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_4j5fy"]
 radius = 0.03
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_irama"]
+radius = 0.06
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1cwrj"]
+radius = 0.06
 
 [node name="CepelinaiPotato" unique_id=1131653812 groups=["cepelinai"] instance=ExtResource("1_wksh7")]
 axis_lock_angular_x = true
@@ -20,3 +28,24 @@ shape = SubResource("SphereShape3D_4j5fy")
 
 [node name="CookableCepelinai" parent="." index="2" unique_id=471448420 instance=ExtResource("3_nul24")]
 visible = false
+
+[node name="GrateTrigger" type="Area3D" parent="." index="3" unique_id=266922558]
+script = ExtResource("4_nul24")
+step_id = &"grate_potatoes"
+toucher_group = &"grater"
+hold_seconds = 1.0
+hide_when_done = NodePath("../peeled_potato")
+show_when_done = ExtResource("5_oxpoo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GrateTrigger" index="0" unique_id=2035086273]
+shape = SubResource("SphereShape3D_irama")
+
+[node name="SqueezeTrigger" type="Area3D" parent="." index="4" unique_id=1732399343]
+script = ExtResource("4_nul24")
+step_id = &"squeeze_potatoes"
+toucher_group = &"cloth"
+hold_seconds = 1.0
+water_drip = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SqueezeTrigger" index="0" unique_id=167198700]
+shape = SubResource("SphereShape3D_1cwrj")

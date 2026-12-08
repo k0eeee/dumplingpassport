@@ -27,6 +27,8 @@ enum Action { NONE, SCOOP, TIP_FILLING, SEAL }
 @export var hold_seconds: float = 0.0
 ## Puff flour at this spot on every touch (nice for kneading).
 @export var flour_puff: bool = false
+## Drip water at this spot on every touch (nice for squeezing the grated potato).
+@export var water_drip: bool = false
 ## Something extra to do on the final touch.
 @export var action: Action = Action.NONE
 ## Optional: hide this node when the step is done (e.g. the dough ball model).
@@ -96,10 +98,14 @@ func _count_touch(toucher: Node) -> void:
 		if spoon == null or not spoon.loaded:
 			return  # an empty spoon doesn't count
 		_last_blob = spoon.tip_onto(get_parent(), global_position)
+		if _last_blob != null:
+			_last_blob.add_to_group(&"dropped_filling")
 
 	var effects := EffectSpawner.find_in(get_tree())
 	if flour_puff and effects != null:
 		effects.flour_puff_at(global_position)
+	if water_drip and effects != null:
+		effects.water_drip_at(global_position)
 
 	_touches += 1
 	if _touches < touches_needed:
@@ -135,9 +141,10 @@ func _swap_model() -> void:
 		old = shown
 	if old != null:
 		old.visible = false
-	# The next model has its own filling, so hide the blob the spoon dropped.
-	if is_instance_valid(_last_blob):
-		_last_blob.visible = false
+	# The next model has its own filling, so hide any blob a spoon dropped on this object.
+	for child in holder.get_children():
+		if child is Node3D and child.is_in_group(&"dropped_filling"):
+			(child as Node3D).visible = false
 	if show_when_done != null:
 		var model := show_when_done.instantiate() as Node3D
 		holder.add_child(model)
