@@ -89,7 +89,7 @@ manager_path = NodePath("../RecipeManager")
 
 [node name="CalibrationPanel" parent="." instance=ExtResource("6_panel")]
 transform = Transform3D(0.7248, 0, 0.6889, 0, 1, 0, -0.6889, 0, 0.7248, -1, 1, -0.6)
-screen_size = Vector2(0.297, 0.234)
+screen_size = Vector2(0.375, 0.28125)
 scene = ExtResource("14_calibration")
-viewport_size = Vector2(380, 300)
+viewport_size = Vector2(480, 360)
 transparent = 1

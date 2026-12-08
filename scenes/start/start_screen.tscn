@@ -198,9 +198,9 @@ transparent = 1
 
 [node name="CalibrationPanel" parent="content" instance=ExtResource("91_panel")]
 transform = Transform3D(0.8776, 0, -0.4794, 0, 1, 0, 0.4794, 0, 0.8776, 0.72, 0, -0.78)
-screen_size = Vector2(0.297, 0.234)
+screen_size = Vector2(0.375, 0.28125)
 scene = ExtResource("95_calibration")
-viewport_size = Vector2(380, 300)
+viewport_size = Vector2(480, 360)
 transparent = 1
 
 [node name="Notice" type="Label3D" parent="content"]
