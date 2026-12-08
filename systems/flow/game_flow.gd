@@ -18,6 +18,8 @@ extends Node
 signal kitchen_missing(recipe_id: StringName)
 ## The Hints switch in the passport changed.
 signal hints_changed(enabled: bool)
+## The table height or distance was changed in the settings panel.
+signal calibration_changed
 
 const START_SCENE := "res://scenes/start/start_screen.tscn"
 const KITCHEN_SCENES := {
@@ -26,13 +28,21 @@ const KITCHEN_SCENES := {
 	&"siomai": "res://scenes/kitchens/philippines_kitchen.tscn",
 }
 
-## Where the player's head should end up in a kitchen (world metres, x/z only). The tables sit
-## at z = -0.6 and reach z = -0.2, so standing at z = 0.45 puts them about 65 cm away.
-const KITCHEN_STAND_POSITION := Vector3(0.0, 0.0, 0.45)
+## How far back from the origin the player's head is put in a kitchen, in metres. The tables
+## reach z = -0.2, so 0.45 puts the near edge about 65 cm away. Changeable in the settings panel.
+const DEFAULT_STAND_DISTANCE := 0.45
 
 ## How far the whole kitchen is raised relative to the player, in metres. Raise it if the table
 ## feels too low (the headset's floor can sit lower than you expect, for example when seated).
-const KITCHEN_TABLE_RAISE := 0.15
+const DEFAULT_TABLE_RAISE := 0.15
+
+## Limits for the two settings, so the table cannot be nudged out of reach.
+const MIN_TABLE_RAISE := -0.2
+const MAX_TABLE_RAISE := 0.6
+const MIN_STAND_DISTANCE := 0.2
+const MAX_STAND_DISTANCE := 1.0
+
+const SETTINGS_PATH := "user://settings.cfg"
 
 ## The headset pose can arrive late or jump when a scene starts, so the player is placed again
 ## every frame for this many seconds. Head movement is cancelled meanwhile, so keep it short.
@@ -47,12 +57,17 @@ var hints_enabled: bool = true: set = set_hints_enabled
 var start_page: int = 0
 ## The recipe id of the kitchen the player is in, or empty on the start screen.
 var current_recipe_id: StringName = &""
+## Table height setting: how far the kitchen is raised relative to the player, in metres.
+var table_raise: float = DEFAULT_TABLE_RAISE
+## Distance setting: how far back from the origin the player's head is placed, in metres.
+var stand_distance: float = DEFAULT_STAND_DISTANCE
 
 
 var _recenter_connected := false
 
 
 func _ready() -> void:
+	_load_settings()
 	get_tree().node_added.connect(_on_node_added)
 
 
@@ -99,6 +114,55 @@ func set_hints_enabled(value: bool) -> void:
 	hints_changed.emit(value)
 
 
+## Moves the table up (positive) or down (negative) relative to the player, in metres.
+func nudge_table_height(delta: float) -> void:
+	table_raise = clampf(table_raise + delta, MIN_TABLE_RAISE, MAX_TABLE_RAISE)
+	_calibration_updated()
+
+
+## Moves the player further from (positive) or closer to (negative) the table, in metres.
+func nudge_stand_distance(delta: float) -> void:
+	stand_distance = clampf(stand_distance + delta, MIN_STAND_DISTANCE, MAX_STAND_DISTANCE)
+	_calibration_updated()
+
+
+func reset_calibration() -> void:
+	table_raise = DEFAULT_TABLE_RAISE
+	stand_distance = DEFAULT_STAND_DISTANCE
+	_calibration_updated()
+
+
+func _calibration_updated() -> void:
+	_save_settings()
+	calibration_changed.emit()
+	var scene := get_tree().current_scene
+	if scene == null or not scene.scene_file_path.begins_with("res://scenes/kitchens/"):
+		return
+	var origin := scene.get_node_or_null("XROrigin3D") as XROrigin3D
+	if origin != null:
+		_move_player_to_stand(origin, true)
+
+
+func _load_settings() -> void:
+	var config := ConfigFile.new()
+	if config.load(SETTINGS_PATH) != OK:
+		return
+	table_raise = clampf(
+		float(config.get_value("calibration", "table_raise", DEFAULT_TABLE_RAISE)),
+		MIN_TABLE_RAISE, MAX_TABLE_RAISE)
+	stand_distance = clampf(
+		float(config.get_value("calibration", "stand_distance", DEFAULT_STAND_DISTANCE)),
+		MIN_STAND_DISTANCE, MAX_STAND_DISTANCE)
+
+
+func _save_settings() -> void:
+	var config := ConfigFile.new()
+	config.load(SETTINGS_PATH)
+	config.set_value("calibration", "table_raise", table_raise)
+	config.set_value("calibration", "stand_distance", stand_distance)
+	config.save(SETTINGS_PATH)
+
+
 ## A new XROrigin3D appeared (a scene just loaded). In a kitchen, stand the player at the table.
 func _on_node_added(node: Node) -> void:
 	if node is XROrigin3D:
@@ -138,17 +202,18 @@ func _on_pose_recentered() -> void:
 		_move_player_to_stand(origin)
 
 
-## Turns and moves the XR origin so the player's head is at KITCHEN_STAND_POSITION,
-## looking towards -Z (at the table), and lowers the origin by KITCHEN_TABLE_RAISE.
-func _move_player_to_stand(origin: XROrigin3D) -> void:
+## Turns and moves the XR origin so the player's head is stand_distance behind the origin,
+## looking towards -Z (at the table), and lowers the origin by table_raise. With keep_facing the
+## turn is left alone, so changing a setting does not swing the room round to where you look.
+func _move_player_to_stand(origin: XROrigin3D, keep_facing: bool = false) -> void:
 	var camera := origin.get_node_or_null("XRCamera3D") as XRCamera3D
 	if camera == null:
 		return
-	var head_yaw := camera.transform.basis.get_euler(EULER_ORDER_YXZ).y
-	origin.basis = Basis(Vector3.UP, -head_yaw)
+	if not keep_facing:
+		var head_yaw := camera.transform.basis.get_euler(EULER_ORDER_YXZ).y
+		origin.basis = Basis(Vector3.UP, -head_yaw)
 	var head_offset := origin.basis * Vector3(camera.position.x, 0.0, camera.position.z)
-	origin.position = Vector3(KITCHEN_STAND_POSITION.x, -KITCHEN_TABLE_RAISE, KITCHEN_STAND_POSITION.z)
-	origin.position -= head_offset
+	origin.position = Vector3(0.0, -table_raise, stand_distance) - head_offset
 
 
 ## The kitchen scenes still have the old grip-pose pointer, which cannot click. Swap it for the

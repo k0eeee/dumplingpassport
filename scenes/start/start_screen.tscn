@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scenes/start/start_screen.gd" id="90_start"]
 [ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="91_panel"]
 [ext_resource type="PackedScene" uid="uid://d3qdo1574lff3" path="res://scenes/ui/passport_book.tscn" id="92_book"]
+[ext_resource type="PackedScene" path="res://scenes/ui/calibration_panel.tscn" id="95_calibration"]
 [ext_resource type="PackedScene" path="res://scenes/xr/hand_pointer.tscn" id="93_handptr"]
 [ext_resource type="PackedScene" path="res://scenes/xr/controller_pointer.tscn" id="94_ctrlptr"]
 
@@ -193,6 +194,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9)
 screen_size = Vector2(0.78, 0.609)
 scene = ExtResource("92_book")
 viewport_size = Vector2(1000, 780)
+transparent = 1
+
+[node name="CalibrationPanel" parent="content" instance=ExtResource("91_panel")]
+transform = Transform3D(0.8776, 0, -0.4794, 0, 1, 0, 0.4794, 0, 0.8776, 0.72, 0, -0.78)
+screen_size = Vector2(0.297, 0.234)
+scene = ExtResource("95_calibration")
+viewport_size = Vector2(380, 300)
 transparent = 1
 
 [node name="Notice" type="Label3D" parent="content"]

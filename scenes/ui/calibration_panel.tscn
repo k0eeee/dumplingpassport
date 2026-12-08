@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" uid="uid://bcccvljl5bma1" path="res://assets/ui/dumpling_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scenes/ui/calibration_panel.gd" id="2_script"]
+
+[node name="calibration_panel" type="PanelContainer"]
+offset_right = 380.0
+offset_bottom = 300.0
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Table settings"
+horizontal_alignment = 1
+
+[node name="HeightRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Name" type="Label" parent="VBox/HeightRow"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Height"
+
+[node name="Down" type="Button" parent="VBox/HeightRow"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "-"
+
+[node name="Value" type="Label" parent="VBox/HeightRow"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "+15 cm"
+horizontal_alignment = 1
+
+[node name="Up" type="Button" parent="VBox/HeightRow"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "+"
+
+[node name="DistanceRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Name" type="Label" parent="VBox/DistanceRow"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Distance"
+
+[node name="Down" type="Button" parent="VBox/DistanceRow"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "-"
+
+[node name="Value" type="Label" parent="VBox/DistanceRow"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "45 cm"
+horizontal_alignment = 1
+
+[node name="Up" type="Button" parent="VBox/DistanceRow"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "+"
+
+[node name="Reset" type="Button" parent="VBox"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Reset"
