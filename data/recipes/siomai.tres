@@ -6,36 +6,42 @@
 [sub_resource type="Resource" id="Resource_filling"]
 script = ExtResource("2_step")
 id = &"make_filling"
+highlight = PackedStringArray("PorkFilling", "Shrimp", "Carrot", "Egg", "Onion", "MixingBowl")
 title = "Make the filling"
 hint = "Let's make the filling! Mix the giniling na baboy (ground pork), hipon (shrimp), karot (carrot), sibuyas (onion) and itlog (egg)."
 
 [sub_resource type="Resource" id="Resource_scoop"]
 script = ExtResource("2_step")
 id = &"add_filling"
+highlight = PackedStringArray("SiomaiWrapper", "MixingBowl")
 title = "Fill the wrapper"
 hint = "Scoop a spoonful of filling onto the middle of a wrapper."
 
 [sub_resource type="Resource" id="Resource_pleat"]
 script = ExtResource("2_step")
 id = &"pleat"
+highlight = PackedStringArray("SiomaiWrapper")
 title = "Gather and pleat"
 hint = "Now gather the wrapper up around the filling – squeeze the sides so they pleat!"
 
 [sub_resource type="Resource" id="Resource_top"]
 script = ExtResource("2_step")
 id = &"add_topping"
+highlight = PackedStringArray("DicedCarrot", "SiomaiWrapper")
 title = "Add the topping"
 hint = "Press the top flat, then add a little piece of carrot on top."
 
 [sub_resource type="Resource" id="Resource_steamer"]
 script = ExtResource("2_step")
 id = &"into_steamer"
+highlight = PackedStringArray("Steamer", "SiomaiWrapper")
 title = "Into the steamer"
 hint = "Put your siomai in the bamboo steamer and close the lid."
 
 [sub_resource type="Resource" id="Resource_steam"]
 script = ExtResource("2_step")
 id = &"steam"
+highlight = PackedStringArray("Steamer")
 title = "Steam the siomai"
 hint = "Steam them until the wrapper turns shiny and yellow!"
 culture_title = "Siomai"
@@ -45,6 +51,7 @@ culture_word = "kain na! = let's eat!"
 [sub_resource type="Resource" id="Resource_serve"]
 script = ExtResource("2_step")
 id = &"serve"
+highlight = PackedStringArray("toyo_dish", "calamansi")
 title = "Serve"
 hint = "Serve with toyo (soy sauce) and a squeeze of kalamansi. Kain na! (Let's eat!)"
 
