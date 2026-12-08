@@ -30,6 +30,10 @@ const KITCHEN_SCENES := {
 ## at z = -0.6 and reach z = -0.2, so standing at z = 0.45 puts them about 65 cm away.
 const KITCHEN_STAND_POSITION := Vector3(0.0, 0.0, 0.45)
 
+## The headset pose can arrive late or jump when a scene starts, so the player is placed again
+## every frame for this many seconds. (Physical walking is ignored during that time.)
+const PLACE_SECONDS := 3.0
+
 ## Learn mode (true) shows step hints; challenge mode (false) hides them.
 var hints_enabled: bool = true: set = set_hints_enabled
 ## Which passport page the start screen opens on: 0 cover, 1 stamps, 2 culture cards.
@@ -95,15 +99,21 @@ func _on_node_added(node: Node) -> void:
 
 
 func _place_player_in_kitchen(origin: XROrigin3D) -> void:
-	# Wait for the headset pose to arrive, it is not valid on the very first frame.
-	await get_tree().process_frame
-	await get_tree().process_frame
-	if not is_instance_valid(origin) or not origin.is_inside_tree():
-		return
-	var scene := get_tree().current_scene
-	if scene == null or not scene.scene_file_path.begins_with("res://scenes/kitchens/"):
-		return
-	_move_player_to_stand(origin)
+	var elapsed := 0.0
+	var first := true
+	while elapsed < PLACE_SECONDS:
+		await get_tree().process_frame
+		if not is_instance_valid(origin) or not origin.is_inside_tree():
+			return
+		var scene := get_tree().current_scene
+		if scene == null or not scene.scene_file_path.begins_with("res://scenes/kitchens/"):
+			return
+		_move_player_to_stand(origin)
+		if first:
+			first = false
+			var cam := origin.get_node_or_null("XRCamera3D") as XRCamera3D
+			print("[stand] head local %s, origin now %s" % [cam.position, origin.position])
+		elapsed += get_process_delta_time()
 	var xr := XRServer.get_primary_interface()
 	if xr != null and not _recenter_connected:
 		_recenter_connected = true

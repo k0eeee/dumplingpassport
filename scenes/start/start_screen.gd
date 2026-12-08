@@ -24,6 +24,7 @@ var _notice_token: int = 0
 func _ready() -> void:
 	_notice = get_node_or_null(notice_path) as Label3D
 	GameFlow.kitchen_missing.connect(_on_kitchen_missing)
+	_tint_pointers()
 
 	# A VR panel creates its UI scene a moment after it enters the tree.
 	var panel := get_node_or_null(book_panel_path)
@@ -79,3 +80,26 @@ func _say(message: String) -> void:
 	await get_tree().create_timer(NOTICE_SECONDS).timeout
 	if token == _notice_token:
 		_notice.text = ""
+
+
+## TEMPORARY test aid: the hand pointer's laser is orange and the controller pointer's is
+## cyan, and each one prints a line to the log when it presses something, so we can tell
+## which of the two lines in the headset is which.
+func _tint_pointers() -> void:
+	_tint_pointer("XROrigin3D/HandPointer/FunctionPointer", Color(1.0, 0.5, 0.1), "hand")
+	_tint_pointer("XROrigin3D/ControllerPointer/FunctionPointer", Color(0.2, 0.8, 1.0), "controller")
+
+
+func _tint_pointer(path: String, color: Color, label: String) -> void:
+	var pointer := get_node_or_null(path)
+	if pointer == null:
+		return
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	pointer.set("laser_material", material)
+	pointer.set("laser_hit_material", material)
+	pointer.connect("pointing_event", func(event) -> void:
+		if event.event_type == XRToolsPointerEvent.Type.PRESSED:
+			print("[pointer] %s pointer pressed" % label)
+	)
