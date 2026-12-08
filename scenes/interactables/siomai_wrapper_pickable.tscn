@@ -11,6 +11,9 @@ size = Vector3(0.08, 0.01, 0.08)
 [sub_resource type="SphereShape3D" id="SphereShape3D_1cwrj"]
 radius = 0.06
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_h1x1s"]
+radius = 0.06
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_irama"]
 radius = 0.06
 
@@ -33,6 +36,15 @@ reveal_when_done = NodePath("../../CookableSiomai")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="siomai_wrapper/PleatTrigger" index="0" unique_id=353349604]
 shape = SubResource("SphereShape3D_1cwrj")
+
+[node name="TopTrigger" type="Area3D" parent="siomai_wrapper" index="2" unique_id=267106773]
+script = ExtResource("4_kacph")
+step_id = &"add_topping"
+toucher_group = &"topping"
+action = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="siomai_wrapper/TopTrigger" index="0" unique_id=1420520573]
+shape = SubResource("SphereShape3D_h1x1s")
 
 [node name="CookableSiomai" parent="." index="2" unique_id=722476117 instance=ExtResource("3_4tyuo")]
 visible = false
