@@ -5,6 +5,9 @@
 [ext_resource type="Script" uid="uid://dfgk48d61b3ik" path="res://interactions/step_touch_trigger.gd" id="3_ql1gf"]
 [ext_resource type="PackedScene" uid="uid://cttj64c6abopq" path="res://assets/models/dough_sheet.tscn" id="4_ftl6j"]
 [ext_resource type="PackedScene" uid="uid://bcea28nelg5vs" path="res://assets/models/dough_circle.tscn" id="5_5igqw"]
+[ext_resource type="PackedScene" uid="uid://cs1mqbxgsftn" path="res://assets/models/pierogi_half.tscn" id="6_beegw"]
+[ext_resource type="PackedScene" path="res://scenes/systems/cookable_pierogi.tscn" id="6_ofbtb"]
+[ext_resource type="Script" uid="uid://cwo3eeghtq7e3" path="res://interactions/cook_watcher.gd" id="8_7k1ve"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ha5b8"]
 radius = 0.02
@@ -21,7 +24,10 @@ radius = 0.06
 [sub_resource type="SphereShape3D" id="SphereShape3D_qexid"]
 radius = 0.06
 
-[node name="DoughBall" unique_id=613666557 instance=ExtResource("1_susht")]
+[sub_resource type="SphereShape3D" id="SphereShape3D_p0t17"]
+radius = 0.06
+
+[node name="DoughBall" unique_id=613666557 groups=["pierogi"] instance=ExtResource("1_susht")]
 axis_lock_angular_x = true
 axis_lock_angular_y = true
 axis_lock_angular_z = true
@@ -67,6 +73,24 @@ script = ExtResource("3_ql1gf")
 step_id = &"add_filling"
 toucher_group = &"spoon"
 action = 2
+show_when_done = ExtResource("6_beegw")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FillTrigger" index="0" unique_id=1649167675]
 shape = SubResource("SphereShape3D_qexid")
+
+[node name="CookablePierogi" parent="." index="6" unique_id=615776473 instance=ExtResource("6_ofbtb")]
+visible = false
+
+[node name="SealTrigger" type="Area3D" parent="." index="7" unique_id=1448024930]
+script = ExtResource("3_ql1gf")
+step_id = &"fold_seal"
+toucher_group = &"finger_tip"
+touches_needed = 3
+action = 3
+reveal_when_done = NodePath("../CookablePierogi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SealTrigger" index="0" unique_id=1055486631]
+shape = SubResource("SphereShape3D_p0t17")
+
+[node name="CookWatcher" type="Node" parent="." index="8" unique_id=2108082498]
+script = ExtResource("8_7k1ve")

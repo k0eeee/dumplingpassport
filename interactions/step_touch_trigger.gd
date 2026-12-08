@@ -34,10 +34,14 @@ enum Action { NONE, SCOOP, TIP_FILLING, SEAL }
 @export var hide_when_done: NodePath
 ## Optional: show this model in the same place when the step is done (e.g. dough_sheet.tscn).
 @export var show_when_done: PackedScene
+## Optional: make this hidden node visible when the step is done (e.g. the cookable pierogi
+## that was hidden inside the dough ball all along).
+@export var reveal_when_done: NodePath
 
 var _touches: int = 0
 var _holding: Dictionary = {}  # node -> seconds touched so far
 var _done: bool = false
+var _last_blob: Node3D  # filling dropped by the spoon on this trigger
 
 
 func _ready() -> void:
@@ -91,7 +95,7 @@ func _count_touch(toucher: Node) -> void:
 		var spoon = _find(toucher, "FillingSpoon")
 		if spoon == null or not spoon.loaded:
 			return  # an empty spoon doesn't count
-		spoon.tip_onto(get_parent(), global_position)
+		_last_blob = spoon.tip_onto(get_parent(), global_position)
 
 	var effects := EffectSpawner.find_in(get_tree())
 	if flour_puff and effects != null:
@@ -121,7 +125,7 @@ func _finish(effects: EffectSpawner) -> void:
 
 
 func _swap_model() -> void:
-	if show_when_done == null and hide_when_done.is_empty():
+	if show_when_done == null and hide_when_done.is_empty() and reveal_when_done.is_empty():
 		return
 	var holder := get_parent()
 	# Hide the model an earlier trigger showed (e.g. the dough sheet before the circle).
@@ -131,12 +135,19 @@ func _swap_model() -> void:
 		old = shown
 	if old != null:
 		old.visible = false
+	# The next model has its own filling, so hide the blob the spoon dropped.
+	if is_instance_valid(_last_blob):
+		_last_blob.visible = false
 	if show_when_done != null:
 		var model := show_when_done.instantiate() as Node3D
 		holder.add_child(model)
 		if old != null:
 			model.global_transform = old.global_transform
 		holder.set_meta(&"shown_model", model)
+	var reveal := get_node_or_null(reveal_when_done) as Node3D
+	if reveal != null:
+		reveal.visible = true
+		holder.set_meta(&"shown_model", reveal)
 
 
 func _is_my_turn() -> bool:

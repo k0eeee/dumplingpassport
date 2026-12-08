@@ -26,7 +26,6 @@
 [ext_resource type="PackedScene" uid="uid://ce7vysyvondf8" path="res://addons/godot-xr-tools/objects/snap_zone.tscn" id="26_w3gm6"]
 [ext_resource type="PackedScene" uid="uid://bvmknmk0fjxqt" path="res://scenes/mascots/mascot_pierogi.tscn" id="27_6wrxu"]
 [ext_resource type="Script" uid="uid://deq2fljwuo2ie" path="res://systems/glue/snap_heat_source.gd" id="27_ii477"]
-[ext_resource type="PackedScene" uid="uid://cmu1qraim5b38" path="res://scenes/interactables/pierogi_pickable.tscn" id="28_6wrxu"]
 [ext_resource type="Script" uid="uid://dfygca7osfakf" path="res://systems/glue/snap_step_trigger.gd" id="28_ii477"]
 [ext_resource type="PackedScene" uid="uid://d0kfkaaabu325" path="res://scenes/interactables/filling_bowl_pickable.tscn" id="29_6wrxu"]
 [ext_resource type="PackedScene" uid="uid://7ovtgp3xrbc0" path="res://scenes/interactables/spoon_pickable.tscn" id="30_tqcqc"]
@@ -418,9 +417,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.75, -0.7)
 
 [node name="mascot_pierogi" parent="." unique_id=1997431138 instance=ExtResource("27_6wrxu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1, -0.6)
-
-[node name="Pierogi" parent="." unique_id=687771067 instance=ExtResource("28_6wrxu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.77, -0.42)
 
 [node name="FillingBowl" parent="." unique_id=705647187 instance=ExtResource("29_6wrxu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.75, -0.45)
