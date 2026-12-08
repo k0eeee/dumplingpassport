@@ -14,7 +14,7 @@ mesh = SubResource("BoxMesh_toh0m")
 surface_material_override/0 = ExtResource("1_k2l6h")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=2053606379]
-transform = Transform3D(-0.5254716, 0, -0.8508111, 0, 1, 0, 0.8508111, 0, -0.5254716, 0.014342062, 0.009049768, 0.027073205)
+transform = Transform3D(-0.5254716, 0, -0.8508111, 0, 1, 0, 0.8508111, 0, -0.5254716, 0.014, 0.003, 0.027)
 mesh = SubResource("BoxMesh_toh0m")
 surface_material_override/0 = ExtResource("1_k2l6h")
 
@@ -34,7 +34,7 @@ mesh = SubResource("BoxMesh_toh0m")
 surface_material_override/0 = ExtResource("1_k2l6h")
 
 [node name="MeshInstance3D6" type="MeshInstance3D" parent="." unique_id=404979219]
-transform = Transform3D(-0.9715491, 0, -0.23683818, 0, 1, 0, 0.23683818, 0, -0.9715491, -0.009658555, 0.009049768, 0.040916495)
+transform = Transform3D(-0.9715491, 0, -0.23683818, 0, 1, 0, 0.23683818, 0, -0.9715491, -0.01, 0.003, 0.041)
 mesh = SubResource("BoxMesh_toh0m")
 surface_material_override/0 = ExtResource("1_k2l6h")
 
@@ -44,7 +44,7 @@ mesh = SubResource("BoxMesh_toh0m")
 surface_material_override/0 = ExtResource("1_k2l6h")
 
 [node name="MeshInstance3D8" type="MeshInstance3D" parent="." unique_id=1334159595]
-transform = Transform3D(-0.66392624, 0, 0.7477981, 0, 1, 0, -0.7477981, 0, -0.66392624, 0.024578152, 0.009049768, 0.0022163913)
+transform = Transform3D(-0.66392624, 0, 0.7477981, 0, 1, 0, -0.7477981, 0, -0.66392624, 0.025, 0.003, 0.002)
 mesh = SubResource("BoxMesh_toh0m")
 surface_material_override/0 = ExtResource("1_k2l6h")
 
@@ -54,7 +54,7 @@ mesh = SubResource("BoxMesh_toh0m")
 surface_material_override/0 = ExtResource("1_k2l6h")
 
 [node name="MeshInstance3D10" type="MeshInstance3D" parent="." unique_id=651025372]
-transform = Transform3D(-0.94776845, 0, 0.3189592, 0, 1, 0, -0.3189592, 0, -0.94776845, -0.031119818, 0.00904976, 0.042570733)
+transform = Transform3D(-0.94776845, 0, 0.3189592, 0, 1, 0, -0.3189592, 0, -0.94776845, -0.031, 0.003, 0.043)
 mesh = SubResource("BoxMesh_toh0m")
 surface_material_override/0 = ExtResource("1_k2l6h")
 
