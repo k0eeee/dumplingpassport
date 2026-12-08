@@ -3,12 +3,13 @@
 [ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_bi6hs"]
 [ext_resource type="PackedScene" path="res://scenes/systems/scoopable_sour_cream.tscn" id="2_ggav3"]
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_6tluo"]
-height = 0.035
+[sub_resource type="BoxShape3D" id="BoxShape3D_hpm81"]
+size = Vector3(0.14, 0.07, 0.14)
 
 [node name="SourCream" unique_id=222155246 instance=ExtResource("1_bi6hs")]
 
 [node name="CollisionShape3D" parent="." index="0"]
-shape = SubResource("CylinderShape3D_6tluo")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
+shape = SubResource("BoxShape3D_hpm81")
 
 [node name="ScoopableSourCream" parent="." index="1" unique_id=667833801 instance=ExtResource("2_ggav3")]
