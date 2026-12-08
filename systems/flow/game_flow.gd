@@ -183,6 +183,7 @@ func _place_player_in_kitchen(origin: XROrigin3D) -> void:
 		if first:
 			first = false
 			_install_pointer(origin)
+			_log_grab_debug(origin)
 			var cam := origin.get_node_or_null("XRCamera3D") as XRCamera3D
 			print("[stand] head local %s, origin now %s" % [cam.position, origin.position])
 		elapsed += get_process_delta_time()
@@ -228,3 +229,25 @@ func _install_pointer(origin: XROrigin3D) -> void:
 	if old_pointer != null:
 		old_pointer.queue_free()
 	origin.add_child(CONTROLLER_POINTER.instantiate())
+
+
+## TEMPORARY test aid for the grabbing problem: shows each hand's detected pose on the hand,
+## and prints a line to the log whenever a grip is pressed or released, or something is picked
+## up or dropped.
+func _log_grab_debug(origin: XROrigin3D) -> void:
+	for side in ["left", "right"]:
+		var label := origin.get_node_or_null("%s/label" % side) as Node3D
+		if label != null:
+			label.visible = true
+		var controller := origin.get_node_or_null("%s_controller" % side) as XRController3D
+		if controller == null:
+			continue
+		controller.button_pressed.connect(
+			func(action: String) -> void: print("[grab] %s pressed %s" % [side, action]))
+		controller.button_released.connect(
+			func(action: String) -> void: print("[grab] %s released %s" % [side, action]))
+		var pickup := controller.get_node_or_null("FunctionPickup")
+		if pickup != null and pickup.has_signal("has_picked_up"):
+			pickup.connect("has_picked_up", func(what: Node) -> void:
+				print("[grab] %s picked up %s" % [side, what.name]))
+			pickup.connect("has_dropped", func() -> void: print("[grab] %s dropped" % side))
