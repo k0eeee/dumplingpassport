@@ -87,6 +87,8 @@ func set_heated(value: bool) -> void:
 func add_cookable(cookable: Cookable) -> void:
 	if cookable != null and not _inside.has(cookable):
 		_inside.append(cookable)
+		if water_level > 0.0:
+			Sfx.play_at(get_tree(), Sfx.SPLASH, cookable.global_position)
 	_refresh()
 
 

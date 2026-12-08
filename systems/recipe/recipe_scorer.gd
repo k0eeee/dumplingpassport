@@ -20,6 +20,7 @@ signal result_ready(result: RecipeResult)
 ## Points lost per mistake reason. Keys are plain strings matching the reason names.
 @export var penalties: Dictionary = {
 	"burst": 30,
+	"opened": 30,
 	"overcooked": 25,
 	"undercooked": 25,
 	"not_squeezed": 25,

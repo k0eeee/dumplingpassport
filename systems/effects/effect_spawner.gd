@@ -83,3 +83,4 @@ func _on_step_completed(_index: int, _step: RecipeStep) -> void:
 	if is_instance_valid(step_anchor):
 		anchor = step_anchor
 	sparkle_at(anchor.global_position)
+	Sfx.play_at(get_tree(), Sfx.SPARKLE, anchor.global_position, -4.0)
