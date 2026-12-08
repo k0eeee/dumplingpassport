@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://crqp3hbxxqprf"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_wksh7"]
+[ext_resource type="PackedScene" uid="uid://ceha4vg2ye0fn" path="res://assets/models/peeled_potato.tscn" id="2_i2kb6"]
+[ext_resource type="PackedScene" path="res://scenes/systems/cookable_cepelinai.tscn" id="3_nul24"]
+[ext_resource type="Script" uid="uid://dfgk48d61b3ik" path="res://interactions/step_touch_trigger.gd" id="4_nul24"]
+[ext_resource type="PackedScene" uid="uid://dnms7vx7chyu1" path="res://assets/models/grated_potato.tscn" id="5_oxpoo"]
+[ext_resource type="PackedScene" uid="uid://bnbxrqpw7qdmj" path="res://assets/models/potato_dough.tscn" id="6_oxpoo"]
+[ext_resource type="PackedScene" uid="uid://b6scl1y8q7tax" path="res://assets/models/potato_patty.tscn" id="7_wykvd"]
+[ext_resource type="Script" uid="uid://cwo3eeghtq7e3" path="res://interactions/cook_watcher.gd" id="8_mxmmy"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4j5fy"]
+radius = 0.03
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_irama"]
+radius = 0.06
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1cwrj"]
+radius = 0.06
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_h1x1s"]
+radius = 0.06
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qexid"]
+radius = 0.06
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_p0t17"]
+radius = 0.06
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_x3ub1"]
+radius = 0.06
+
+[node name="CepelinaiPotato" unique_id=1131653812 groups=["cepelinai"] instance=ExtResource("1_wksh7")]
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+shape = SubResource("SphereShape3D_4j5fy")
+
+[node name="peeled_potato" parent="." index="1" unique_id=1651928826 instance=ExtResource("2_i2kb6")]
+
+[node name="CookableCepelinai" parent="." index="2" unique_id=471448420 instance=ExtResource("3_nul24")]
+visible = false
+
+[node name="GrateTrigger" type="Area3D" parent="." index="3" unique_id=266922558]
+script = ExtResource("4_nul24")
+step_id = &"grate_potatoes"
+toucher_group = &"grater"
+hold_seconds = 1.0
+hide_when_done = NodePath("../peeled_potato")
+show_when_done = ExtResource("5_oxpoo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GrateTrigger" index="0" unique_id=2035086273]
+shape = SubResource("SphereShape3D_irama")
+
+[node name="SqueezeTrigger" type="Area3D" parent="." index="4" unique_id=1732399343]
+script = ExtResource("4_nul24")
+step_id = &"squeeze_potatoes"
+toucher_group = &"cloth"
+hold_seconds = 1.0
+water_drip = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SqueezeTrigger" index="0" unique_id=167198700]
+shape = SubResource("SphereShape3D_1cwrj")
+
+[node name="KneadTrigger" type="Area3D" parent="." index="5" unique_id=612281579]
+script = ExtResource("4_nul24")
+step_id = &"make_dough"
+toucher_group = &"finger_tip"
+touches_needed = 5
+show_when_done = ExtResource("6_oxpoo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KneadTrigger" index="0" unique_id=1916563592]
+shape = SubResource("SphereShape3D_h1x1s")
+
+[node name="FlattenTrigger" type="Area3D" parent="." index="6" unique_id=165618285]
+script = ExtResource("4_nul24")
+step_id = &"flatten_dough"
+toucher_group = &"finger_tip"
+touches_needed = 2
+show_when_done = ExtResource("7_wykvd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FlattenTrigger" index="0" unique_id=459809919]
+shape = SubResource("SphereShape3D_qexid")
+
+[node name="FillTrigger" type="Area3D" parent="." index="7" unique_id=462721373]
+script = ExtResource("4_nul24")
+step_id = &"add_filling"
+toucher_group = &"spoon"
+action = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FillTrigger" index="0" unique_id=978094988]
+shape = SubResource("SphereShape3D_p0t17")
+
+[node name="ShapeTrigger" type="Area3D" parent="." index="8" unique_id=1993938569]
+script = ExtResource("4_nul24")
+step_id = &"shape"
+toucher_group = &"finger_tip"
+touches_needed = 3
+action = 3
+reveal_when_done = NodePath("../CookableCepelinai")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ShapeTrigger" index="0" unique_id=1638714950]
+shape = SubResource("SphereShape3D_x3ub1")
+
+[node name="CookWatcher" type="Node" parent="." index="9" unique_id=424520692]
+script = ExtResource("8_mxmmy")
+step_id = &"simmer"

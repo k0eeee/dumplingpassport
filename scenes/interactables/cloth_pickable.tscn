@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://d0xkjh5fc4a6j"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_3yjkm"]
+[ext_resource type="PackedScene" uid="uid://biv7ovh6midgc" path="res://assets/models/cloth.tscn" id="2_m8h8t"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_14xqx"]
+size = Vector3(0.1, 0.096, 0.099)
+
+[node name="Cloth" unique_id=1580637938 groups=["cloth"] instance=ExtResource("1_3yjkm")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.048, 0)
+shape = SubResource("BoxShape3D_14xqx")
+
+[node name="cloth" parent="." index="1" unique_id=985674507 instance=ExtResource("2_m8h8t")]
