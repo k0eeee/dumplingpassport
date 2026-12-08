@@ -5,9 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://dhws40x2h45n2" path="res://assets/models/steamer_basket.tscn" id="3_1bvus"]
 [ext_resource type="Script" uid="uid://dfgk48d61b3ik" path="res://interactions/step_touch_trigger.gd" id="4_driiy"]
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_kacph"]
-height = 0.01
-radius = 0.114
+[sub_resource type="BoxShape3D" id="BoxShape3D_bi6hs"]
+size = Vector3(0.228, 0.01, 0.228)
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_irama"]
 height = 0.06
@@ -20,7 +19,7 @@ radius = 0.1
 
 [node name="CollisionShape3D" parent="." index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
-shape = SubResource("CylinderShape3D_kacph")
+shape = SubResource("BoxShape3D_bi6hs")
 
 [node name="SteamerCooker" type="Node3D" parent="." index="1" unique_id=418625129]
 script = ExtResource("2_driiy")

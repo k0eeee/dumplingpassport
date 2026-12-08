@@ -3,15 +3,14 @@
 [ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_28axk"]
 [ext_resource type="PackedScene" path="res://scenes/systems/cooking_pot.tscn" id="2_2acid"]
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_xhw36"]
-height = 0.12
-radius = 0.09
+[sub_resource type="BoxShape3D" id="BoxShape3D_tw5fn"]
+size = Vector3(0.18, 0.12, 0.18)
 
 [node name="Pot" unique_id=761712035 instance=ExtResource("1_28axk")]
 
 [node name="CollisionShape3D" parent="." index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
-shape = SubResource("CylinderShape3D_xhw36")
+shape = SubResource("BoxShape3D_tw5fn")
 
 [node name="CookingPot" parent="." index="1" unique_id=534628418 instance=ExtResource("2_2acid")]
 heated = false

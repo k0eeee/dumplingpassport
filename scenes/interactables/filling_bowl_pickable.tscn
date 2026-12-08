@@ -4,9 +4,8 @@
 [ext_resource type="PackedScene" path="res://scenes/systems/scoopable_bowl.tscn" id="2_aeydb"]
 [ext_resource type="Script" uid="uid://dfgk48d61b3ik" path="res://interactions/step_touch_trigger.gd" id="3_aeydb"]
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_tqcqc"]
-height = 0.07
-radius = 0.07
+[sub_resource type="BoxShape3D" id="BoxShape3D_28axk"]
+size = Vector3(0.14, 0.07, 0.14)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_irama"]
 radius = 0.07
@@ -15,7 +14,7 @@ radius = 0.07
 
 [node name="CollisionShape3D" parent="." index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
-shape = SubResource("CylinderShape3D_tqcqc")
+shape = SubResource("BoxShape3D_28axk")
 
 [node name="ScoopableBowl" parent="." index="1" unique_id=195889047 instance=ExtResource("2_aeydb")]
 
