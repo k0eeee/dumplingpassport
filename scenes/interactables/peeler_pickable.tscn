@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://435b52ouy6uk"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_6xblb"]
+[ext_resource type="PackedScene" uid="uid://b6s0qflvsgveg" path="res://assets/models/peeler.tscn" id="2_qo7n3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4j5fy"]
+size = Vector3(0.146, 0.012, 0.025)
+
+[node name="Peeler" unique_id=405915618 instance=ExtResource("1_6xblb")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
+shape = SubResource("BoxShape3D_4j5fy")
+
+[node name="peeler" parent="." index="1" unique_id=2071464254 instance=ExtResource("2_qo7n3")]
