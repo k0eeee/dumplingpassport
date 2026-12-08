@@ -264,6 +264,8 @@ bone_idx = 9
 transform = Transform3D(1, 0, -3.7252903e-09, 0, 1.0000002, -2.9802322e-08, 0, -2.9802322e-08, 1.0000005, 0.0037370138, -0.0004246682, 0.00012084842)
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D/tip5" unique_id=327108641]
+collision_layer = 0
+collision_mask = 0
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D/tip5/CharacterBody3D" unique_id=145019174]
 transform = Transform3D(-3.7252903e-08, 0, 1, 2.9802322e-08, 1.0000002, 0, -1.0000005, -5.9604645e-08, -4.4703484e-08, 0.003736999, -0.010424666, 0.00012084842)
@@ -317,6 +319,8 @@ shape = SubResource("CapsuleShape3D_p0kt0")
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D/tip5" unique_id=1698524482]
 transform = Transform3D(1, 2.2204441e-15, 0, 4.440892e-16, 1, 0, 0, -8.881784e-16, 1, 0, 0, 0)
+collision_layer = 0
+collision_mask = 0
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D/tip5/CharacterBody3D" unique_id=330320486]
 transform = Transform3D(-3.7252903e-08, 0, 1, 2.9802322e-08, 1.0000002, 0, -1.0000005, -5.9604645e-08, -4.4703484e-08, 0.003736999, -0.010424666, 0.00012084842)
@@ -395,6 +399,12 @@ scene_properties_keys = PackedStringArray()
 scene_properties_keys = PackedStringArray()
 
 [node name="PassportPanel" parent="GameSystems" index="7"]
+scene_properties_keys = PackedStringArray()
+
+[node name="PassportButtonPanel" parent="GameSystems" index="8"]
+scene_properties_keys = PackedStringArray()
+
+[node name="TimerPanel" parent="GameSystems" index="9"]
 scene_properties_keys = PackedStringArray()
 
 [node name="Pot" parent="." unique_id=761712035 groups=["pot"] instance=ExtResource("21_qwxbk")]
