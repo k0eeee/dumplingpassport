@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://2uw8v1d7v51i"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_wpihi"]
+[ext_resource type="PackedScene" uid="uid://cj2y8koqcm37h" path="res://assets/models/carrot.tscn" id="2_r1laa"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dcowr"]
+size = Vector3(0.172, 0.03, 0.026)
+
+[node name="Carrot" unique_id=2102473131 groups=["siomai_ingredient"] instance=ExtResource("1_wpihi")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+shape = SubResource("BoxShape3D_dcowr")
+
+[node name="carrot" parent="." index="1" unique_id=2121254012 instance=ExtResource("2_r1laa")]
