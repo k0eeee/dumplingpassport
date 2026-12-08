@@ -69,9 +69,9 @@ transparent = 1
 
 [node name="PassportButtonPanel" parent="." instance=ExtResource("6_panel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 1.42, -0.95)
-screen_size = Vector2(0.25, 0.0781)
+screen_size = Vector2(0.25, 0.1094)
 scene = ExtResource("11_button")
-viewport_size = Vector2(320, 100)
+viewport_size = Vector2(320, 140)
 transparent = 1
 
 [node name="TimerPanel" parent="." instance=ExtResource("6_panel")]

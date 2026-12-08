@@ -23,6 +23,9 @@ const RECIPE_PATHS: Array[String] = [
 const PIEROGI_SCENE := preload("res://scenes/systems/cookable_pierogi.tscn")
 const CEPELIN_SCENE := preload("res://scenes/systems/cookable_cepelinai.tscn")
 const SIOMAI_SCENE := preload("res://scenes/systems/cookable_siomai.tscn")
+## The timer badge turns red after the recipe's par time. Real recipes take minutes, so
+## the sandbox shortens it (this run only, nothing is saved) to make the red easy to see.
+const SANDBOX_PAR_SECONDS := 20.0
 const PIEROGI_REST_POSITION := Vector3(0.1, 0.75, 0.0)
 const COOKING_STEPS: Array[StringName] = [&"boil", &"simmer", &"steam"]
 const UI_COLUMN_X := 560.0
@@ -56,9 +59,14 @@ func _ready() -> void:
 	PassportData.reset()
 
 	for path in RECIPE_PATHS:
-		_recipes.append(load(path) as Recipe)
+		var recipe := load(path) as Recipe
+		recipe.par_time = SANDBOX_PAR_SECONDS
+		_recipes.append(recipe)
 
 	_scorer.result_ready.connect(_on_result_ready)
+	# Next and Cook again start the dish over, instead of leaving you on an empty screen.
+	_presenter.next_pressed.connect(_restart)
+	_presenter.again_pressed.connect(_restart)
 	_layout_ui()
 	_restart()
 	_result_card.visible = false

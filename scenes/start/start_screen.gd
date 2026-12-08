@@ -6,7 +6,8 @@ extends Node3D
 ## The VR rig in this scene is a copy of the one in poland_kitchen.tscn, so the
 ## pointer and hands behave the same way.
 ##
-## No headset? Press 1, 2 or 3 to visit Poland, Lithuania or the Philippines.
+## No headset? Press 1, 2 or 3 to visit Poland, Lithuania or the Philippines, and
+## Escape inside a kitchen to come back here.
 
 ## How long the "coming soon" notice stays on screen.
 const NOTICE_SECONDS := 3.0

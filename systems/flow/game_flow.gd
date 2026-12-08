@@ -7,6 +7,9 @@ extends Node
 ##   GameFlow.go_to_passport()              # back to the start screen
 ##   GameFlow.restart_kitchen()             # cook the same dish again
 ##
+## Without a headset, Escape in a kitchen goes back to the passport (the passport button
+## needs the VR pointer).
+##
 ## Add a kitchen by putting its scene in KITCHEN_SCENES. A kitchen whose scene file does
 ## not exist yet is skipped with the kitchen_missing signal, so the start screen can say
 ## "coming soon" instead of crashing.
@@ -29,6 +32,15 @@ var hints_enabled: bool = true: set = set_hints_enabled
 var start_page: int = 0
 ## The recipe id of the kitchen the player is in, or empty on the start screen.
 var current_recipe_id: StringName = &""
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if key == null or not key.pressed or key.echo or key.keycode != KEY_ESCAPE:
+		return
+	var scene := get_tree().current_scene
+	if scene != null and scene.scene_file_path.begins_with("res://scenes/kitchens/"):
+		go_to_passport(1)
 
 
 func has_kitchen(recipe_id: StringName) -> bool:
