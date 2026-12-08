@@ -32,7 +32,7 @@
 [ext_resource type="PackedScene" uid="uid://7ovtgp3xrbc0" path="res://scenes/interactables/spoon_pickable.tscn" id="30_tqcqc"]
 [ext_resource type="PackedScene" uid="uid://b1tmga3r5v65e" path="res://scenes/interactables/flour_pickable.tscn" id="31_orku8"]
 [ext_resource type="PackedScene" uid="uid://bln86yynx4k4l" path="res://scenes/interactables/egg_pickable.tscn" id="32_7blfm"]
-[ext_resource type="PackedScene" uid="uid://c7bku3wto3tep" path="res://addons/godot-xr-tools/objects/potato_pickable.tscn" id="33_6y7hu"]
+[ext_resource type="PackedScene" uid="uid://c7bku3wto3tep" path="res://scenes/interactables/potato_pickable.tscn" id="33_6y7hu"]
 [ext_resource type="PackedScene" uid="uid://caclyxcro7t0e" path="res://scenes/interactables/cheese_pickable.tscn" id="34_p3m2k"]
 [ext_resource type="PackedScene" uid="uid://bvflqvdlgqmo3" path="res://scenes/interactables/onion_pickable.tscn" id="35_a0s5q"]
 [ext_resource type="PackedScene" uid="uid://m5lvmkbek5jd" path="res://scenes/interactables/knife_pickable.tscn" id="36_vr13h"]
@@ -431,7 +431,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.75, -0.3)
 [node name="Flour" parent="." unique_id=403444861 instance=ExtResource("31_orku8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.75, -0.45)
 
-[node name="PickableObject" parent="." unique_id=1921228196 instance=ExtResource("32_7blfm")]
+[node name="Egg" parent="." unique_id=1921228196 instance=ExtResource("32_7blfm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.75, -0.75)
 
 [node name="Potato" parent="." unique_id=2032274573 instance=ExtResource("33_6y7hu")]
