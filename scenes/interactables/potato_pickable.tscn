@@ -7,6 +7,9 @@
 radius = 0.03
 
 [node name="Potato" unique_id=2032274573 instance=ExtResource("1_7s5kk")]
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
 
 [node name="CollisionShape3D" parent="." index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
