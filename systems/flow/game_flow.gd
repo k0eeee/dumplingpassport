@@ -26,12 +26,23 @@ const KITCHEN_SCENES := {
 	&"siomai": "res://scenes/kitchens/philippines_kitchen.tscn",
 }
 
+## Where the player's head should end up in a kitchen (world metres, x/z only). The tables sit
+## at z = -0.6 and reach z = -0.2, so standing at z = 0.45 puts them about 65 cm away.
+const KITCHEN_STAND_POSITION := Vector3(0.0, 0.0, 0.45)
+
 ## Learn mode (true) shows step hints; challenge mode (false) hides them.
 var hints_enabled: bool = true: set = set_hints_enabled
 ## Which passport page the start screen opens on: 0 cover, 1 stamps, 2 culture cards.
 var start_page: int = 0
 ## The recipe id of the kitchen the player is in, or empty on the start screen.
 var current_recipe_id: StringName = &""
+
+
+var _recenter_connected := false
+
+
+func _ready() -> void:
+	get_tree().node_added.connect(_on_node_added)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -75,3 +86,47 @@ func set_hints_enabled(value: bool) -> void:
 		return
 	hints_enabled = value
 	hints_changed.emit(value)
+
+
+## A new XROrigin3D appeared (a scene just loaded). In a kitchen, stand the player at the table.
+func _on_node_added(node: Node) -> void:
+	if node is XROrigin3D:
+		_place_player_in_kitchen.call_deferred(node)
+
+
+func _place_player_in_kitchen(origin: XROrigin3D) -> void:
+	# Wait for the headset pose to arrive, it is not valid on the very first frame.
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if not is_instance_valid(origin) or not origin.is_inside_tree():
+		return
+	var scene := get_tree().current_scene
+	if scene == null or not scene.scene_file_path.begins_with("res://scenes/kitchens/"):
+		return
+	_move_player_to_stand(origin)
+	var xr := XRServer.get_primary_interface()
+	if xr != null and not _recenter_connected:
+		_recenter_connected = true
+		# The Meta button recentre puts the head back near the origin, so stand there again.
+		xr.pose_recentered.connect(_on_pose_recentered)
+
+
+func _on_pose_recentered() -> void:
+	var scene := get_tree().current_scene
+	if scene == null or not scene.scene_file_path.begins_with("res://scenes/kitchens/"):
+		return
+	var origin := scene.get_node_or_null("XROrigin3D") as XROrigin3D
+	if origin != null:
+		_move_player_to_stand(origin)
+
+
+## Turns and moves the XR origin so the player's head is at KITCHEN_STAND_POSITION,
+## looking towards -Z (at the table). The height is left to the headset.
+func _move_player_to_stand(origin: XROrigin3D) -> void:
+	var camera := origin.get_node_or_null("XRCamera3D") as XRCamera3D
+	if camera == null:
+		return
+	var head_yaw := camera.transform.basis.get_euler(EULER_ORDER_YXZ).y
+	origin.basis = Basis(Vector3.UP, -head_yaw)
+	var head_offset := origin.basis * Vector3(camera.position.x, 0.0, camera.position.z)
+	origin.position = Vector3(KITCHEN_STAND_POSITION.x, 0.0, KITCHEN_STAND_POSITION.z) - head_offset
