@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://3oktyomcpnfx"]
+
+[ext_resource type="PackedScene" uid="uid://jtsthdndm4u0" path="res://assets/models/filling_bowl.tscn" id="1_mt0tp"]
+[ext_resource type="Material" uid="uid://b1vk04f7u8gqk" path="res://assets/materials/ceramic_rose.tres" id="2_wvg0q"]
+[ext_resource type="PackedScene" uid="uid://fdn7uao5fudj" path="res://assets/models/bacon_bits.tscn" id="3_4o0ut"]
+
+[node name="bacon_dish" type="Node3D" unique_id=1315968]
+
+[node name="filling_bowl" parent="." unique_id=328524224 instance=ExtResource("1_mt0tp")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="filling" parent="filling_bowl" index="0" unique_id=1518776257]
+visible = false
+
+[node name="filling_bowl" parent="filling_bowl/model" parent_id_path=PackedInt32Array(328524224, 2086914182) index="0" unique_id=1102752269]
+surface_material_override/0 = ExtResource("2_wvg0q")
+
+[node name="bacon_bits" parent="." unique_id=1769071898 instance=ExtResource("3_4o0ut")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+
+[node name="MeshInstance3D" parent="bacon_bits" index="0" unique_id=2109527261]
+transform = Transform3D(-0.66392624, 0, -0.7477981, 0, 1, 0, 0.7477981, 0, -0.66392624, 0.0057058, 0.0030000005, 0.010504634)
+
+[node name="MeshInstance3D3" parent="bacon_bits" index="2" unique_id=108075604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.012735592, 0.0030000005, 0.008655582)
+
+[node name="MeshInstance3D5" parent="bacon_bits" index="4" unique_id=1992768476]
+transform = Transform3D(0.90258527, 0, -0.43051112, 0, 1, 0, 0.43051112, 0, 0.90258527, 0.00023355521, 0.0030000005, -0.0072177276)
+
+[node name="MeshInstance3D6" parent="bacon_bits" index="5" unique_id=404979219]
+transform = Transform3D(-0.9715491, 0, -0.23683818, 0, 1, 0, 0.23683818, 0, -0.9715491, -0.0051366594, 0.009049768, 0.02224081)
+
+[node name="MeshInstance3D7" parent="bacon_bits" index="6" unique_id=1243561558]
+transform = Transform3D(0.8290376, 0, -0.5591929, 0, 1, 0, 0.5591929, 0, 0.8290376, -0.018763907, 0.0030000005, -0.010819241)
+
+[node name="MeshInstance3D9" parent="bacon_bits" index="8" unique_id=1077682479]
+transform = Transform3D(-0.20449607, 0, 0.9788674, 0, 1, 0, -0.9788674, 0, -0.20449607, -0.0074191447, 0.0030000005, -0.026217254)
+
+[node name="MeshInstance3D10" parent="bacon_bits" index="9" unique_id=651025372]
+transform = Transform3D(-0.94776845, 0, 0.3189592, 0, 1, 0, -0.3189592, 0, -0.94776845, -0.027731508, 0.00904976, 0.0039015897)
+
+[editable path="filling_bowl"]
+[editable path="filling_bowl/model"]
+[editable path="bacon_bits"]
