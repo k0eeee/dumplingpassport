@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://civ70il3ykk2l"]
 
+[ext_resource type="PackedScene" path="res://scenes/xr/controller_pointer.tscn" id="1_0ybu0"]
 [ext_resource type="PackedScene" uid="uid://cf4fvq6d5wdue" path="res://hands/label.tscn" id="2_6d74c"]
 [ext_resource type="Script" uid="uid://ox8smfnahvcm" path="res://hands/xr_camera_3d.gd" id="6_sb57c"]
 [ext_resource type="Script" uid="uid://e0tg3ajyvad4" path="res://hands/hand.gd" id="7_2rhj2"]
@@ -14,7 +15,6 @@
 [ext_resource type="PackedScene" uid="uid://djwjeo1w1sydx" path="res://addons/hand_pose_detector/hands/RightHandHumanoid.gltf" id="16_6y7hu"]
 [ext_resource type="PackedScene" uid="uid://df5hynbooj1uj" path="res://addons/hand_pose_detector/hand_pose_detector.tscn" id="17_p3m2k"]
 [ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="18_a0s5q"]
-[ext_resource type="PackedScene" uid="uid://cqhw276realc" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="19_akppx"]
 [ext_resource type="PackedScene" uid="uid://1xpprl4gtpdi" path="res://assets/models/table.tscn" id="19_ha5b8"]
 [ext_resource type="PackedScene" uid="uid://cy3q6lmrlmbi1" path="res://assets/models/stove.tscn" id="20_sb57c"]
 [ext_resource type="PackedScene" uid="uid://ce81wmoja3lme" path="res://assets/models/plate.tscn" id="22_akppx"]
@@ -215,6 +215,8 @@ ambient_light_color = Color(1, 1, 1, 1)
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=811185315]
 
+[node name="ControllerPointer" parent="XROrigin3D" unique_id=1160573332 instance=ExtResource("1_0ybu0")]
+
 [node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=1130441161 node_paths=PackedStringArray("spawn_in_front")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.10548, 0)
 near = 0.001
@@ -344,9 +346,6 @@ tracker = &"/user/hand_pose_controller/left"
 tracker = &"/user/hand_pose_controller/right"
 
 [node name="FunctionPickup" parent="XROrigin3D/right_controller" unique_id=704862470 instance=ExtResource("18_a0s5q")]
-
-[node name="FunctionPointer" parent="XROrigin3D/right_controller" unique_id=622348131 instance=ExtResource("19_akppx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.05, -0.1)
 
 [node name="OpenXRFbSceneManager" type="OpenXRFbSceneManager" parent="XROrigin3D" unique_id=908634191]
 default_scene = SubResource("PackedScene_bg7yy")

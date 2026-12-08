@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://djwjeo1w1sydx" path="res://addons/hand_pose_detector/hands/RightHandHumanoid.gltf" id="12_5vv3s"]
 [ext_resource type="PackedScene" uid="uid://df5hynbooj1uj" path="res://addons/hand_pose_detector/hand_pose_detector.tscn" id="13_so7vc"]
 [ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="14_i1khj"]
-[ext_resource type="PackedScene" uid="uid://cqhw276realc" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="15_ald3p"]
+[ext_resource type="PackedScene" path="res://scenes/xr/controller_pointer.tscn" id="15_p8yo8"]
 [ext_resource type="PackedScene" uid="uid://1xpprl4gtpdi" path="res://assets/models/table.tscn" id="16_7kxt6"]
 [ext_resource type="PackedScene" uid="uid://cy3q6lmrlmbi1" path="res://assets/models/stove.tscn" id="17_kcqya"]
 [ext_resource type="PackedScene" uid="uid://ce81wmoja3lme" path="res://assets/models/plate.tscn" id="18_3jv06"]
@@ -348,14 +348,13 @@ tracker = &"/user/hand_pose_controller/right"
 
 [node name="FunctionPickup" parent="XROrigin3D/right_controller" unique_id=704862470 instance=ExtResource("14_i1khj")]
 
-[node name="FunctionPointer" parent="XROrigin3D/right_controller" unique_id=622348131 instance=ExtResource("15_ald3p")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.05, -0.1)
-
 [node name="OpenXRFbSceneManager" type="OpenXRFbSceneManager" parent="XROrigin3D" unique_id=908634191]
 default_scene = SubResource("PackedScene_bg7yy")
 auto_create = false
 visible = false
 scenes/global_mesh = SubResource("PackedScene_64m4s")
+
+[node name="ControllerPointer" parent="XROrigin3D" unique_id=678463862 instance=ExtResource("15_p8yo8")]
 
 [node name="start_passthrough" type="Node" parent="." unique_id=394152677]
 script = SubResource("GDScript_6uc5y")
