@@ -44,6 +44,7 @@ step_id = &"make_dough"
 toucher_group = &"finger_tip"
 touches_needed = 5
 flour_puff = true
+required_pose = "Fist"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="KneadTrigger" index="0" unique_id=272840847]
 shape = SubResource("SphereShape3D_irama")
@@ -87,6 +88,7 @@ step_id = &"fold_seal"
 toucher_group = &"finger_tip"
 touches_needed = 3
 action = 3
+required_pose = "Index Pinch"
 reveal_when_done = NodePath("../CookablePierogi")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SealTrigger" index="0" unique_id=1055486631]
