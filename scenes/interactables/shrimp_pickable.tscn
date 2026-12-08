@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c86w1aqked012"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_wxdms"]
+[ext_resource type="PackedScene" uid="uid://c6rqqjrvm8vu6" path="res://assets/models/shrimp.tscn" id="2_uq5sh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ak3ap"]
+size = Vector3(0.052, 0.016, 0.036)
+
+[node name="Shrimp" unique_id=2105897579 groups=["siomai_ingredient"] instance=ExtResource("1_wxdms")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008, 0)
+shape = SubResource("BoxShape3D_ak3ap")
+
+[node name="shrimp" parent="." index="1" unique_id=1334494573 instance=ExtResource("2_uq5sh")]
