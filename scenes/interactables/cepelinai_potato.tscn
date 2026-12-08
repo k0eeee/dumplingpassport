@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dnms7vx7chyu1" path="res://assets/models/grated_potato.tscn" id="5_oxpoo"]
 [ext_resource type="PackedScene" uid="uid://bnbxrqpw7qdmj" path="res://assets/models/potato_dough.tscn" id="6_oxpoo"]
 [ext_resource type="PackedScene" uid="uid://b6scl1y8q7tax" path="res://assets/models/potato_patty.tscn" id="7_wykvd"]
+[ext_resource type="Script" uid="uid://cwo3eeghtq7e3" path="res://interactions/cook_watcher.gd" id="8_mxmmy"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_4j5fy"]
 radius = 0.03
@@ -21,6 +22,12 @@ radius = 0.06
 radius = 0.06
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_qexid"]
+radius = 0.06
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_p0t17"]
+radius = 0.06
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_x3ub1"]
 radius = 0.06
 
 [node name="CepelinaiPotato" unique_id=1131653812 groups=["cepelinai"] instance=ExtResource("1_wksh7")]
@@ -77,3 +84,27 @@ show_when_done = ExtResource("7_wykvd")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FlattenTrigger" index="0" unique_id=459809919]
 shape = SubResource("SphereShape3D_qexid")
+
+[node name="FillTrigger" type="Area3D" parent="." index="7" unique_id=462721373]
+script = ExtResource("4_nul24")
+step_id = &"add_filling"
+toucher_group = &"spoon"
+action = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FillTrigger" index="0" unique_id=978094988]
+shape = SubResource("SphereShape3D_p0t17")
+
+[node name="ShapeTrigger" type="Area3D" parent="." index="8" unique_id=1993938569]
+script = ExtResource("4_nul24")
+step_id = &"shape"
+toucher_group = &"finger_tip"
+touches_needed = 3
+action = 3
+reveal_when_done = NodePath("../CookableCepelinai")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ShapeTrigger" index="0" unique_id=1638714950]
+shape = SubResource("SphereShape3D_x3ub1")
+
+[node name="CookWatcher" type="Node" parent="." index="9" unique_id=424520692]
+script = ExtResource("8_mxmmy")
+step_id = &"simmer"
