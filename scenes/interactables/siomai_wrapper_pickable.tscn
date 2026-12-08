@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://8b4p0vr48xei"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_k5qo8"]
+[ext_resource type="PackedScene" uid="uid://de8u50qklxchv" path="res://assets/models/siomai_wrapper.tscn" id="2_kacph"]
+[ext_resource type="PackedScene" uid="uid://dn4r0lvkq74xf" path="res://scenes/interactables/cookable_siomai.tscn" id="3_4tyuo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_82gd6"]
+size = Vector3(0.08, 0.01, 0.08)
+
+[node name="SiomaiWrapper" unique_id=1495736424 groups=["siomai"] instance=ExtResource("1_k5qo8")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
+shape = SubResource("BoxShape3D_82gd6")
+
+[node name="siomai_wrapper" parent="." index="1" unique_id=818847797 instance=ExtResource("2_kacph")]
+
+[node name="CookableSiomai" parent="." index="2" unique_id=722476117 instance=ExtResource("3_4tyuo")]
+visible = false

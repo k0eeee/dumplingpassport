@@ -31,6 +31,7 @@
 [ext_resource type="PackedScene" uid="uid://2uw8v1d7v51i" path="res://scenes/interactables/carrot_pickable.tscn" id="32_7arg0"]
 [ext_resource type="PackedScene" uid="uid://dspklgaq81v63" path="res://scenes/interactables/siomai_mixing_bowl.tscn" id="33_7nnpx"]
 [ext_resource type="PackedScene" uid="uid://dlcjcjmpwxtdh" path="res://scenes/interactables/pork_filling_pickable.tscn" id="33_ntr71"]
+[ext_resource type="PackedScene" uid="uid://8b4p0vr48xei" path="res://scenes/interactables/siomai_wrapper_pickable.tscn" id="34_7nnpx"]
 [ext_resource type="PackedScene" uid="uid://bvflqvdlgqmo3" path="res://scenes/interactables/onion_pickable.tscn" id="34_lwokm"]
 [ext_resource type="PackedScene" uid="uid://m5lvmkbek5jd" path="res://scenes/interactables/knife_pickable.tscn" id="35_6lfo8"]
 
@@ -441,6 +442,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.77, -0.8)
 
 [node name="MixingBowl" parent="." unique_id=1583919182 instance=ExtResource("33_7nnpx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.75, -0.45)
+
+[node name="SiomaiWrapper" parent="." unique_id=1495736424 instance=ExtResource("34_7nnpx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.77, -0.42)
 
 [connection signal="pose_ended" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_ended"]
 [connection signal="pose_started" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_started"]
