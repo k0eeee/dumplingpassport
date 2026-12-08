@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://crqp3hbxxqprf"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_wksh7"]
+[ext_resource type="PackedScene" uid="uid://ceha4vg2ye0fn" path="res://assets/models/peeled_potato.tscn" id="2_i2kb6"]
+[ext_resource type="PackedScene" path="res://scenes/systems/cookable_cepelinai.tscn" id="3_nul24"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4j5fy"]
+radius = 0.03
+
+[node name="CepelinaiPotato" unique_id=1131653812 groups=["cepelinai"] instance=ExtResource("1_wksh7")]
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+shape = SubResource("SphereShape3D_4j5fy")
+
+[node name="peeled_potato" parent="." index="1" unique_id=1651928826 instance=ExtResource("2_i2kb6")]
+
+[node name="CookableCepelinai" parent="." index="2" unique_id=471448420 instance=ExtResource("3_nul24")]
+visible = false
