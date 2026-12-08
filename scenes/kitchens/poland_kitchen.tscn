@@ -420,7 +420,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.047934085, 0.75, -0.42)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.75, -0.80395246)
 
 [node name="mascot_pierogi" parent="." unique_id=1997431138 instance=ExtResource("27_6wrxu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1, -0.830036)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1, -0.85)
 
 [node name="FillingBowl" parent="." unique_id=705647187 instance=ExtResource("29_6wrxu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.76, -0.28493562)
