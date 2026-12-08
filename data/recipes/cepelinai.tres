@@ -22,7 +22,7 @@ script = ExtResource("2_step")
 id = &"make_dough"
 highlight = PackedStringArray("CepelinaiPotato")
 title = "Make the dough"
-hint = "Now mix it with the mashed potato and knead it into a soft dough."
+hint = "Now mix it with the mashed potato, make a fist and punch it into a soft dough."
 
 [sub_resource type="Resource" id="Resource_flatten"]
 script = ExtResource("2_step")
@@ -43,7 +43,7 @@ script = ExtResource("2_step")
 id = &"shape"
 highlight = PackedStringArray("CepelinaiPotato")
 title = "Close and shape"
-hint = "Close it up and roll it between your hands into a zeppelin shape!"
+hint = "Close it up and pinch it between your thumb and index finger into a zeppelin shape!"
 
 [sub_resource type="Resource" id="Resource_simmer"]
 script = ExtResource("2_step")
@@ -58,7 +58,7 @@ culture_word = "skanaus! = enjoy your meal!"
 [sub_resource type="Resource" id="Resource_serve"]
 script = ExtResource("2_step")
 id = &"serve"
-highlight = PackedStringArray("SourCream", "bacon_bits")
+highlight = PackedStringArray("SourCream", "bacon_dish")
 title = "Serve"
 hint = "Top them with grietinė (sour cream) and spirgai (crispy bacon and onion). Skanaus! (Enjoy!)"
 

@@ -8,7 +8,7 @@ script = ExtResource("2_step")
 id = &"make_dough"
 highlight = PackedStringArray("Flour", "Egg", "WaterJug")
 title = "Make the dough"
-hint = "Witaj! Let's make pierogi! Mix mąka (flour), jajko (egg) and woda (water), then knead until smooth and soft."
+hint = "Witaj! Let's make pierogi! Mix mąka (flour), jajko (egg) and woda (water), then make a fist and knead until smooth and soft."
 
 [sub_resource type="Resource" id="Resource_roll"]
 script = ExtResource("2_step")
@@ -36,7 +36,7 @@ script = ExtResource("2_step")
 id = &"fold_seal"
 highlight = PackedStringArray("DoughBall")
 title = "Fold and seal"
-hint = "Fold the circle in half and pinch the edges tight, so nothing escapes!"
+hint = "Fold the circle in half and pinch the edges tight with your thumb and index finger, so nothing escapes!"
 
 [sub_resource type="Resource" id="Resource_boil"]
 script = ExtResource("2_step")
