@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://cqhw276realc" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="1_pointer"]
+
+[node name="ControllerPointer" type="XRController3D"]
+tracker = &"right_hand"
+show_when_tracked = true
+
+[node name="FunctionPointer" parent="." instance=ExtResource("1_pointer")]

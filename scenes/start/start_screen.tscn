@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://scenes/start/start_screen.gd" id="90_start"]
 [ext_resource type="PackedScene" uid="uid://clujaf3u776a3" path="res://addons/godot-xr-tools/objects/viewport_2d_in_3d.tscn" id="91_panel"]
 [ext_resource type="PackedScene" uid="uid://d3qdo1574lff3" path="res://scenes/ui/passport_book.tscn" id="92_book"]
+[ext_resource type="PackedScene" path="res://scenes/xr/hand_pointer.tscn" id="93_handptr"]
+[ext_resource type="PackedScene" path="res://scenes/xr/controller_pointer.tscn" id="94_ctrlptr"]
 
 [ext_resource type="PackedScene" uid="uid://cf4fvq6d5wdue" path="res://hands/label.tscn" id="2_6d74c"]
 [ext_resource type="Script" uid="uid://ox8smfnahvcm" path="res://hands/xr_camera_3d.gd" id="6_sb57c"]
@@ -18,7 +20,6 @@
 [ext_resource type="PackedScene" uid="uid://djwjeo1w1sydx" path="res://addons/hand_pose_detector/hands/RightHandHumanoid.gltf" id="16_6y7hu"]
 [ext_resource type="PackedScene" uid="uid://df5hynbooj1uj" path="res://addons/hand_pose_detector/hand_pose_detector.tscn" id="17_p3m2k"]
 [ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="18_a0s5q"]
-[ext_resource type="PackedScene" uid="uid://cqhw276realc" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="19_akppx"]
 [sub_resource type="Resource" id="Resource_c8e3v"]
 script = ExtResource("11_ii477")
 pose = ExtResource("12_6wrxu")
@@ -332,8 +333,9 @@ tracker = &"/user/hand_pose_controller/right"
 
 [node name="FunctionPickup" parent="XROrigin3D/right_controller" unique_id=704862470 instance=ExtResource("18_a0s5q")]
 
-[node name="FunctionPointer" parent="XROrigin3D/right_controller" unique_id=622348131 instance=ExtResource("19_akppx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.05, -0.1)
+[node name="HandPointer" parent="XROrigin3D" instance=ExtResource("93_handptr")]
+
+[node name="ControllerPointer" parent="XROrigin3D" instance=ExtResource("94_ctrlptr")]
 
 [node name="OpenXRFbSceneManager" type="OpenXRFbSceneManager" parent="XROrigin3D" unique_id=908634191]
 default_scene = SubResource("PackedScene_bg7yy")
