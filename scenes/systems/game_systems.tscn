@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" uid="uid://b5ghlc4i5hher" path="res://scenes/ui/passport_page.tscn" id="10_passport"]
 [ext_resource type="PackedScene" uid="uid://k0e0gq28tfr4" path="res://scenes/ui/passport_button.tscn" id="11_button"]
 [ext_resource type="PackedScene" uid="uid://8er8sd8q0dkp" path="res://scenes/ui/timer_badge.tscn" id="12_timer"]
+[ext_resource type="Script" path="res://systems/effects/step_highlighter.gd" id="13_highlighter"]
+[ext_resource type="PackedScene" path="res://scenes/ui/calibration_panel.tscn" id="14_calibration"]
 
 [node name="GameSystems" type="Node3D"]
 
@@ -68,15 +70,26 @@ viewport_size = Vector2(1000, 620)
 transparent = 1
 
 [node name="PassportButtonPanel" parent="." instance=ExtResource("6_panel")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 1.15, -0.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 1.31, -0.95)
 screen_size = Vector2(0.25, 0.1094)
 scene = ExtResource("11_button")
 viewport_size = Vector2(320, 140)
 transparent = 1
 
 [node name="TimerPanel" parent="." instance=ExtResource("6_panel")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.15, -0.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.31, -0.95)
 screen_size = Vector2(0.1875, 0.1094)
 scene = ExtResource("12_timer")
 viewport_size = Vector2(240, 140)
+transparent = 1
+
+[node name="StepHighlighter" type="Node" parent="."]
+script = ExtResource("13_highlighter")
+manager_path = NodePath("../RecipeManager")
+
+[node name="CalibrationPanel" parent="." instance=ExtResource("6_panel")]
+transform = Transform3D(0.7248, 0, 0.6889, 0, 1, 0, -0.6889, 0, 0.7248, -1, 1, -0.6)
+screen_size = Vector2(0.375, 0.28125)
+scene = ExtResource("14_calibration")
+viewport_size = Vector2(480, 360)
 transparent = 1

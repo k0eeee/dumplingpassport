@@ -6,42 +6,49 @@
 [sub_resource type="Resource" id="Resource_grate"]
 script = ExtResource("2_step")
 id = &"grate_potatoes"
+highlight = PackedStringArray("CepelinaiPotato", "Grater")
 title = "Grate the potatoes"
 hint = "Labas! Let's make cepelinai. First, grate the bulvės (potatoes) – back and forth on the grater!"
 
 [sub_resource type="Resource" id="Resource_squeeze"]
 script = ExtResource("2_step")
 id = &"squeeze_potatoes"
+highlight = PackedStringArray("Cloth")
 title = "Squeeze out the water"
 hint = "Wrap the grated potato in the cloth and squeeze hard – get all the water out!"
 
 [sub_resource type="Resource" id="Resource_dough"]
 script = ExtResource("2_step")
 id = &"make_dough"
+highlight = PackedStringArray("CepelinaiPotato")
 title = "Make the dough"
-hint = "Now mix it with the mashed potato and knead it into a soft dough."
+hint = "Now mix it with the mashed potato, make a fist and punch it into a soft dough."
 
 [sub_resource type="Resource" id="Resource_flatten"]
 script = ExtResource("2_step")
 id = &"flatten_dough"
+highlight = PackedStringArray("CepelinaiPotato")
 title = "Flatten a ball of dough"
 hint = "Take a ball of dough and press it flat in your palm."
 
 [sub_resource type="Resource" id="Resource_filling"]
 script = ExtResource("2_step")
 id = &"add_filling"
+highlight = PackedStringArray("Spoon", "FillingBowl")
 title = "Add the meat filling"
 hint = "Spoon some mėsa (meat) filling into the middle."
 
 [sub_resource type="Resource" id="Resource_shape"]
 script = ExtResource("2_step")
 id = &"shape"
+highlight = PackedStringArray("CepelinaiPotato")
 title = "Close and shape"
-hint = "Close it up and roll it between your hands into a zeppelin shape!"
+hint = "Close it up and pinch it between your thumb and index finger into a zeppelin shape!"
 
 [sub_resource type="Resource" id="Resource_simmer"]
 script = ExtResource("2_step")
 id = &"simmer"
+highlight = PackedStringArray("Pot")
 title = "Simmer"
 hint = "Into the pot! Let them simmer gently."
 culture_title = "Cepelinai"
@@ -51,6 +58,7 @@ culture_word = "skanaus! = enjoy your meal!"
 [sub_resource type="Resource" id="Resource_serve"]
 script = ExtResource("2_step")
 id = &"serve"
+highlight = PackedStringArray("SourCream", "bacon_dish")
 title = "Serve"
 hint = "Top them with grietinė (sour cream) and spirgai (crispy bacon and onion). Skanaus! (Enjoy!)"
 
