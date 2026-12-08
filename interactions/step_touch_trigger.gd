@@ -41,6 +41,11 @@ enum Action { NONE, SCOOP, TIP_FILLING, SEAL, ADD_INGREDIENT }
 ## Optional: make this hidden node visible when the step is done (e.g. the cookable pierogi
 ## that was hidden inside the dough ball all along).
 @export var reveal_when_done: NodePath
+## Sound for each counted touch. Empty = the sound that fits the step (kneading, rolling,
+## cutting and pinching have one; see Sfx.for_step).
+@export var touch_sound: AudioStream
+## Turn off to keep this trigger silent.
+@export var play_sound: bool = true
 
 var _touches: int = 0
 var _holding: Dictionary = {}  # node -> seconds touched so far
@@ -114,6 +119,10 @@ func _count_touch(toucher: Node) -> void:
 		effects.flour_puff_at(global_position)
 	if water_drip and effects != null:
 		effects.water_drip_at(global_position)
+
+	if play_sound:
+		var sound := touch_sound if touch_sound != null else Sfx.for_step(step_id)
+		Sfx.play_at(get_tree(), sound, global_position)
 
 	_touches += 1
 	if _touches < touches_needed:

@@ -10,9 +10,12 @@ extends Node
 ## Turn this off if Saule makes Cookable report it by itself.
 @export var report_burst: bool = true
 
+var _cookable: Cookable
+
 
 func _ready() -> void:
 	var cookable = _find_cookable(get_parent())
+	_cookable = cookable
 	if cookable == null:
 		push_warning("CookWatcher: no Cookable found next to me.")
 		return
@@ -32,7 +35,7 @@ func _on_burst() -> void:
 		return
 	var manager := RecipeManager.find_in(get_tree())
 	if manager != null:
-		manager.report_mistake(&"burst")
+		manager.report_mistake(_cookable.burst_mistake)
 
 
 func _find_cookable(root: Node) -> Node:

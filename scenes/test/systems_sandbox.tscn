@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://c57csnxny1wj" path="res://scenes/ui/result_card.tscn" id="13_result"]
 [ext_resource type="PackedScene" uid="uid://b5ghlc4i5hher" path="res://scenes/ui/passport_page.tscn" id="14_passport"]
 [ext_resource type="Resource" uid="uid://yp3i8tr8emks" path="res://data/recipes/pierogi_ruskie.tres" id="15_recipe"]
+[ext_resource type="PackedScene" uid="uid://8er8sd8q0dkp" path="res://scenes/ui/timer_badge.tscn" id="16_timer"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
 
@@ -60,6 +61,8 @@ hint_bubble_path = NodePath("../UiLayer/Ui/HintBubble")
 culture_card_path = NodePath("../UiLayer/Ui/CultureCard")
 result_card_path = NodePath("../UiLayer/Ui/ResultCard")
 passport_page_path = NodePath("../UiLayer/Ui/PassportPage")
+timer_badge_path = NodePath("../UiLayer/Ui/TimerBadge")
+use_game_flow = false
 
 [node name="EffectSpawner" type="Node3D" parent="." unique_id=1892020490]
 script = ExtResource("5_effects")
@@ -116,3 +119,6 @@ offset_right = 700.0
 layout_mode = 0
 offset_right = 1000.0
 offset_bottom = 620.0
+
+[node name="TimerBadge" parent="UiLayer/Ui" instance=ExtResource("16_timer")]
+layout_mode = 0
