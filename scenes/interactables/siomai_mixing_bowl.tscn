@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dspklgaq81v63"]
+
+[ext_resource type="Script" uid="uid://n0d41y6nror3" path="res://systems/filling/filling_bowl.gd" id="1_5tlvw"]
+[ext_resource type="PackedScene" uid="uid://yi5us5s265ha" path="res://assets/models/mixing_bowl_philippines.tscn" id="2_o86ak"]
+[ext_resource type="Script" uid="uid://dfgk48d61b3ik" path="res://interactions/step_touch_trigger.gd" id="3_ikr1y"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_irama"]
+radius = 0.1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1cwrj"]
+radius = 0.09
+
+[node name="MixingBowl" type="Node3D" unique_id=1583919182]
+script = ExtResource("1_5tlvw")
+amount = 0.0
+portions = 5
+
+[node name="mixing_bowl_philippines" parent="." unique_id=1498476691 instance=ExtResource("2_o86ak")]
+
+[node name="MixTrigger" type="Area3D" parent="." unique_id=1321732013]
+script = ExtResource("3_ikr1y")
+step_id = &"make_filling"
+toucher_group = &"siomai_ingredient"
+touches_needed = 5
+action = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MixTrigger" unique_id=440273044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+shape = SubResource("SphereShape3D_irama")
+
+[node name="ScoopTrigger" type="Area3D" parent="." unique_id=371230671]
+script = ExtResource("3_ikr1y")
+toucher_group = &"spoon"
+action = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ScoopTrigger" unique_id=2111844627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+shape = SubResource("SphereShape3D_1cwrj")

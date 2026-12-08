@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://8b4p0vr48xei"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_k5qo8"]
+[ext_resource type="PackedScene" uid="uid://de8u50qklxchv" path="res://assets/models/siomai_wrapper.tscn" id="2_kacph"]
+[ext_resource type="PackedScene" uid="uid://dn4r0lvkq74xf" path="res://scenes/interactables/cookable_siomai.tscn" id="3_4tyuo"]
+[ext_resource type="Script" uid="uid://dfgk48d61b3ik" path="res://interactions/step_touch_trigger.gd" id="4_kacph"]
+[ext_resource type="Script" uid="uid://cwo3eeghtq7e3" path="res://interactions/cook_watcher.gd" id="5_4tyuo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_82gd6"]
+size = Vector3(0.08, 0.01, 0.08)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1cwrj"]
+radius = 0.06
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_h1x1s"]
+radius = 0.06
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_irama"]
+radius = 0.06
+
+[node name="SiomaiWrapper" unique_id=1495736424 groups=["siomai"] instance=ExtResource("1_k5qo8")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
+shape = SubResource("BoxShape3D_82gd6")
+
+[node name="siomai_wrapper" parent="." index="1" unique_id=818847797 instance=ExtResource("2_kacph")]
+
+[node name="PleatTrigger" type="Area3D" parent="siomai_wrapper" index="1" unique_id=1505945369]
+script = ExtResource("4_kacph")
+step_id = &"pleat"
+toucher_group = &"finger_tip"
+touches_needed = 3
+action = 3
+hide_when_done = NodePath("..")
+reveal_when_done = NodePath("../../CookableSiomai")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="siomai_wrapper/PleatTrigger" index="0" unique_id=353349604]
+shape = SubResource("SphereShape3D_1cwrj")
+
+[node name="TopTrigger" type="Area3D" parent="siomai_wrapper" index="2" unique_id=267106773]
+script = ExtResource("4_kacph")
+step_id = &"add_topping"
+toucher_group = &"topping"
+action = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="siomai_wrapper/TopTrigger" index="0" unique_id=1420520573]
+shape = SubResource("SphereShape3D_h1x1s")
+
+[node name="CookableSiomai" parent="." index="2" unique_id=722476117 instance=ExtResource("3_4tyuo")]
+visible = false
+
+[node name="FillTrigger" type="Area3D" parent="." index="3" unique_id=1215454051]
+script = ExtResource("4_kacph")
+step_id = &"add_filling"
+toucher_group = &"spoon"
+action = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FillTrigger" index="0" unique_id=1686221795]
+shape = SubResource("SphereShape3D_irama")
+
+[node name="CookWatcher" type="Node" parent="." index="4" unique_id=882067938]
+script = ExtResource("5_4tyuo")
+step_id = &"steam"

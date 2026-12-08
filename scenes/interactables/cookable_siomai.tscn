@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dn4r0lvkq74xf"]
+
+[ext_resource type="Script" uid="uid://c0q354s4kh6c7" path="res://systems/cooking/cookable.gd" id="1_pc3ja"]
+[ext_resource type="PackedScene" uid="uid://baje4bue0jte4" path="res://assets/models/siomai_opened.tscn" id="2_hpdgd"]
+[ext_resource type="PackedScene" uid="uid://7fm2o6ora421" path="res://assets/models/siomai.tscn" id="3_7hrar"]
+
+[node name="CookableSiomai" type="Node3D" unique_id=722476117]
+script = ExtResource("1_pc3ja")
+burst_scene = ExtResource("2_hpdgd")
+
+[node name="Model" parent="." unique_id=445120391 instance=ExtResource("3_7hrar")]

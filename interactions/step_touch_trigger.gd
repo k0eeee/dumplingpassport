@@ -10,11 +10,13 @@ extends Area3D
 ##   add_filling: Toucher Group "spoon", Action TIP_FILLING
 ##   fold_seal  : Toucher Group "finger_tip", Touches Needed 3, Action SEAL
 ## On the filling bowl, a trigger with Action SCOOP (and no Step Id) fills the spoon.
+## Action ADD_INGREDIENT puts the touching pickable away (it "goes into" the bowl) and,
+## if this trigger sits on a filling bowl, fills the bowl up a little each time.
 ##
 ## Touches only count while Step Id is the recipe's current step, so the player
 ## has to follow the recipe in order.
 
-enum Action { NONE, SCOOP, TIP_FILLING, SEAL }
+enum Action { NONE, SCOOP, TIP_FILLING, SEAL, ADD_INGREDIENT }
 
 ## The recipe step to complete, e.g. "make_dough". Leave empty for a SCOOP trigger.
 @export var step_id: StringName = &""
@@ -101,6 +103,12 @@ func _count_touch(toucher: Node) -> void:
 		if _last_blob != null:
 			_last_blob.add_to_group(&"dropped_filling")
 
+	if action == Action.ADD_INGREDIENT:
+		var mix_bowl = _find(get_parent(), "FillingBowl")
+		if mix_bowl != null:
+			mix_bowl.add_portion()
+		_put_away(toucher)
+
 	var effects := EffectSpawner.find_in(get_tree())
 	if flour_puff and effects != null:
 		effects.flour_puff_at(global_position)
@@ -155,6 +163,22 @@ func _swap_model() -> void:
 	if reveal != null:
 		reveal.visible = true
 		holder.set_meta(&"shown_model", reveal)
+
+
+## Drops the pickable the toucher belongs to and hides it, as if it went into the bowl.
+func _put_away(toucher: Node) -> void:
+	var body := toucher
+	while body != null and not (body is RigidBody3D):
+		body = body.get_parent()
+	if body == null:
+		return
+	if body.has_method("drop"):
+		body.call(&"drop")
+	var rigid := body as RigidBody3D
+	rigid.visible = false
+	rigid.set_deferred(&"freeze", true)
+	rigid.set_deferred(&"collision_layer", 0)
+	rigid.set_deferred(&"collision_mask", 0)
 
 
 func _is_my_turn() -> bool:

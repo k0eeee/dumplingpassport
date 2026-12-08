@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dlcjcjmpwxtdh"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_xp4ll"]
+[ext_resource type="PackedScene" uid="uid://bucu6kk3ae5ha" path="res://assets/models/pork_filling.tscn" id="2_jpmm0"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_7arg0"]
+radius = 0.02
+
+[node name="PorkFilling" unique_id=167337502 groups=["siomai_ingredient"] instance=ExtResource("1_xp4ll")]
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+
+[node name="CollisionShape3D" parent="." index="0"]
+shape = SubResource("SphereShape3D_7arg0")
+
+[node name="pork_filling" parent="." index="1" unique_id=1056792528 instance=ExtResource("2_jpmm0")]

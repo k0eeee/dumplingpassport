@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://j2jsdanlac4l"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_41wcu"]
+[ext_resource type="Script" uid="uid://ccswa4sf8oglx" path="res://systems/cooking/cooking_pot.gd" id="2_driiy"]
+[ext_resource type="PackedScene" uid="uid://dhws40x2h45n2" path="res://assets/models/steamer_basket.tscn" id="3_1bvus"]
+[ext_resource type="Script" uid="uid://dfgk48d61b3ik" path="res://interactions/step_touch_trigger.gd" id="4_driiy"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_kacph"]
+height = 0.01
+radius = 0.114
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_irama"]
+height = 0.06
+radius = 0.1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_irama"]
+radius = 0.1
+
+[node name="Steamer" unique_id=608000941 groups=["pot"] instance=ExtResource("1_41wcu")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
+shape = SubResource("CylinderShape3D_kacph")
+
+[node name="SteamerCooker" type="Node3D" parent="." index="1" unique_id=418625129]
+script = ExtResource("2_driiy")
+heated = false
+
+[node name="CookZone" type="Area3D" parent="SteamerCooker" index="0" unique_id=1566391213]
+collision_mask = 5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SteamerCooker/CookZone" index="0" unique_id=1344494791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+shape = SubResource("CylinderShape3D_irama")
+
+[node name="steamer_basket" parent="." index="2" unique_id=1681945089 instance=ExtResource("3_1bvus")]
+
+[node name="IntoSteamerTrigger" type="Area3D" parent="." index="3" unique_id=1335290364]
+script = ExtResource("4_driiy")
+step_id = &"into_steamer"
+toucher_group = &"siomai"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="IntoSteamerTrigger" index="0" unique_id=1494469364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+shape = SubResource("SphereShape3D_irama")
