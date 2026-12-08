@@ -38,6 +38,9 @@ const KITCHEN_TABLE_RAISE := 0.15
 ## every frame for this many seconds. (Physical walking is ignored during that time.)
 const PLACE_SECONDS := 3.0
 
+## The pointing ray used on the start screen, added to the kitchens too (they ship the older one).
+const CONTROLLER_POINTER := preload("res://scenes/xr/controller_pointer.tscn")
+
 ## Learn mode (true) shows step hints; challenge mode (false) hides them.
 var hints_enabled: bool = true: set = set_hints_enabled
 ## Which passport page the start screen opens on: 0 cover, 1 stamps, 2 culture cards.
@@ -115,6 +118,7 @@ func _place_player_in_kitchen(origin: XROrigin3D) -> void:
 		_move_player_to_stand(origin)
 		if first:
 			first = false
+			_install_pointer(origin)
 			var cam := origin.get_node_or_null("XRCamera3D") as XRCamera3D
 			print("[stand] head local %s, origin now %s" % [cam.position, origin.position])
 		elapsed += get_process_delta_time()
@@ -145,3 +149,17 @@ func _move_player_to_stand(origin: XROrigin3D) -> void:
 	var head_offset := origin.basis * Vector3(camera.position.x, 0.0, camera.position.z)
 	origin.position = Vector3(KITCHEN_STAND_POSITION.x, -KITCHEN_TABLE_RAISE, KITCHEN_STAND_POSITION.z)
 	origin.position -= head_offset
+
+
+## The kitchen scenes still have the old grip-pose pointer, which cannot click. Swap it for the
+## working one here until the kitchens carry their own (a kitchen that has one is left alone).
+func _install_pointer(origin: XROrigin3D) -> void:
+	var scene := get_tree().current_scene
+	if scene == null or not scene.scene_file_path.begins_with("res://scenes/kitchens/"):
+		return
+	if origin.get_node_or_null("ControllerPointer") != null:
+		return
+	var old_pointer := origin.get_node_or_null("right_controller/FunctionPointer")
+	if old_pointer != null:
+		old_pointer.queue_free()
+	origin.add_child(CONTROLLER_POINTER.instantiate())
