@@ -176,6 +176,8 @@ func _place_player_in_kitchen(origin: XROrigin3D) -> void:
 		await get_tree().process_frame
 		if not is_instance_valid(origin) or not origin.is_inside_tree():
 			return
+		if first:
+			_reconnect_hand_detectors(origin)
 		var scene := get_tree().current_scene
 		if scene == null or not scene.scene_file_path.begins_with("res://scenes/kitchens/"):
 			return
@@ -251,3 +253,15 @@ func _log_grab_debug(origin: XROrigin3D) -> void:
 			pickup.connect("has_picked_up", func(what: Node) -> void:
 				print("[grab] %s picked up %s" % [side, what.name]))
 			pickup.connect("has_dropped", func() -> void: print("[grab] %s dropped" % side))
+
+
+## The Hand Pose Detector addon only looks up its hand tracker when the headset announces one.
+## That announcement happens once, at the start of the app, so a detector in a scene we switch
+## to never hears it and stays blind: no fist, no pinch, no grabbing. Look the tracker up here.
+func _reconnect_hand_detectors(node: Node) -> void:
+	var detector := node as HandPoseDetector
+	if detector != null and detector.hand_tracker == null:
+		detector.hand_tracker = XRServer.get_tracker(detector.hand_tracker_name) as XRHandTracker
+		print("[hands] %s tracker %s" % [detector.hand_tracker_name, detector.hand_tracker])
+	for child in node.get_children():
+		_reconnect_hand_detectors(child)
