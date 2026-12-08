@@ -22,7 +22,7 @@ const RECIPE_PATHS: Array[String] = [
 ]
 const PIEROGI_SCENE := preload("res://scenes/systems/cookable_pierogi.tscn")
 const CEPELIN_SCENE := preload("res://scenes/systems/cookable_cepelinai.tscn")
-const SIOMAI_SCENE := preload("res://scenes/systems/cookable_siomai.tscn")
+const SIOMAI_SCENE := preload("res://scenes/interactables/cookable_siomai.tscn")
 ## The timer badge turns red after the recipe's par time. Real recipes take minutes, so
 ## the sandbox shortens it (this run only, nothing is saved) to make the red easy to see.
 const SANDBOX_PAR_SECONDS := 20.0
