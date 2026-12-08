@@ -168,13 +168,13 @@ We have about four weeks, so we build one complete kitchen first and get it on t
 2. Plug in the Quest, put it on and allow USB debugging.
 3. Press the **Remote Deploy** (Android) button at the top right of the Godot editor. The game builds and starts on the headset.
  
-**Play** *[Pati/Saule: correct to match the final game]*
-1. Stand at a table. The cooking station appears on your real table through passthrough.
-2. Open your passport and choose a country.
-3. Follow the guide's hints: pick up ingredients and tools with your hands, then knead, roll, cut, fill, fold and cook your dumplings.
-4. Mistakes have consequences: an unsealed pierogi bursts in the water, cepelinai made with wet potato fall apart, and anything left too long overcooks.
-5. Finish the dish to get up to **three stars**, a tip, a culture card and a **passport stamp**. Collect all three stamps!
- 
+**Play**
+1. Put the headset on. The game starts on your **passport**, shown in passthrough so you can still see your room.
+2. Point at a country's **Visit** button and pinch (or pull the trigger) to enter its kitchen. You stand just in front of the table.
+3. Follow the guide's hints: pick up ingredients and tools, then knead, roll, cut, fill, pinch closed and cook your dumpling, one step at a time.
+4. Mistakes have consequences: a dumpling you didn't seal bursts in the water, and anything left too long overcooks.
+5. Put the finished dumpling on the plate to get up to **three stars**, a tip, a culture card and a **passport stamp**. Press **Passport** to go back and choose the next country. Collect all three stamps!
+
 **Controls:** hand tracking (pinch or grab to pick things up) or the Touch controllers (grip to grab).
  
 **Testing without a headset:** open `scenes/ui/passport_book.tscn` and press **F6** to flip through the passport with the mouse. For the game systems, open `scenes/test/systems_sandbox.tscn` and press **F6**. Keys are shown on screen (SPACE completes a step, S seals, C puts the dumpling in or out of the pot, L switches to the Lithuanian recipe).
@@ -216,9 +216,23 @@ The **filling bowl**, **sour cream** and **flour pile** shrink in tweened steps 
 ### Language labels and guides
 Every starting ingredient has an **IngredientLabel**: a floating name that asks the RecipeManager which country's recipe is running and shows the word in Polish, Lithuanian or Filipino with English underneath. The same onion says *cebula*, *svogūnas* or *sibuyas* depending on the kitchen. Each kitchen also has a **dumpling guide** (a 2D cut-out in the poster style) that turns to face the player, bobs, hops on every new step, shakes "no" on a mistake and spins when the dish is done, all by listening to the RecipeManager's signals.
  
-### Interactions *[Pati: please write this part]*
-*Pickables, snap zones, hand pose gestures (kneading, pinching, rolling, pressing), table placement with the Scene SDK, and how they call the RecipeManager.*
- 
+### Interactions
+Everything the player picks up is an **XR Tools pickable**: the model sits inside an `XRToolsPickable` with a simple box or sphere collision shape (cylinders jittered on the tabletop once gravity was on, so we swapped them for boxes). Saule's systems scenes (cooking pot, cookable dumplings, filling bowl, spoon, flour) go *inside* the pickable, so her scripts still find them. Fixed things like the chopping board are static bodies, so dropped ingredients land on them.
+
+**Snap zones** handle placing things: the pot (or steamer) snaps onto the burner, where Saule's `SnapHeatSource` makes it boil, and the dumpling snaps onto the plate, where `SnapStepTrigger` completes the *serve* step and checks how well it's cooked. Each snap zone only accepts its own group (`pot`, `pierogi`, `cepelinai`, `siomai`), so the wrong object can't snap in.
+
+The cooking steps all use one reusable script, **`StepTouchTrigger`** (`interactions/step_touch_trigger.gd`). It's an `Area3D` that completes a recipe step when something from a chosen group touches it, and only counts while that step is the current one, so the player has to follow the recipe in order. Each trigger is set up in the Inspector:
+- **Step Id** – which step it completes (`make_dough`, `grate_potatoes`, `pleat`…)
+- **Toucher Group** – what counts: the player's fingertip (`finger_tip`) or a tool (`rolling_pin`, `glass`, `grater`, `cloth`, `spoon`…)
+- **Touches Needed / Hold Seconds** – e.g. knead with 5 touches, hold the rolling pin on the dough for 1 second
+- **Action** – *Scoop* (fill the spoon), *Tip Filling* (drop the filling on the dough), *Seal* (seal the dumpling so it won't burst), *Add Ingredient* (an ingredient drops into the siomai mixing bowl and fills it)
+- **Hide / Show / Reveal When Done** – swaps the model as the dish changes, so one object goes through the whole recipe: in Poland the dough ball becomes a sheet, a circle, a half-folded pierogi and finally the real cookable pierogi
+- **Flour Puff / Water Drip** – effects on every touch
+
+A small **`CookWatcher`** script listens to the dumpling's `Cookable`: when it's cooked it completes the *boil*, *simmer* or *steam* step, and if an unsealed dumpling bursts it reports the *burst* mistake.
+
+Every trigger talks to the game through the RecipeManager (`complete_step`, `report_mistake`), so the interactions don't need to know anything about scoring, UI or sound.
+
 ### Look and feel
 - **Toon shading** on every material, with colours taken from our poster (`content/PALETTE.md`), so all three kitchens match.
 - **Shaders** add detail without textures: bamboo slats and grain, stainless steel grater holes, woven linen, wet grated potato shreds and a gingham tablecloth in each country's stamp colour.
@@ -248,8 +262,15 @@ Every starting ingredient has an **IngredientLabel**: a floating name that asks 
 - Three-star scoring, `PassportData` autoload, `RecipePresenter` driving all the UI on VR panels, `EffectSpawner`
 - Snap helpers (`SnapHeatSource`, `SnapStepTrigger`) and the keyboard systems test bench
  
-**Patrycja – interactions** *[Pati: fill in]*
-- Polish kitchen scene, pickables, snap zones, hand gestures, table placement, …
+**Patrycja – interactions and kitchens**
+- **All three kitchen scenes** (Poland, Lithuania, Philippines), built from the Godó Hands starter: table layout, game systems, mascots and pointer in each
+- **`StepTouchTrigger`** – one reusable script for every cooking step (touch, hold, scoop, tip filling, seal, add ingredient, model swaps, flour and water effects)
+- **`CookWatcher`** – completes the boil / simmer / steam step when the dumpling is cooked and reports a burst
+- **Pickables** for every ingredient and tool, with collision shapes sized to Chloe's models
+- **Snap zones** for the burner and plate in each kitchen, using Saule's snap helpers
+- **One-object recipes:** the dough ball (Poland), potato (Lithuania) and wrapper (Philippines) that change step by step into the finished dumpling
+- **Siomai extras:** the mixing bowl ingredients drop into, a cookable siomai and a steamer that cooks like the pot
+- **Physics fixes:** turned on gravity, swapped cylinders for boxes, chopping board collision, stopped held objects colliding with the hand
  
 ## What We Borrowed
  
@@ -272,11 +293,10 @@ Every starting ingredient has an **IngredientLabel**: a floating name that asks 
  
 ## Team
  
-| Name     | Main role                                   | Kitchen lead          |
-|----------|---------------------------------------------|-----------------------|
-| Patrycja | Interactions: hand tracking, gestures (Hand Pose Detector), XR Tools pickables and snap zones | 🇵🇱 Poland – Pierogi |
-| Saule    | Game systems: recipe step system, signals, scoring, timers, passport, scene switching | 🇱🇹 Lithuania – Cepelinai |
-| Chloe    | Look and sound: models, shaders, particles, UI, sound effects and music | 🇵🇭 Philippines – Siomai |
- 
-Each of us leads the kitchen from our own country: its recipe steps, culture cards, guide character and the words in our language. We all work on shared systems through feature branches and pull requests, and aim for an even spread of commits.
- 
+| Name     | What they did | Country |
+|----------|---------------|---------|
+| Patrycja | **Interactions and kitchens:** built all three kitchen scenes; XR Tools pickables and snap zones; the `StepTouchTrigger` and `CookWatcher` scripts that turn touches into recipe steps; the one-object recipes (dough ball, potato, wrapper); physics and grabbing fixes | 🇵🇱 Poland – Pierogi |
+| Saule    | **Game systems:** recipe step system and signals, cooking and the pot, scoring, passport data, the presenter that drives the UI, game flow and scene switching from the passport, pinch-to-click pointing, challenge mode, and testing on the Quest | 🇱🇹 Lithuania – Cepelinai |
+| Chloe    | **Look and sound:** every 3D model, shaders, particles, the UI and passport book, language labels, dumpling guides, the poster, sound effects and music, and the kitchen text and credits | 🇵🇭 Philippines – Siomai |
+
+Each of us brought the dumpling from our own country: its recipe steps, culture card and the ingredient words in our language. We worked through feature branches and pull requests, and split the work by area (interactions, systems, art), so each of us owned a part of every kitchen.
