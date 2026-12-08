@@ -48,6 +48,15 @@ const SETTINGS_PATH := "user://settings.cfg"
 ## every frame for this many seconds. Head movement is cancelled meanwhile, so keep it short.
 const PLACE_SECONDS := 0.6
 
+## Picks things up with Touch controllers (the hand setup in the kitchens only works for hands).
+const FUNCTION_PICKUP := preload("res://addons/godot-xr-tools/functions/function_pickup.tscn")
+
+## How often to check whether Touch controllers or hands are being used, in seconds.
+const CONTROLLER_CHECK_SECONDS := 0.5
+
+## Size of the ball that shows where a controller is, in metres.
+const CONTROLLER_BALL_RADIUS := 0.03
+
 ## The pointing ray used on the start screen, added to the kitchens too (they ship the older one).
 const CONTROLLER_POINTER := preload("res://scenes/xr/controller_pointer.tscn")
 
@@ -69,6 +78,11 @@ var _recenter_connected := false
 func _ready() -> void:
 	_load_settings()
 	get_tree().node_added.connect(_on_node_added)
+	var timer := Timer.new()
+	timer.wait_time = CONTROLLER_CHECK_SECONDS
+	timer.autostart = true
+	timer.timeout.connect(_check_controllers)
+	add_child(timer)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -265,3 +279,68 @@ func _reconnect_hand_detectors(node: Node) -> void:
 		print("[hands] %s tracker %s" % [detector.hand_tracker_name, detector.hand_tracker])
 	for child in node.get_children():
 		_reconnect_hand_detectors(child)
+
+
+## True when the player is holding Touch controllers rather than using tracked hands. In hand
+## mode the headset reports its own hand-interaction profile for these trackers instead.
+func _controllers_active() -> bool:
+	var tracker := XRServer.get_tracker(&"right_hand") as XRPositionalTracker
+	if tracker == null:
+		return false
+	var profile := tracker.profile
+	return profile != "" and not profile.contains("hand")
+
+
+## Adds grabbing for Touch controllers in a kitchen, and takes it away again when the player
+## goes back to hands, so the two kinds of grabbing never fight over the same object.
+func _check_controllers() -> void:
+	var scene := get_tree().current_scene
+	if scene == null or not scene.scene_file_path.begins_with("res://scenes/kitchens/"):
+		return
+	var origin := scene.get_node_or_null("XROrigin3D") as XROrigin3D
+	if origin == null:
+		return
+	var wanted := _controllers_active()
+	for side in ["left", "right"]:
+		var node_name := "ControllerPickup_%s" % side
+		var existing := origin.get_node_or_null(node_name)
+		if wanted and existing == null:
+			origin.add_child(_make_controller_pickup(side, node_name))
+		elif not wanted and existing != null:
+			existing.queue_free()
+
+
+func _make_controller_pickup(side: String, node_name: String) -> XRController3D:
+	var controller := XRController3D.new()
+	controller.name = node_name
+	controller.tracker = StringName("%s_hand" % side)
+	controller.pose = &"grip"
+	controller.show_when_tracked = true
+
+	var pickup := FUNCTION_PICKUP.instantiate()
+	controller.add_child(pickup)
+	pickup.connect("has_picked_up", func(_what: Node) -> void:
+		controller.trigger_haptic_pulse("haptic", 0.0, 0.5, 0.1, 0.0))
+
+	# A ball so the player can see the controller, which also counts as a fingertip so the
+	# touch steps (knead, roll, pinch) can be done with the controller.
+	var ball := MeshInstance3D.new()
+	var sphere := SphereMesh.new()
+	sphere.radius = CONTROLLER_BALL_RADIUS
+	sphere.height = CONTROLLER_BALL_RADIUS * 2.0
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color(1.0, 0.55, 0.2)
+	sphere.material = material
+	ball.mesh = sphere
+	controller.add_child(ball)
+
+	var tip := Area3D.new()
+	tip.add_to_group(&"finger_tip")
+	var shape := CollisionShape3D.new()
+	var tip_shape := SphereShape3D.new()
+	tip_shape.radius = CONTROLLER_BALL_RADIUS
+	shape.shape = tip_shape
+	tip.add_child(shape)
+	controller.add_child(tip)
+	print("[controllers] added grabbing for the %s controller" % side)
+	return controller
