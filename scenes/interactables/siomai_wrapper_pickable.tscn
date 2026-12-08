@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://de8u50qklxchv" path="res://assets/models/siomai_wrapper.tscn" id="2_kacph"]
 [ext_resource type="PackedScene" uid="uid://dn4r0lvkq74xf" path="res://scenes/interactables/cookable_siomai.tscn" id="3_4tyuo"]
 [ext_resource type="Script" uid="uid://dfgk48d61b3ik" path="res://interactions/step_touch_trigger.gd" id="4_kacph"]
+[ext_resource type="Script" uid="uid://cwo3eeghtq7e3" path="res://interactions/cook_watcher.gd" id="5_4tyuo"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_82gd6"]
 size = Vector3(0.08, 0.01, 0.08)
@@ -57,3 +58,7 @@ action = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FillTrigger" index="0" unique_id=1686221795]
 shape = SubResource("SphereShape3D_irama")
+
+[node name="CookWatcher" type="Node" parent="." index="4" unique_id=882067938]
+script = ExtResource("5_4tyuo")
+step_id = &"steam"
