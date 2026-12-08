@@ -40,7 +40,7 @@ script = ExtResource("4_effects")
 manager_path = NodePath("../RecipeManager")
 
 [node name="HintPanel" parent="." instance=ExtResource("6_panel")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -1)
 screen_size = Vector2(0.5, 0.234)
 scene = ExtResource("7_hint")
 viewport_size = Vector2(640, 300)
@@ -68,14 +68,14 @@ viewport_size = Vector2(1000, 620)
 transparent = 1
 
 [node name="PassportButtonPanel" parent="." instance=ExtResource("6_panel")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 1.42, -0.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 1.15, -0.95)
 screen_size = Vector2(0.25, 0.1094)
 scene = ExtResource("11_button")
 viewport_size = Vector2(320, 140)
 transparent = 1
 
 [node name="TimerPanel" parent="." instance=ExtResource("6_panel")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.42, -0.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.15, -0.95)
 screen_size = Vector2(0.1875, 0.1094)
 scene = ExtResource("12_timer")
 viewport_size = Vector2(240, 140)

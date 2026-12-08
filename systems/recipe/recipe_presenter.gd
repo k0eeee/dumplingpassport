@@ -198,6 +198,7 @@ func _show_current_hint() -> void:
 
 
 func _show_hint(text: String) -> void:
+	print("[hint] shown=%s hints_enabled=%s text=%s" % [text != "", hints_enabled, text])
 	var label := _find(hint_bubble, "HBox/Text") as Label
 	if label != null:
 		label.text = text

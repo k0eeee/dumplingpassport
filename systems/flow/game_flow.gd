@@ -35,8 +35,8 @@ const KITCHEN_STAND_POSITION := Vector3(0.0, 0.0, 0.45)
 const KITCHEN_TABLE_RAISE := 0.15
 
 ## The headset pose can arrive late or jump when a scene starts, so the player is placed again
-## every frame for this many seconds. (Physical walking is ignored during that time.)
-const PLACE_SECONDS := 3.0
+## every frame for this many seconds. Head movement is cancelled meanwhile, so keep it short.
+const PLACE_SECONDS := 0.6
 
 ## The pointing ray used on the start screen, added to the kitchens too (they ship the older one).
 const CONTROLLER_POINTER := preload("res://scenes/xr/controller_pointer.tscn")
