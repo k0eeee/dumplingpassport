@@ -32,7 +32,7 @@ const KITCHEN_STAND_POSITION := Vector3(0.0, 0.0, 0.45)
 
 ## How far the whole kitchen is raised relative to the player, in metres. Raise it if the table
 ## feels too low (the headset's floor can sit lower than you expect, for example when seated).
-const KITCHEN_TABLE_RAISE := 0.2
+const KITCHEN_TABLE_RAISE := 0.15
 
 ## The headset pose can arrive late or jump when a scene starts, so the player is placed again
 ## every frame for this many seconds. (Physical walking is ignored during that time.)

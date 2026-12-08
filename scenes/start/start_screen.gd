@@ -15,6 +15,9 @@ const HINTS_TOGGLE_PATH := "VBox/Nav/HintsToggle"
 
 @export var book_panel_path: NodePath
 @export var notice_path: NodePath
+## The Quest's own pointing ray (it works with hands and with controllers, and is the one
+## that is comfortable for the wrist). The older pinch-gesture ray is off unless this is false.
+@export var use_system_ray := true
 
 var _book: Control
 var _notice: Label3D
@@ -24,6 +27,10 @@ var _notice_token: int = 0
 func _ready() -> void:
 	_notice = get_node_or_null(notice_path) as Label3D
 	GameFlow.kitchen_missing.connect(_on_kitchen_missing)
+	if use_system_ray:
+		var hand_pointer := get_node_or_null("XROrigin3D/HandPointer")
+		if hand_pointer != null:
+			hand_pointer.queue_free()
 	_tint_pointers()
 
 	# A VR panel creates its UI scene a moment after it enters the tree.
