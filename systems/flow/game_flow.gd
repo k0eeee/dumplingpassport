@@ -30,6 +30,10 @@ const KITCHEN_SCENES := {
 ## at z = -0.6 and reach z = -0.2, so standing at z = 0.45 puts them about 65 cm away.
 const KITCHEN_STAND_POSITION := Vector3(0.0, 0.0, 0.45)
 
+## How far the whole kitchen is raised relative to the player, in metres. Raise it if the table
+## feels too low (the headset's floor can sit lower than you expect, for example when seated).
+const KITCHEN_TABLE_RAISE := 0.2
+
 ## The headset pose can arrive late or jump when a scene starts, so the player is placed again
 ## every frame for this many seconds. (Physical walking is ignored during that time.)
 const PLACE_SECONDS := 3.0
@@ -131,7 +135,7 @@ func _on_pose_recentered() -> void:
 
 
 ## Turns and moves the XR origin so the player's head is at KITCHEN_STAND_POSITION,
-## looking towards -Z (at the table). The height is left to the headset.
+## looking towards -Z (at the table), and lowers the origin by KITCHEN_TABLE_RAISE.
 func _move_player_to_stand(origin: XROrigin3D) -> void:
 	var camera := origin.get_node_or_null("XRCamera3D") as XRCamera3D
 	if camera == null:
@@ -139,4 +143,5 @@ func _move_player_to_stand(origin: XROrigin3D) -> void:
 	var head_yaw := camera.transform.basis.get_euler(EULER_ORDER_YXZ).y
 	origin.basis = Basis(Vector3.UP, -head_yaw)
 	var head_offset := origin.basis * Vector3(camera.position.x, 0.0, camera.position.z)
-	origin.position = Vector3(KITCHEN_STAND_POSITION.x, 0.0, KITCHEN_STAND_POSITION.z) - head_offset
+	origin.position = Vector3(KITCHEN_STAND_POSITION.x, -KITCHEN_TABLE_RAISE, KITCHEN_STAND_POSITION.z)
+	origin.position -= head_offset
