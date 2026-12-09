@@ -32,7 +32,7 @@ const KITCHEN_SCENES := {
 const GRIP_HOLD_SECONDS := 0.1
 
 ## How long the hand must stop looking like a fist before the grab lets go, in seconds.
-const GRIP_RELEASE_SECONDS := 0.45
+const GRIP_RELEASE_SECONDS := 0.25
 
 ## How far back from the origin the player's head is put in a kitchen, in metres. The tables
 ## reach z = -0.2, so 0.45 puts the near edge about 65 cm away. Changeable in the settings panel.

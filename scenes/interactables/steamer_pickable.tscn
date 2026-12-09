@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://ccswa4sf8oglx" path="res://systems/cooking/cooking_pot.gd" id="2_driiy"]
 [ext_resource type="PackedScene" uid="uid://dhws40x2h45n2" path="res://assets/models/steamer_basket.tscn" id="3_1bvus"]
 [ext_resource type="Script" uid="uid://dfgk48d61b3ik" path="res://interactions/step_touch_trigger.gd" id="4_driiy"]
+[ext_resource type="AudioStream" path="res://assets/audio/steam_loop.wav" id="5_steam"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bi6hs"]
 size = Vector3(0.228, 0.01, 0.228)
@@ -30,6 +31,8 @@ shape = SubResource("BoxShape3D_bi6hs")
 [node name="SteamerCooker" type="Node3D" parent="." index="1" unique_id=418625129]
 script = ExtResource("2_driiy")
 heated = false
+play_splash = false
+steam_sound = ExtResource("5_steam")
 
 [node name="CookZone" type="Area3D" parent="SteamerCooker" index="0" unique_id=1566391213]
 collision_mask = 5
