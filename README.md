@@ -43,8 +43,7 @@ Each kitchen follows the same pattern: **show → try → check**. The steps bui
 **3. Check: feedback, scoring and progression.**
 - The game reacts straight away to mistakes: dough that is too dry, a dumpling that bursts because it wasn't sealed, a pot left boiling too long.
 - At the end of each dish the player gets a score (out of three stars) and tips for improving.
-- *Challenge mode* removes the hints, so the player has to remember the recipe on their own. A timer badge is ready in the UI for a possible timed version.
-- *(Stretch goal)* A short ingredient quiz checks the language and culture facts: the guide asks for an ingredient by its local name, and the player picks it up.
+- *Challenge mode* removes the hints, so the player has to remember the recipe on their own, against a timer.
  
 **Culture cards and passport stamps.** Short facts, stories and traditions unlock as the player completes steps and are collected in their passport, giving a sense of progress and a reason to replay.
  
@@ -97,7 +96,6 @@ We will start from [Godó Hands](https://github.com/skooter500/hands), which alr
 - **Snap zones:** a dumpling snapping onto the tray, a pot onto the stove
 - **Pour and stir:** adding water, flour and fillings
 - **Move around the room:** walking between the fridge, counter and stove stations
-- **Speak (stretch goal):** saying an ingredient's name out loud to ask for it; we will investigate speech recognition options on Quest, with pointing as the fallback
  
 </details>
  
@@ -153,7 +151,7 @@ We have about four weeks, so we build one complete kitchen first and get it on t
  
 **Minimum version (end of week 2):** one full kitchen (Poland) with show → try → check, scoring and a passport stamp, running on the Quest.
 **If time is short:** the second and third kitchens use simpler fold gestures and fewer steps.
-**Stretch goals:** the final table comparing all three dumplings, the ingredient quiz, and speech input for ingredient names.
+**Stretch goals:** the final table comparing all three dumplings.
  
 </details>
  
@@ -244,7 +242,7 @@ Every trigger talks to the game through the RecipeManager (`complete_step`, `rep
 ## What We Built Ourselves
  
 **Chloe – look and sound**
-- **3D models (Blender):** pierogi, burst pierogi, cepelinai, broken cepelinai, siomai, opened siomai, pot, stove, plate, spoon, glass (dough cutter), rolling pin, filling bowl, bamboo steamer (basket and lid), box grater, squeezing cloth, knife, chopping board, peeler, slotted spoon, water jug, egg shells, table, tablecloth, and ingredients (potato, cheese, onion, flour, egg, shrimp, carrot)
+- **3D models (Blender):** pierogi, burst pierogi, cepelinai, broken cepelinai, siomai, opened siomai, pot, stove, plate, spoon, glass (dough cutter), rolling pin, filling bowl, bamboo steamer (basket and lid), box grater, squeezing cloth, knife, chopping board, peeler, slotted spoon, water jug, egg shells, table, tablecloths for each kitchen, half-folded pierogi, and ingredients (potato, cheese, onion, flour, egg, shrimp, carrot)
 - **Prepared ingredients and props:** chopped, peeled, cracked and mashed versions of the ingredients, dough sheets and circles, fillings, toppings, wrappers, dipping sauce and mixing bowls
 - **Shaders:** cooking (raw → cooked → burnt), onion colour gradient, bamboo slats and wall, grater holes, skimmer holes, linen, grated potato, gingham
 - **Particles:** steam, boiling bubbles, flour puff, sparkle, water drip
@@ -252,10 +250,12 @@ Every trigger talks to the game through the RecipeManager (`complete_step`, `rep
 - **Language labels:** floating ingredient names that switch between Polish, Lithuanian and Filipino with the kitchen
 - **Dumpling guides:** 2D pierogi, cepelinai and siomai mascots and the script that makes them react to the recipe
 - **Poster:** original design, updated for cepelinai
-- **Sound:** audio buses, sound effects and music for each kitchen, sounds on the pot, stars and stamp
+- **Sound:** audio buses, sound effects (including the steamer's steam), music for each kitchen, sounds on the pot, stars and stamp
 - **Content:** colour palette, kitchen text and culture cards for all three kitchens, siomai recipe data, credits list
+- **App icon:** the three dumplings in a passport stamp, set up for the Quest
+- **Kitchen extras:** table and chopping board collision, Lithuanian meat filling, the spirgai dish and the pink plate
 - **Art sandboxes** for each kitchen
-- **Fix:** made two XR Tools scripts load in Godot 4.7
+- **Fixes:** made two XR Tools scripts load in Godot 4.7, stopped Godot's .import files showing as changed (.gitattributes), renamed the Quest app from the Godó Hands starter
  
 **Saule – game systems** *[Saule: check/expand]*
 - Recipe step system: `Recipe` / `RecipeStep` resources, `RecipeManager` with signals, pierogi and cepelinai recipes

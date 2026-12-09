@@ -52,7 +52,7 @@ Fill in one row per sound. **Where to find it again:** the link to the exact sou
 
 | File | Kitchen | Original name | By | Licence | Link |
 |------|---------|---------------|----|---------|------|
-| `music_poland` | Poland | *(to find)* | | | |
+| `music_poland` | Poland | "Mazurka in B♭ major, Op. 7 No. 1" by Frédéric Chopin, performed by Christoph Zbinden | Christoph Zbinden | CC BY 4.0 | https://imslp.org/wiki/Mazurkas,_Op.7_(Chopin,_Frédéric) |
 | `music_lithuania` | Lithuania | "Vilnius_Chimes" | damian_tsl | CC0 | https://freesound.org/people/damian_tsl/sounds/852771/ |
 | `music_philippines` | Philippines | "T'boli Tribe South Cotabato" | Peligro8 | CC0 | https://freesound.org/people/Peligro8/sounds/797987/ |
 
