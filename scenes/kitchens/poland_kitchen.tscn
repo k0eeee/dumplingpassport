@@ -28,6 +28,7 @@
 [ext_resource type="Script" uid="uid://deq2fljwuo2ie" path="res://systems/glue/snap_heat_source.gd" id="27_ii477"]
 [ext_resource type="Script" uid="uid://dfygca7osfakf" path="res://systems/glue/snap_step_trigger.gd" id="28_ii477"]
 [ext_resource type="PackedScene" uid="uid://d0kfkaaabu325" path="res://scenes/interactables/filling_bowl_pickable.tscn" id="29_6wrxu"]
+[ext_resource type="Script" uid="uid://dfgk48d61b3ik" path="res://interactions/step_touch_trigger.gd" id="29_lcrcj"]
 [ext_resource type="PackedScene" uid="uid://7ovtgp3xrbc0" path="res://scenes/interactables/spoon_pickable.tscn" id="30_tqcqc"]
 [ext_resource type="PackedScene" uid="uid://b1tmga3r5v65e" path="res://scenes/interactables/flour_pickable.tscn" id="31_orku8"]
 [ext_resource type="PackedScene" uid="uid://bln86yynx4k4l" path="res://scenes/interactables/egg_pickable.tscn" id="32_7blfm"]
@@ -208,6 +209,12 @@ size = Vector2(100, 100)
 background_mode = 1
 ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_irama"]
+size = Vector3(0.3, 0.1, 0.2)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_irama"]
+radius = 0.07
 
 [node name="root" type="Node3D" unique_id=1496378130]
 
@@ -415,6 +422,18 @@ metadata/_custom_type_script = "uid://dfygca7osfakf"
 [node name="chopping_board" parent="." unique_id=1083050705 instance=ExtResource("25_w3gm6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.047934085, 0.75, -0.42)
 
+[node name="DoughSpot" type="Area3D" parent="chopping_board" unique_id=1778332677]
+script = ExtResource("29_lcrcj")
+toucher_group = &"dough_ingredient"
+touches_needed = 3
+flour_puff = true
+action = 4
+spawn_when_done = NodePath("../../DoughBall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="chopping_board/DoughSpot" unique_id=241780388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+shape = SubResource("BoxShape3D_irama")
+
 [node name="mixing_bowl_poland" parent="." unique_id=1498476691 instance=ExtResource("26_ii477")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.75, -0.8329558)
 
@@ -424,22 +443,37 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1, -0.85)
 [node name="FillingBowl" parent="." unique_id=705647187 instance=ExtResource("29_6wrxu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.76, -0.32552734)
 
+[node name="ScoopableBowl" parent="FillingBowl" index="1" unique_id=195889047]
+amount = 0.0
+
+[node name="ScoopTrigger" parent="FillingBowl" index="2" unique_id=1311378195]
+scoop_only_when_full = true
+
+[node name="AddTrigger" type="Area3D" parent="FillingBowl" unique_id=405732491]
+script = ExtResource("29_lcrcj")
+toucher_group = &"pierogi_filling"
+action = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FillingBowl/AddTrigger" unique_id=1793076908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+shape = SubResource("SphereShape3D_irama")
+
 [node name="Spoon" parent="." unique_id=1440538136 instance=ExtResource("30_tqcqc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56621915, 0.77, -0.44155592)
 
-[node name="Flour" parent="." unique_id=403444861 instance=ExtResource("31_orku8")]
+[node name="Flour" parent="." unique_id=403444861 groups=["dough_ingredient"] instance=ExtResource("31_orku8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61395353, 0.76, -0.6111194)
 
 [node name="Egg" parent="." unique_id=1921228196 instance=ExtResource("32_7blfm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58260405, 0.76, -0.8949702)
 
-[node name="Potato" parent="." unique_id=2032274573 instance=ExtResource("33_6y7hu")]
+[node name="Potato" parent="." unique_id=2032274573 groups=["pierogi_filling"] instance=ExtResource("33_6y7hu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4730222, 0.76, -0.67581826)
 
-[node name="Cheese" parent="." unique_id=1944320884 instance=ExtResource("34_p3m2k")]
+[node name="Cheese" parent="." unique_id=1944320884 groups=["pierogi_filling"] instance=ExtResource("34_p3m2k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.76, -0.66273665)
 
-[node name="Onion" parent="." unique_id=1792677095 instance=ExtResource("35_a0s5q")]
+[node name="Onion" parent="." unique_id=1792677095 groups=["pierogi_filling"] instance=ExtResource("35_a0s5q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.454, 0.76, -0.8291141)
 
 [node name="Knife" parent="." unique_id=1475841526 instance=ExtResource("36_vr13h")]
@@ -451,7 +485,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4443186, 0.76, -0.33698213)
 [node name="Glass" parent="." unique_id=2121493182 instance=ExtResource("38_8k5fs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4735548, 0.76, -0.47368896)
 
-[node name="WaterJug" parent="." unique_id=1029234404 instance=ExtResource("39_0ybu0")]
+[node name="WaterJug" parent="." unique_id=1029234404 groups=["dough_ingredient"] instance=ExtResource("39_0ybu0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.76, -0.75)
 
 [node name="SlottedSpoon" parent="." unique_id=1686263615 instance=ExtResource("40_lcrcj")]
@@ -465,3 +499,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14988261, 0.76, -0.9)
 [editable path="XROrigin3D/left/LeftHandHumanoid2"]
 [editable path="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D/tip5"]
 [editable path="XROrigin3D/right/RightHandHumanoid2"]
+[editable path="FillingBowl"]
