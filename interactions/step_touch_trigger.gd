@@ -48,6 +48,9 @@ enum Action { NONE, SCOOP, TIP_FILLING, SEAL, ADD_INGREDIENT }
 ## Optional: make this hidden node visible when the step is done (e.g. the cookable pierogi
 ## that was hidden inside the dough ball all along).
 @export var reveal_when_done: NodePath
+## SCOOP only: the spoon can only scoop once the bowl is full (e.g. Poland, where the
+## player has to add potato, cheese and onion before there is any filling to scoop).
+@export var scoop_only_when_full: bool = false
 
 var _touches: int = 0
 var _holding: Dictionary = {}  # node -> seconds touched so far
@@ -130,6 +133,8 @@ func _count_touch(toucher: Node) -> void:
 		var spoon = _find(toucher, "FillingSpoon")
 		var bowl = _find(get_parent(), "FillingBowl")
 		if spoon != null and bowl != null:
+			if scoop_only_when_full and bowl.amount < 0.999:
+				return  # not every ingredient is in yet
 			spoon.scoop_from(bowl)
 		return  # scooping never completes a step on its own
 
@@ -146,6 +151,9 @@ func _count_touch(toucher: Node) -> void:
 		if mix_bowl != null:
 			mix_bowl.add_portion()
 		_put_away(toucher)
+		if step_id == &"":
+			_buzz(toucher)
+			return  # filling a bowl outside a step never completes a step
 
 	var effects := EffectSpawner.find_in(get_tree())
 	if flour_puff and effects != null:
