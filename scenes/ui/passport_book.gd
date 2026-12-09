@@ -4,7 +4,8 @@ extends PanelContainer
 ## autoload and refreshes itself whenever the passport changes.
 ##
 ## For game code:
-##   visit_requested(recipe_id)  – a Visit button was pressed (load that kitchen)
+##   visit_requested(recipe_id)  – a Visit button was pressed (load that kitchen);
+##                                 "final_table" once all three stamps are collected
 ##   hints_toggled(enabled)      – the Hints switch changed (challenge mode = off)
 ##   opened                      – the cover was opened
 ##   show_page(0 / 1 / 2)        – 0 = cover, 1 = stamps, 2 = culture cards
@@ -24,6 +25,8 @@ const LAST_PAGE := 2
 @export var dish_names: Array[String] = ["Pierogi", "Cepelinai", "Siomai"]
 ## Each country's stamp colour, used on unlocked culture cards.
 @export var country_colors: Array[Color] = [Color("D93B57"), Color("C98A12"), Color("3B82C4")]
+## Id sent with visit_requested by the final table button (shown once every stamp is earned).
+@export var final_table_id: StringName = &"final_table"
 
 @onready var _cover: Control = $VBox/Cover
 @onready var _stamps_page: Control = $VBox/StampsPage
@@ -63,6 +66,9 @@ func _ready() -> void:
 	_hints_toggle.toggled.connect(_on_hints_toggled)
 	for i in _visit_buttons.size():
 		(_visit_buttons[i] as Button).pressed.connect(_on_visit_pressed.bind(i))
+	var final_button := _final_table_button()
+	if final_button != null:
+		final_button.pressed.connect(_on_final_table_pressed)
 
 	var passport := _passport_data()
 	if passport != null:
@@ -105,6 +111,9 @@ func _update_banner(passport: Node) -> void:
 		count = passport.call("stamp_count")
 	var all_stamps := count >= recipe_ids.size()
 	banner.visible = all_stamps
+	var final_button := _final_table_button()
+	if final_button != null:
+		final_button.visible = all_stamps
 	if all_stamps and not _celebrated and is_inside_tree():
 		_celebrated = true
 		banner.pivot_offset = banner.size / 2
@@ -176,6 +185,15 @@ func _on_next_pressed() -> void:
 func _on_visit_pressed(index: int) -> void:
 	_play_click()
 	visit_requested.emit(recipe_ids[index])
+
+
+func _on_final_table_pressed() -> void:
+	_play_click()
+	visit_requested.emit(final_table_id)
+
+
+func _final_table_button() -> Button:
+	return get_node_or_null("VBox/StampsPage/FinalTableButton") as Button
 
 
 func _on_hints_toggled(enabled: bool) -> void:
