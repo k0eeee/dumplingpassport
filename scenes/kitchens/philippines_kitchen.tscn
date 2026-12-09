@@ -470,7 +470,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.78, -0.8)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.75, -0.45)
 
 [node name="SiomaiWrapper" parent="." unique_id=1495736424 instance=ExtResource("34_7nnpx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.030790448, 0.76, -0.668)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.61144733, 0.765, -0.34460884)
 
 [node name="DicedCarrot" parent="." unique_id=82756328 instance=ExtResource("35_bf5d3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5384242, 0.76, -0.41105968)
