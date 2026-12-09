@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" uid="uid://l6hnbwawbmrr" path="res://systems/flow/table_walls.gd" id="98_walls"]
 [ext_resource type="Script" uid="uid://aw89q84p69iv" path="res://systems/flow/item_resetter.gd" id="99_resetter"]
 [ext_resource type="Script" path="res://systems/recipe/recipe_manager.gd" id="1_manager"]
 [ext_resource type="Script" path="res://systems/recipe/recipe_scorer.gd" id="2_scorer"]
@@ -97,3 +98,6 @@ transparent = 1
 
 [node name="ItemResetter" type="Node" parent="."]
 script = ExtResource("99_resetter")
+
+[node name="TableWalls" type="Node" parent="."]
+script = ExtResource("98_walls")
