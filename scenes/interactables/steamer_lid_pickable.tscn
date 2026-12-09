@@ -13,3 +13,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
 shape = SubResource("BoxShape3D_lid")
 
 [node name="steamer_lid" parent="." index="1" instance=ExtResource("2_lid")]
+# the lid mesh is saved off-centre; shift it so the lid sits centred on its snap point
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10111478, -0.010641559, -0.057952464)
