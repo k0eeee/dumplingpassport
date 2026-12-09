@@ -375,10 +375,10 @@ shape = SubResource("WorldBoundaryShape3D_307sh")
 environment = SubResource("Environment_c4jos")
 
 [node name="table" parent="." unique_id=1486490432 instance=ExtResource("16_isqyr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.007938623, 0, -0.6)
 
 [node name="stove" parent="." unique_id=785685771 instance=ExtResource("17_obth5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.75, -0.6431018)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.75, -0.8098129)
 
 [node name="plate" parent="." unique_id=1798118557 instance=ExtResource("18_kv4uo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.75, -0.5)
@@ -410,7 +410,7 @@ scene_properties_keys = PackedStringArray()
 scene_properties_keys = PackedStringArray("calibration_panel.gd")
 
 [node name="BurnerSnap" parent="." unique_id=879650113 instance=ExtResource("22_hmbnm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.305, 0.804, -0.673)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.305, 0.804, -0.86352694)
 grab_distance = 0.1
 snap_require = "pot"
 
@@ -435,10 +435,10 @@ metadata/_custom_type_script = "uid://dfygca7osfakf"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.085, 0.78, -0.335)
 
 [node name="Spoon" parent="." unique_id=1440538136 instance=ExtResource("29_a08qc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.76, -0.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32478324, 0.76, -0.3)
 
 [node name="Egg" parent="." unique_id=1921228196 instance=ExtResource("31_w52bm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39924744, 0.76, -0.68)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23650578, 0.76, -0.68)
 
 [node name="Onion" parent="." unique_id=1792677095 instance=ExtResource("34_lwokm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6186302, 0.76, -0.8772394)
@@ -465,22 +465,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.78, -0.8)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.75, -0.45)
 
 [node name="SiomaiWrapper" parent="." unique_id=1495736424 instance=ExtResource("34_7nnpx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.255, 0.76, -0.668)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.030790448, 0.76, -0.668)
 
 [node name="DicedCarrot" parent="." unique_id=82756328 instance=ExtResource("35_bf5d3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5384242, 0.76, -0.41105968)
 
 [node name="Steamer" parent="." unique_id=608000941 instance=ExtResource("36_cjc2l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.010994207, 0.76, -0.76327837)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.010994207, 0.76, -0.8744191)
 
 [node name="steamer_lid" parent="." unique_id=1591740668 instance=ExtResource("37_pyfo1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.682, 0.75, -0.674)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.638, 0.75, -0.63859904)
 
 [node name="toyo_dish" parent="." unique_id=576981750 instance=ExtResource("38_0xl6t")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6225026, 0.75, -0.54524565)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6225026, 0.75, -0.72386473)
 
 [node name="calamansi" parent="." unique_id=1990499201 instance=ExtResource("39_urule")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3734494, 0.75, -0.59500706)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3734494, 0.75, -0.7510804)
 
 [node name="wrapper_stack" parent="." unique_id=403357608 instance=ExtResource("40_wa8gg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.61144733, 0.75, -0.34460884)
