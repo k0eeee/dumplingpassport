@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://cwo3eeghtq7e3" path="res://interactions/cook_watcher.gd" id="5_4tyuo"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_82gd6"]
-size = Vector3(0.08, 0.01, 0.08)
+size = Vector3(0.08, 0.02, 0.08)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_irama"]
 radius = 0.06
