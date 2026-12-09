@@ -391,7 +391,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.5)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0017919652, 0.76, -0.7)
 
 [node name="BurnerSnap" parent="." unique_id=879650113 instance=ExtResource("26_w3gm6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.804, -0.63)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.332, 0.804, -0.719)
 grab_distance = 0.1
 snap_require = "pot"
 

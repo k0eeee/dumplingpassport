@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" uid="uid://l6hnbwawbmrr" path="res://systems/flow/table_walls.gd" id="98_walls"]
+[ext_resource type="Script" uid="uid://aw89q84p69iv" path="res://systems/flow/item_resetter.gd" id="99_resetter"]
 [ext_resource type="Script" path="res://systems/recipe/recipe_manager.gd" id="1_manager"]
 [ext_resource type="Script" path="res://systems/recipe/recipe_scorer.gd" id="2_scorer"]
 [ext_resource type="Script" path="res://systems/recipe/recipe_presenter.gd" id="3_presenter"]
@@ -89,7 +91,13 @@ manager_path = NodePath("../RecipeManager")
 
 [node name="CalibrationPanel" parent="." instance=ExtResource("6_panel")]
 transform = Transform3D(0.7248, 0, 0.6889, 0, 1, 0, -0.6889, 0, 0.7248, -1, 1, -0.6)
-screen_size = Vector2(0.375, 0.28125)
+screen_size = Vector2(0.375, 0.3375)
 scene = ExtResource("14_calibration")
-viewport_size = Vector2(480, 360)
+viewport_size = Vector2(480, 432)
 transparent = 1
+
+[node name="ItemResetter" type="Node" parent="."]
+script = ExtResource("99_resetter")
+
+[node name="TableWalls" type="Node" parent="."]
+script = ExtResource("98_walls")

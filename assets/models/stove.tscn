@@ -5,6 +5,9 @@
 [ext_resource type="Material" uid="uid://mk58rbpustmh" path="res://assets/materials/stovetop.tres" id="3_jn725"]
 [ext_resource type="Material" uid="uid://c7fl1lnrvnu4x" path="res://assets/materials/steel.tres" id="4_w4jvo"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_stove_body"]
+size = Vector3(0.3, 0.05, 0.3)
+
 [sub_resource type="ArrayMesh" id="ArrayMesh_eaj4j"]
 _surfaces = [{
 "aabb": AABB(-0.15, 0, -0.15, 0.3, 0.05, 0.3),
@@ -93,5 +96,11 @@ shadow_mesh = SubResource("ArrayMesh_eaj4j")
 
 [node name="stove" parent="stove2" index="0" unique_id=781024191]
 mesh = SubResource("ArrayMesh_6ev1t")
+
+[node name="StoveCollision" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StoveCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+shape = SubResource("BoxShape3D_stove_body")
 
 [editable path="stove2"]
