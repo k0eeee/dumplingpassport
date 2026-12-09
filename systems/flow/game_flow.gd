@@ -73,6 +73,7 @@ var stand_distance: float = DEFAULT_STAND_DISTANCE
 
 
 var _recenter_connected := false
+var _last_controllers_wanted := false
 
 
 func _ready() -> void:
@@ -281,9 +282,13 @@ func _reconnect_hand_detectors(node: Node) -> void:
 		_reconnect_hand_detectors(child)
 
 
-## True when the player is holding Touch controllers rather than using tracked hands. In hand
-## mode the headset reports its own hand-interaction profile for these trackers instead.
+## True when the player is holding Touch controllers rather than using tracked hands. Hands
+## always win: while the headset is tracking either hand, this is false.
 func _controllers_active() -> bool:
+	for side in ["left", "right"]:
+		var hand := XRServer.get_tracker("/user/hand_tracker/%s" % side) as XRHandTracker
+		if hand != null and hand.has_tracking_data:
+			return false
 	var tracker := XRServer.get_tracker(&"right_hand") as XRPositionalTracker
 	if tracker == null:
 		return false
@@ -301,6 +306,9 @@ func _check_controllers() -> void:
 	if origin == null:
 		return
 	var wanted := _controllers_active()
+	if wanted != _last_controllers_wanted:
+		_last_controllers_wanted = wanted
+		print("[controllers] controllers wanted: %s" % wanted)
 	for side in ["left", "right"]:
 		var node_name := "ControllerPickup_%s" % side
 		var existing := origin.get_node_or_null(node_name)
