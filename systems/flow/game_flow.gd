@@ -26,6 +26,7 @@ const KITCHEN_SCENES := {
 	&"pierogi_ruskie": "res://scenes/kitchens/poland_kitchen.tscn",
 	&"cepelinai": "res://scenes/kitchens/lithuania_kitchen.tscn",
 	&"siomai": "res://scenes/kitchens/philippines_kitchen.tscn",
+	&"final_table": "res://scenes/kitchens/final_table.tscn",
 }
 
 ## How long a fist must be held before it counts as a grab, in seconds.

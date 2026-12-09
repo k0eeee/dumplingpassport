@@ -130,6 +130,10 @@ theme_override_font_sizes/font_size = 34
 text = "You've cooked your way around the world! 🌍"
 horizontal_alignment = 1
 
+[node name="FinalTableButton" type="Button" parent="VBox/StampsPage" unique_id=76683293]
+layout_mode = 2
+text = "Visit the final table! 🍽️"
+
 [node name="StarRows" type="HBoxContainer" parent="VBox/StampsPage" unique_id=1625175238]
 layout_mode = 2
 theme_override_constants/separation = 48

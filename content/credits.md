@@ -36,6 +36,7 @@ Fill in one row per sound. **Where to find it again:** the link to the exact sou
 | `boil_loop.wav` | Pot boiling (loops) | "Boiling Towel Loop" | unfa | CC0 | https://freesound.org/people/unfa/sounds/174500/ |
 | `burst.wav` | Burst dumpling (mistake) | "Burst Flesh" | magnuswaker | CC0 | https://freesound.org/people/magnuswaker/sounds/581092/ |
 | `cut.wav` | Glass cutting dough | "Soft Two-Finger Snap" | jackieAZ | CC0 | https://freesound.org/people/jackieAZ/sounds/388958/ |
+| `fanfare_final.wav` | Fanfare on the final table | "Lively Meadow Victory Fanfare" | Matthew Pablo | CC-BY 3.0 | https://opengameart.org/ |
 | `knead.wav` | Kneading dough (start trimmed) | "Kneading dough in metal pot" | jb_stems | CC0 | https://freesound.org/people/jb_stems/sounds/612769/ |
 | `pinch.wav` | Pinching the edge shut | "[Perc] tom kick" | waveplaySFX | CC0 | https://freesound.org/people/waveplaySFX/sounds/221364/ |
 | `roll.wav` | Rolling pin | "Rolling Pin, WoodStick, Baking" | quyuanleo | CC0 | https://freesound.org/people/quyuanleo/sounds/719766/ |
@@ -55,7 +56,7 @@ Fill in one row per sound. **Where to find it again:** the link to the exact sou
 | `music_poland` | Poland | "Mazurka in B♭ major, Op. 7 No. 1" by Frédéric Chopin, performed by Christoph Zbinden | Christoph Zbinden | CC BY 4.0 | https://imslp.org/wiki/Mazurkas,_Op.7_(Chopin,_Frédéric) |
 | `music_lithuania` | Lithuania | "Vilnius_Chimes" | damian_tsl | CC0 | https://freesound.org/people/damian_tsl/sounds/852771/ |
 | `music_philippines` | Philippines | "T'boli Tribe South Cotabato" | Peligro8 | CC0 | https://freesound.org/people/Peligro8/sounds/797987/ |
-
+| `music_final` | Final table | "Lively Meadow (Song Loop) B" | Matthew Pablo | CC-BY 3.0 | https://opengameart.org/ |
 ---
 
 ## Licence notes
