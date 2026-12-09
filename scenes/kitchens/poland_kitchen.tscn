@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://dbs8uvn01ach8" path="res://addons/hand_pose_detector/hands/LeftHandHumanoid.gltf" id="14_orku8"]
 [ext_resource type="PackedScene" uid="uid://cend6ikv2su2t" path="res://hands/tip.tscn" id="15_7blfm"]
 [ext_resource type="PackedScene" uid="uid://djwjeo1w1sydx" path="res://addons/hand_pose_detector/hands/RightHandHumanoid.gltf" id="16_6y7hu"]
+[ext_resource type="PackedScene" uid="uid://cqrifv8r0wv2u" path="res://assets/models/tablecloth_poland.tscn" id="17_dkvk3"]
 [ext_resource type="PackedScene" uid="uid://df5hynbooj1uj" path="res://addons/hand_pose_detector/hand_pose_detector.tscn" id="17_p3m2k"]
 [ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="18_a0s5q"]
 [ext_resource type="PackedScene" uid="uid://1xpprl4gtpdi" path="res://assets/models/table.tscn" id="19_ha5b8"]
@@ -40,6 +41,7 @@
 [ext_resource type="PackedScene" uid="uid://btpyglkamgfxg" path="res://scenes/interactables/glass_pickable.tscn" id="38_8k5fs"]
 [ext_resource type="PackedScene" uid="uid://ckycfyg2fxq87" path="res://scenes/interactables/water_jug_pickable.tscn" id="39_0ybu0"]
 [ext_resource type="PackedScene" uid="uid://d3agpwu4qw2xb" path="res://scenes/interactables/slotted_spoon_pickable.tscn" id="40_lcrcj"]
+[ext_resource type="AudioStream" uid="uid://j7146n6tn8p7" path="res://assets/audio/music_poland.mp3" id="42_ev8fb"]
 
 [sub_resource type="Resource" id="Resource_c8e3v"]
 script = ExtResource("11_ii477")
@@ -258,12 +260,12 @@ metadata/_custom_type_script = "uid://8qemx50ogm7m"
 
 [node name="LeftHandHumanoid2" parent="XROrigin3D/left" unique_id=1738900531 instance=ExtResource("14_orku8")]
 
-[node name="LeftHandHumanoidMesh" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 1213344318) index="0" unique_id=1397409698]
+[node name="LeftHandHumanoidMesh" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 6907244) index="0" unique_id=2008473374]
 surface_material_override/0 = SubResource("StandardMaterial3D_b7nf6")
 
-[node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 1213344318) index="1" unique_id=269424477]
+[node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 6907244) index="1" unique_id=269424477]
 
-[node name="tip5" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 1213344318) index="2" unique_id=740102888 instance=ExtResource("15_7blfm")]
+[node name="tip5" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 6907244) index="2" unique_id=740102888 instance=ExtResource("15_7blfm")]
 transform = Transform3D(0.01489234, 0.39270008, 0.919546, -0.9930924, 0.11285266, -0.03211129, -0.11638325, -0.91271573, 0.39166808, -0.01110013, 0.04294307, -0.17161417)
 bone_name = "LeftIndexTip"
 bone_idx = 9
@@ -296,7 +298,7 @@ metadata/_custom_type_script = "uid://8qemx50ogm7m"
 
 [node name="RightHandHumanoid2" parent="XROrigin3D/right" unique_id=1270115842 instance=ExtResource("16_6y7hu")]
 
-[node name="Skeleton3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid" parent_id_path=PackedInt32Array(1270115842, 1962849335) index="0" unique_id=939386404]
+[node name="Skeleton3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid" parent_id_path=PackedInt32Array(1270115842, 857515690) index="0" unique_id=965254407]
 bones/0/position = Vector3(-0.009999533, 0.020026566, 3.5932288e-05)
 bones/0/rotation = Quaternion(0.15032642, 0.82222533, -0.41320056, -0.36140388)
 bones/0/scale = Vector3(0.99999976, 0.9999999, 0.9999999)
@@ -310,7 +312,7 @@ bones/13/scale = Vector3(1, 1.0000002, 1.0000001)
 [node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="0" unique_id=514983887]
 hand_tracker = &"/user/hand_tracker/right"
 
-[node name="RightHandHumanoidMesh" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="1" unique_id=2047253152]
+[node name="RightHandHumanoidMesh" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="1" unique_id=1841215360]
 surface_material_override/0 = SubResource("StandardMaterial3D_b7nf6")
 
 [node name="tip5" type="BoneAttachment3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="2" unique_id=732703088]
@@ -382,6 +384,9 @@ environment = SubResource("Environment_c4jos")
 
 [node name="table" parent="." unique_id=1486490432 instance=ExtResource("19_ha5b8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6)
+
+[node name="tablecloth" parent="table" unique_id=1772180598 instance=ExtResource("17_dkvk3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 
 [node name="stove" parent="." unique_id=785685771 instance=ExtResource("20_sb57c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32686496, 0.75, -0.68891835)
@@ -490,6 +495,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.76, -0.75)
 
 [node name="SlottedSpoon" parent="." unique_id=1686263615 instance=ExtResource("40_lcrcj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14988261, 0.76, -0.9)
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=2112514192]
+stream = ExtResource("42_ev8fb")
+autoplay = true
+bus = &"Music"
 
 [connection signal="pose_ended" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_ended"]
 [connection signal="pose_started" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_started"]
