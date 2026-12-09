@@ -2,6 +2,8 @@
 
 [resource]
 diffuse_mode = 3
-specular_mode = 1
-albedo_color = Color(1, 0.7449557, 0.79220265, 1)
+specular_mode = 2
+albedo_color = Color(0.9759684, 0.60778195, 0.6411839, 1)
 roughness = 0.6
+grow = true
+grow_amount = 0.001
