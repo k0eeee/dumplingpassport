@@ -252,12 +252,12 @@ metadata/_custom_type_script = "uid://8qemx50ogm7m"
 
 [node name="LeftHandHumanoid2" parent="XROrigin3D/left" unique_id=1738900531 instance=ExtResource("10_17kod")]
 
-[node name="LeftHandHumanoidMesh" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 6907244) index="0" unique_id=2008473374]
+[node name="LeftHandHumanoidMesh" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 1213344318) index="0" unique_id=1397409698]
 surface_material_override/0 = SubResource("StandardMaterial3D_b7nf6")
 
-[node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 6907244) index="1" unique_id=269424477]
+[node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 1213344318) index="1" unique_id=269424477]
 
-[node name="tip5" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 6907244) index="2" unique_id=740102888 instance=ExtResource("11_pci2k")]
+[node name="tip5" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 1213344318) index="2" unique_id=740102888 instance=ExtResource("11_pci2k")]
 transform = Transform3D(0.01489234, 0.39270008, 0.919546, -0.9930924, 0.11285266, -0.03211129, -0.11638325, -0.91271573, 0.39166808, -0.01110013, 0.04294307, -0.17161417)
 bone_name = "LeftIndexTip"
 bone_idx = 9
@@ -290,7 +290,7 @@ metadata/_custom_type_script = "uid://8qemx50ogm7m"
 
 [node name="RightHandHumanoid2" parent="XROrigin3D/right" unique_id=1270115842 instance=ExtResource("12_qmrsp")]
 
-[node name="Skeleton3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid" parent_id_path=PackedInt32Array(1270115842, 857515690) index="0" unique_id=965254407]
+[node name="Skeleton3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid" parent_id_path=PackedInt32Array(1270115842, 1962849335) index="0" unique_id=939386404]
 bones/0/position = Vector3(-0.009999533, 0.020026566, 3.5932288e-05)
 bones/0/rotation = Quaternion(0.15032642, 0.82222533, -0.41320056, -0.36140388)
 bones/0/scale = Vector3(0.99999976, 0.9999999, 0.9999999)
@@ -304,7 +304,7 @@ bones/13/scale = Vector3(1, 1.0000002, 1.0000001)
 [node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="0" unique_id=514983887]
 hand_tracker = &"/user/hand_tracker/right"
 
-[node name="RightHandHumanoidMesh" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="1" unique_id=1841215360]
+[node name="RightHandHumanoidMesh" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="1" unique_id=2047253152]
 surface_material_override/0 = SubResource("StandardMaterial3D_b7nf6")
 
 [node name="tip5" type="BoneAttachment3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="2" unique_id=732703088]
@@ -383,10 +383,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.007938623, 0, -0.6)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 
 [node name="stove" parent="." unique_id=785685771 instance=ExtResource("17_obth5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.75, -0.8098129)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.755, -0.8098129)
 
 [node name="plate" parent="." unique_id=1798118557 instance=ExtResource("18_kv4uo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.75, -0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.755, -0.5)
 
 [node name="GameSystems" parent="." unique_id=238529883 instance=ExtResource("20_1kohs")]
 
@@ -415,7 +415,7 @@ scene_properties_keys = PackedStringArray()
 scene_properties_keys = PackedStringArray("calibration_panel.gd")
 
 [node name="BurnerSnap" parent="." unique_id=879650113 instance=ExtResource("22_hmbnm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.305, 0.804, -0.86352694)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.305, 0.809, -0.86352694)
 grab_distance = 0.1
 snap_require = "pot"
 
@@ -425,7 +425,7 @@ snap_zone_path = NodePath("../BurnerSnap")
 metadata/_custom_type_script = "uid://deq2fljwuo2ie"
 
 [node name="PlateSnap" parent="." unique_id=2141824398 instance=ExtResource("22_hmbnm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.77, -0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.775, -0.5)
 grab_distance = 0.1
 snap_require = "siomai"
 
@@ -437,58 +437,58 @@ report_cook_mistake = true
 metadata/_custom_type_script = "uid://dfygca7osfakf"
 
 [node name="chopping_board" parent="." unique_id=1083050705 instance=ExtResource("25_j70nh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.085, 0.78, -0.335)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.085, 0.78499997, -0.335)
 
 [node name="Spoon" parent="." unique_id=1440538136 instance=ExtResource("29_a08qc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32478324, 0.76, -0.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32478324, 0.765, -0.3)
 
 [node name="Egg" parent="." unique_id=1921228196 instance=ExtResource("31_w52bm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23650578, 0.76, -0.68)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23650578, 0.765, -0.68)
 
 [node name="Onion" parent="." unique_id=1792677095 instance=ExtResource("34_lwokm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6186302, 0.76, -0.8772394)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6186302, 0.765, -0.8772394)
 
 [node name="Knife" parent="." unique_id=1475841526 instance=ExtResource("35_6lfo8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5096872, 0.76, -0.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5096872, 0.765, -0.3)
 
 [node name="mascot_siomai" parent="." unique_id=1997431138 instance=ExtResource("30_1uhfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.8743508, -0.96472603)
 
 [node name="Shrimp" parent="." unique_id=2105897579 instance=ExtResource("31_dcowr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5094839, 0.76, -0.80478346)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5094839, 0.765, -0.80478346)
 axis_lock_angular_x = true
 axis_lock_angular_y = true
 axis_lock_angular_z = true
 
 [node name="Carrot" parent="." unique_id=2102473131 instance=ExtResource("32_7arg0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.76, -0.8699908)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.765, -0.8699908)
 
 [node name="PorkFilling" parent="." unique_id=167337502 instance=ExtResource("33_ntr71")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.78, -0.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.78499997, -0.8)
 
 [node name="MixingBowl" parent="." unique_id=1583919182 instance=ExtResource("33_7nnpx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.75, -0.45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.755, -0.45)
 
 [node name="SiomaiWrapper" parent="." unique_id=1495736424 instance=ExtResource("34_7nnpx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.61144733, 0.765, -0.34460884)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.61144733, 0.77, -0.34460884)
 
 [node name="DicedCarrot" parent="." unique_id=82756328 instance=ExtResource("35_bf5d3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5384242, 0.76, -0.41105968)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5384242, 0.765, -0.41105968)
 
 [node name="Steamer" parent="." unique_id=608000941 instance=ExtResource("36_cjc2l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.010994207, 0.76, -0.8744191)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.010994207, 0.765, -0.8744191)
 
 [node name="steamer_lid" parent="." unique_id=1591740668 instance=ExtResource("37_pyfo1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.638, 0.75, -0.63859904)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.638, 0.755, -0.63859904)
 
 [node name="toyo_dish" parent="." unique_id=576981750 instance=ExtResource("38_0xl6t")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6225026, 0.75, -0.72386473)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6225026, 0.755, -0.72386473)
 
 [node name="calamansi" parent="." unique_id=1990499201 instance=ExtResource("39_urule")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3734494, 0.75, -0.7510804)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3734494, 0.755, -0.7510804)
 
 [node name="wrapper_stack" parent="." unique_id=403357608 instance=ExtResource("40_wa8gg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.61144733, 0.75, -0.34460884)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.61144733, 0.755, -0.34460884)
 
 [node name="music" type="AudioStreamPlayer" parent="." unique_id=1171858905]
 stream = ExtResource("42_wa8gg")
