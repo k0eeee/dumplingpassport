@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="14_i1khj"]
 [ext_resource type="PackedScene" path="res://scenes/xr/controller_pointer.tscn" id="15_p8yo8"]
 [ext_resource type="PackedScene" uid="uid://1xpprl4gtpdi" path="res://assets/models/table.tscn" id="16_7kxt6"]
+[ext_resource type="PackedScene" uid="uid://bbajwtjquks8d" path="res://assets/models/tablecloth_lithuania.tscn" id="17_7jqhk"]
 [ext_resource type="PackedScene" uid="uid://cy3q6lmrlmbi1" path="res://assets/models/stove.tscn" id="17_kcqya"]
 [ext_resource type="PackedScene" uid="uid://ce81wmoja3lme" path="res://assets/models/plate.tscn" id="18_3jv06"]
 [ext_resource type="PackedScene" path="res://scenes/systems/game_systems.tscn" id="20_iydqv"]
@@ -39,6 +40,7 @@
 [ext_resource type="PackedScene" uid="uid://birhji7wt75tf" path="res://scenes/interactables/sour_cream_pickable.tscn" id="37_q11x1"]
 [ext_resource type="PackedScene" uid="uid://3oktyomcpnfx" path="res://assets/models/bacon_dish.tscn" id="39_p8yo8"]
 [ext_resource type="PackedScene" uid="uid://d3agpwu4qw2xb" path="res://scenes/interactables/slotted_spoon_pickable.tscn" id="39_watlj"]
+[ext_resource type="AudioStream" uid="uid://d1iawbxgul4bh" path="res://assets/audio/music_lithuania.wav" id="41_bit7f"]
 
 [sub_resource type="Resource" id="Resource_c8e3v"]
 script = ExtResource("7_fv0qs")
@@ -249,12 +251,12 @@ metadata/_custom_type_script = "uid://8qemx50ogm7m"
 
 [node name="LeftHandHumanoid2" parent="XROrigin3D/left" unique_id=1738900531 instance=ExtResource("10_jehg7")]
 
-[node name="LeftHandHumanoidMesh" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 1213344318) index="0" unique_id=1397409698]
+[node name="LeftHandHumanoidMesh" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 6907244) index="0" unique_id=2008473374]
 surface_material_override/0 = SubResource("StandardMaterial3D_b7nf6")
 
-[node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 1213344318) index="1" unique_id=269424477]
+[node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 6907244) index="1" unique_id=269424477]
 
-[node name="tip5" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 1213344318) index="2" unique_id=740102888 instance=ExtResource("11_sjn44")]
+[node name="tip5" parent="XROrigin3D/left/LeftHandHumanoid2/LeftHandHumanoid/Skeleton3D" parent_id_path=PackedInt32Array(1738900531, 6907244) index="2" unique_id=740102888 instance=ExtResource("11_sjn44")]
 transform = Transform3D(0.01489234, 0.39270008, 0.919546, -0.9930924, 0.11285266, -0.03211129, -0.11638325, -0.91271573, 0.39166808, -0.01110013, 0.04294307, -0.17161417)
 bone_name = "LeftIndexTip"
 bone_idx = 9
@@ -287,7 +289,7 @@ metadata/_custom_type_script = "uid://8qemx50ogm7m"
 
 [node name="RightHandHumanoid2" parent="XROrigin3D/right" unique_id=1270115842 instance=ExtResource("12_5vv3s")]
 
-[node name="Skeleton3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid" parent_id_path=PackedInt32Array(1270115842, 1962849335) index="0" unique_id=939386404]
+[node name="Skeleton3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid" parent_id_path=PackedInt32Array(1270115842, 857515690) index="0" unique_id=965254407]
 bones/0/position = Vector3(-0.009999533, 0.020026566, 3.5932288e-05)
 bones/0/rotation = Quaternion(0.15032642, 0.82222533, -0.41320056, -0.36140388)
 bones/0/scale = Vector3(0.99999976, 0.9999999, 0.9999999)
@@ -301,7 +303,7 @@ bones/13/scale = Vector3(1, 1.0000002, 1.0000001)
 [node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="0" unique_id=514983887]
 hand_tracker = &"/user/hand_tracker/right"
 
-[node name="RightHandHumanoidMesh" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="1" unique_id=2047253152]
+[node name="RightHandHumanoidMesh" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="1" unique_id=1841215360]
 surface_material_override/0 = SubResource("StandardMaterial3D_b7nf6")
 
 [node name="tip5" type="BoneAttachment3D" parent="XROrigin3D/right/RightHandHumanoid2/RightHandHumanoid/Skeleton3D" index="2" unique_id=732703088]
@@ -376,6 +378,9 @@ environment = SubResource("Environment_c4jos")
 [node name="table" parent="." unique_id=1486490432 instance=ExtResource("16_7kxt6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6)
 
+[node name="tablecloth" parent="table" unique_id=1772180598 instance=ExtResource("17_7jqhk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+
 [node name="stove" parent="." unique_id=785685771 instance=ExtResource("17_kcqya")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48625785, 0.75, -0.6)
 
@@ -443,7 +448,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6163914, 0.76, -0.35012776
 transform = Transform3D(1, 0, 0, 0, 0.3, 0, 0, 0, 1, 0.069296, 0.045000017, -0.27437907)
 surface_material_override/0 = ExtResource("27_q11x1")
 
-[node name="filling_bowl" parent="FillingBowl/ScoopableBowl/Model/model" index="0" unique_id=942632432]
+[node name="filling_bowl" parent="FillingBowl/ScoopableBowl/Model/model" index="0" unique_id=1102752269]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06929588, 0, -0.27437907)
 
 [node name="Spoon" parent="." unique_id=1440538136 instance=ExtResource("29_tvdj1")]
@@ -452,7 +457,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52415323, 0.76, -0.3)
 [node name="FillingSpoon" parent="Spoon" index="1" unique_id=1458241130]
 blob_scene = ExtResource("29_p8yo8")
 
-[node name="spoon" parent="Spoon/FillingSpoon/Model/spoon2" index="0" unique_id=360427019]
+[node name="spoon" parent="Spoon/FillingSpoon/Model/spoon2" index="0" unique_id=306134234]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.04157746)
 
 [node name="MeshInstance3D" parent="Spoon/FillingSpoon/Model/filling" index="0" unique_id=912407344]
@@ -487,6 +492,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38183555, 0.76, -0.4284496
 
 [node name="bacon_dish" parent="." unique_id=1315968 instance=ExtResource("39_p8yo8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16769771, 0.75, -0.3)
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=1581226734]
+stream = ExtResource("41_bit7f")
+autoplay = true
+bus = &"Music"
 
 [connection signal="pose_ended" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_ended"]
 [connection signal="pose_started" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_started"]
