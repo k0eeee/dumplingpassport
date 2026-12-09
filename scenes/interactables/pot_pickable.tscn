@@ -4,13 +4,35 @@
 [ext_resource type="PackedScene" path="res://scenes/systems/cooking_pot.tscn" id="2_2acid"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tw5fn"]
-size = Vector3(0.18, 0.12, 0.18)
+size = Vector3(0.18, 0.02, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_fb"]
+size = Vector3(0.18, 0.12, 0.02)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_lr"]
+size = Vector3(0.02, 0.12, 0.14)
 
 [node name="Pot" unique_id=761712035 instance=ExtResource("1_28axk")]
 
 [node name="CollisionShape3D" parent="." index="0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
 shape = SubResource("BoxShape3D_tw5fn")
 
 [node name="CookingPot" parent="." index="1" unique_id=534628418 instance=ExtResource("2_2acid")]
 heated = false
+
+[node name="WallFront" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0.08)
+shape = SubResource("BoxShape3D_wall_fb")
+
+[node name="WallBack" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, -0.08)
+shape = SubResource("BoxShape3D_wall_fb")
+
+[node name="WallLeft" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.06, 0)
+shape = SubResource("BoxShape3D_wall_lr")
+
+[node name="WallRight" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.06, 0)
+shape = SubResource("BoxShape3D_wall_lr")

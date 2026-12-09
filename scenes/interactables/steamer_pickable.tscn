@@ -8,6 +8,12 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_bi6hs"]
 size = Vector3(0.228, 0.01, 0.228)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_rim_fb"]
+size = Vector3(0.228, 0.06, 0.012)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rim_lr"]
+size = Vector3(0.012, 0.06, 0.204)
+
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_irama"]
 height = 0.06
 radius = 0.1
@@ -42,3 +48,19 @@ toucher_group = &"siomai"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="IntoSteamerTrigger" index="0" unique_id=1494469364]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
 shape = SubResource("SphereShape3D_irama")
+
+[node name="RimFront" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0.108)
+shape = SubResource("BoxShape3D_rim_fb")
+
+[node name="RimBack" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, -0.108)
+shape = SubResource("BoxShape3D_rim_fb")
+
+[node name="RimLeft" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.108, 0.035, 0)
+shape = SubResource("BoxShape3D_rim_lr")
+
+[node name="RimRight" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.108, 0.035, 0)
+shape = SubResource("BoxShape3D_rim_lr")

@@ -410,7 +410,7 @@ scene_properties_keys = PackedStringArray()
 scene_properties_keys = PackedStringArray()
 
 [node name="BurnerSnap" parent="." unique_id=879650113 instance=ExtResource("22_hmbnm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.804, -0.63)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.305, 0.804, -0.673)
 grab_distance = 0.1
 snap_require = "pot"
 

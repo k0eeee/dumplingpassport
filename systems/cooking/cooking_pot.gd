@@ -18,6 +18,11 @@ signal water_level_changed(level: float)
 ## How far above the water surface the bubbles sit (matches the pot model).
 const BUBBLES_ABOVE_WATER := 0.005
 
+## A dumpling that bounces in and out of the water only splashes once per this many seconds.
+const SPLASH_COOLDOWN := 1.0
+## How strongly the water slows down things inside it (stops them bouncing out of the pot).
+const WATER_DRAG := 4.0
+
 ## 0 = empty (water hidden), 1 = full.
 @export_range(0.0, 1.0, 0.01) var water_level: float = 1.0: set = set_water_level
 ## Set to true when the pot is on a hot stove.
@@ -34,6 +39,7 @@ var _boil_sound: AudioStreamPlayer3D
 var _zone: Area3D
 var _inside: Array[Cookable] = []
 var _was_boiling: bool = false
+var _last_splash: Dictionary = {}  # cookable -> time of its last splash, in seconds
 
 
 func _ready() -> void:
@@ -87,7 +93,8 @@ func set_heated(value: bool) -> void:
 func add_cookable(cookable: Cookable) -> void:
 	if cookable != null and not _inside.has(cookable):
 		_inside.append(cookable)
-		if water_level > 0.0:
+		_set_water_drag(cookable, true)
+		if water_level > 0.0 and _may_splash(cookable):
 			Sfx.play_at(get_tree(), Sfx.SPLASH, cookable.global_position)
 	_refresh()
 
@@ -99,6 +106,7 @@ func remove_cookable(cookable: Cookable) -> void:
 	_inside.erase(cookable)
 	if is_instance_valid(cookable):
 		cookable.stop_cooking()
+		_set_water_drag(cookable, false)
 	_refresh()
 
 
@@ -162,3 +170,32 @@ func _cookables_in(node: Node) -> Array[Cookable]:
 		if cookable != null and (cookable == node or node.is_ancestor_of(cookable)):
 			found.append(cookable)
 	return found
+
+
+## True if this cookable has not splashed in the last SPLASH_COOLDOWN seconds.
+func _may_splash(cookable: Cookable) -> bool:
+	var now := Time.get_ticks_msec() / 1000.0
+	if now - float(_last_splash.get(cookable, -SPLASH_COOLDOWN)) < SPLASH_COOLDOWN:
+		return false
+	_last_splash[cookable] = now
+	return true
+
+
+## Makes the dumpling feel the water: it slows down and settles instead of bouncing about.
+func _set_water_drag(cookable: Cookable, in_water: bool) -> void:
+	var body := cookable.get_parent()
+	while body != null and not (body is RigidBody3D):
+		body = body.get_parent()
+	var rigid := body as RigidBody3D
+	if rigid == null:
+		return
+	if in_water:
+		if not rigid.has_meta(&"dry_damp"):
+			rigid.set_meta(&"dry_damp", Vector2(rigid.linear_damp, rigid.angular_damp))
+		rigid.linear_damp = maxf(rigid.linear_damp, WATER_DRAG)
+		rigid.angular_damp = maxf(rigid.angular_damp, WATER_DRAG)
+	elif rigid.has_meta(&"dry_damp"):
+		var dry: Vector2 = rigid.get_meta(&"dry_damp")
+		rigid.linear_damp = dry.x
+		rigid.angular_damp = dry.y
+		rigid.remove_meta(&"dry_damp")
