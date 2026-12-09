@@ -26,6 +26,8 @@
 [ext_resource type="PackedScene" uid="uid://ce7vysyvondf8" path="res://addons/godot-xr-tools/objects/snap_zone.tscn" id="26_w3gm6"]
 [ext_resource type="PackedScene" uid="uid://bvmknmk0fjxqt" path="res://scenes/mascots/mascot_pierogi.tscn" id="27_6wrxu"]
 [ext_resource type="Script" uid="uid://deq2fljwuo2ie" path="res://systems/glue/snap_heat_source.gd" id="27_ii477"]
+[ext_resource type="Script" path="res://systems/glue/ingredient_collector.gd" id="91_collector"]
+[ext_resource type="Script" uid="uid://mnmmjt3u4oul" path="res://systems/glue/step_reveal.gd" id="92_reveal"]
 [ext_resource type="Script" uid="uid://dfygca7osfakf" path="res://systems/glue/snap_step_trigger.gd" id="28_ii477"]
 [ext_resource type="PackedScene" uid="uid://d0kfkaaabu325" path="res://scenes/interactables/filling_bowl_pickable.tscn" id="29_6wrxu"]
 [ext_resource type="PackedScene" uid="uid://7ovtgp3xrbc0" path="res://scenes/interactables/spoon_pickable.tscn" id="30_tqcqc"]
@@ -208,6 +210,9 @@ size = Vector2(100, 100)
 background_mode = 1
 ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_board_zone"]
+size = Vector3(0.35, 0.2, 0.24)
 
 [node name="root" type="Node3D" unique_id=1496378130]
 
@@ -427,10 +432,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.76, -0.32552734)
 [node name="Spoon" parent="." unique_id=1440538136 instance=ExtResource("30_tqcqc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56621915, 0.77, -0.44155592)
 
-[node name="Flour" parent="." unique_id=403444861 instance=ExtResource("31_orku8")]
+[node name="Flour" parent="." unique_id=403444861 groups=["poland_flour"] instance=ExtResource("31_orku8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61395353, 0.76, -0.6111194)
 
-[node name="Egg" parent="." unique_id=1921228196 instance=ExtResource("32_7blfm")]
+[node name="Egg" parent="." unique_id=1921228196 groups=["poland_egg"] instance=ExtResource("32_7blfm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58260405, 0.76, -0.8949702)
 
 [node name="Potato" parent="." unique_id=2032274573 instance=ExtResource("33_6y7hu")]
@@ -451,11 +456,26 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4443186, 0.76, -0.33698213)
 [node name="Glass" parent="." unique_id=2121493182 instance=ExtResource("38_8k5fs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4735548, 0.76, -0.47368896)
 
-[node name="WaterJug" parent="." unique_id=1029234404 instance=ExtResource("39_0ybu0")]
+[node name="WaterJug" parent="." unique_id=1029234404 groups=["poland_water"] instance=ExtResource("39_0ybu0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.76, -0.75)
 
 [node name="SlottedSpoon" parent="." unique_id=1686263615 instance=ExtResource("40_lcrcj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14988261, 0.76, -0.9)
+
+[node name="IngredientCollector" type="Area3D" parent="chopping_board"]
+script = ExtResource("91_collector")
+step_id = &"mix_dough"
+required_groups = Array[StringName]([&"poland_flour", &"poland_egg", &"poland_water"])
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="chopping_board/IngredientCollector"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+shape = SubResource("BoxShape3D_board_zone")
+
+[node name="DoughReveal" type="Node" parent="."]
+script = ExtResource("92_reveal")
+step_id = &"mix_dough"
+target = NodePath("../DoughBall")
+appear_at = NodePath("../chopping_board")
 
 [connection signal="pose_ended" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_ended"]
 [connection signal="pose_started" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_started"]

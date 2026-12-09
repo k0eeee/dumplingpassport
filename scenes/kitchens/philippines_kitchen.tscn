@@ -36,7 +36,7 @@
 [ext_resource type="PackedScene" uid="uid://m5lvmkbek5jd" path="res://scenes/interactables/knife_pickable.tscn" id="35_6lfo8"]
 [ext_resource type="PackedScene" uid="uid://bq54iiujab8pu" path="res://scenes/interactables/diced_carrot_pickable.tscn" id="35_bf5d3"]
 [ext_resource type="PackedScene" uid="uid://j2jsdanlac4l" path="res://scenes/interactables/steamer_pickable.tscn" id="36_cjc2l"]
-[ext_resource type="PackedScene" uid="uid://ci62y4h6cm0p4" path="res://assets/models/steamer_lid.tscn" id="37_pyfo1"]
+[ext_resource type="PackedScene" uid="uid://ncdq1pynj3i6" path="res://scenes/interactables/steamer_lid_pickable.tscn" id="37_pyfo1"]
 [ext_resource type="PackedScene" uid="uid://dgluj66nm1x86" path="res://assets/models/toyo_dish.tscn" id="38_0xl6t"]
 [ext_resource type="PackedScene" uid="uid://cdm0inc8gawby" path="res://assets/models/calamansi.tscn" id="39_urule"]
 [ext_resource type="PackedScene" uid="uid://cri0lwb24fcy0" path="res://assets/models/wrapper_stack.tscn" id="40_wa8gg"]

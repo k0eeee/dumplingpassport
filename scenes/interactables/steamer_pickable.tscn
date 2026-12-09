@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_41wcu"]
 [ext_resource type="Script" uid="uid://ccswa4sf8oglx" path="res://systems/cooking/cooking_pot.gd" id="2_driiy"]
 [ext_resource type="PackedScene" uid="uid://dhws40x2h45n2" path="res://assets/models/steamer_basket.tscn" id="3_1bvus"]
+[ext_resource type="PackedScene" uid="uid://ce7vysyvondf8" path="res://addons/godot-xr-tools/objects/snap_zone.tscn" id="6_snap"]
+[ext_resource type="Script" uid="uid://dfygca7osfakf" path="res://systems/glue/snap_step_trigger.gd" id="7_snaptrig"]
 [ext_resource type="Script" uid="uid://dfgk48d61b3ik" path="res://interactions/step_touch_trigger.gd" id="4_driiy"]
 [ext_resource type="AudioStream" path="res://assets/audio/steam_loop.wav" id="5_steam"]
 
@@ -67,3 +69,13 @@ shape = SubResource("BoxShape3D_rim_lr")
 [node name="RimRight" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.108, 0.035, 0)
 shape = SubResource("BoxShape3D_rim_lr")
+
+[node name="LidSnap" parent="." instance=ExtResource("6_snap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+grab_distance = 0.1
+snap_require = "steamer_lid"
+
+[node name="LidStepTrigger" type="Node" parent="."]
+script = ExtResource("7_snaptrig")
+snap_zone_path = NodePath("../LidSnap")
+step_id = &"close_lid"

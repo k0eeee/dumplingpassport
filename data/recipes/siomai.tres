@@ -35,8 +35,15 @@ highlight = PackedStringArray("DicedCarrot", "SiomaiWrapper")
 script = ExtResource("2_step")
 id = &"into_steamer"
 title = "Into the steamer"
-hint = "Put your siomai in the bamboo steamer and close the lid."
+hint = "Put your siomai in the bamboo steamer."
 highlight = PackedStringArray("Steamer", "SiomaiWrapper")
+
+[sub_resource type="Resource" id="Resource_lid"]
+script = ExtResource("2_step")
+id = &"close_lid"
+title = "Put the lid on"
+hint = "Cover the steamer with the bamboo lid so the steam stays in."
+highlight = PackedStringArray("steamer_lid", "Steamer")
 
 [sub_resource type="Resource" id="Resource_steam"]
 script = ExtResource("2_step")
@@ -60,7 +67,7 @@ script = ExtResource("1_recipe")
 id = &"siomai"
 display_name = "Siomai"
 country = "Philippines"
-steps = Array[ExtResource("2_step")]([SubResource("Resource_filling"), SubResource("Resource_scoop"), SubResource("Resource_pleat"), SubResource("Resource_top"), SubResource("Resource_steamer"), SubResource("Resource_steam"), SubResource("Resource_serve")])
+steps = Array[ExtResource("2_step")]([SubResource("Resource_filling"), SubResource("Resource_scoop"), SubResource("Resource_pleat"), SubResource("Resource_top"), SubResource("Resource_steamer"), SubResource("Resource_lid"), SubResource("Resource_steam"), SubResource("Resource_serve")])
 mistake_messages = {
 "opened": "Oops, the wrapper opened up! Squeeze the sides a little tighter.",
 "overcooked": "They've dried out a bit – take them out when the wrapper is shiny.",

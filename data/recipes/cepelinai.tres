@@ -59,8 +59,22 @@ culture_word = "skanaus! = enjoy your meal!"
 script = ExtResource("2_step")
 id = &"serve"
 title = "Serve"
-hint = "Top them with grietinė (sour cream) and spirgai (crispy bacon and onion). Skanaus! (Enjoy!)"
-highlight = PackedStringArray("SourCream", "bacon_dish")
+hint = "Lift the cepelinai out with the slotted spoon and put them on the plate."
+highlight = PackedStringArray("SlottedSpoon", "plate")
+
+[sub_resource type="Resource" id="Resource_cream"]
+script = ExtResource("2_step")
+id = &"add_sour_cream"
+title = "Add the sour cream"
+hint = "Spoon some grietinė (sour cream) over the cepelinai – hold the jar over the plate."
+highlight = PackedStringArray("SourCream", "plate")
+
+[sub_resource type="Resource" id="Resource_spirgai"]
+script = ExtResource("2_step")
+id = &"add_spirgai"
+title = "Sprinkle the spirgai"
+hint = "Finish with spirgai (crispy bacon and onion) – tap the dish three times to take a pinch. Skanaus! (Enjoy!)"
+highlight = PackedStringArray("bacon_dish")
 
 [resource]
 script = ExtResource("1_recipe")
@@ -68,7 +82,7 @@ id = &"cepelinai"
 display_name = "Cepelinai"
 country = "Lithuania"
 par_time = 300.0
-steps = Array[ExtResource("2_step")]([SubResource("Resource_grate"), SubResource("Resource_squeeze"), SubResource("Resource_dough"), SubResource("Resource_flatten"), SubResource("Resource_filling"), SubResource("Resource_shape"), SubResource("Resource_simmer"), SubResource("Resource_serve")])
+steps = Array[ExtResource("2_step")]([SubResource("Resource_grate"), SubResource("Resource_squeeze"), SubResource("Resource_dough"), SubResource("Resource_flatten"), SubResource("Resource_filling"), SubResource("Resource_shape"), SubResource("Resource_simmer"), SubResource("Resource_serve"), SubResource("Resource_cream"), SubResource("Resource_spirgai")])
 mistake_messages = {
 "burst": "The filling escaped! Close the dough all the way round.",
 "not_squeezed": "Oh no, it fell apart in the water! Squeeze the potato harder next time.",
