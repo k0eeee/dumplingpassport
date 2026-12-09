@@ -28,6 +28,12 @@ const KITCHEN_SCENES := {
 	&"siomai": "res://scenes/kitchens/philippines_kitchen.tscn",
 }
 
+## How long a fist must be held before it counts as a grab, in seconds.
+const GRIP_HOLD_SECONDS := 0.1
+
+## How long the hand must stop looking like a fist before the grab lets go, in seconds.
+const GRIP_RELEASE_SECONDS := 0.45
+
 ## How far back from the origin the player's head is put in a kitchen, in metres. The tables
 ## reach z = -0.2, so 0.45 puts the near edge about 65 cm away. Changeable in the settings panel.
 const DEFAULT_STAND_DISTANCE := 0.45
@@ -211,6 +217,25 @@ func _place_player_in_kitchen(origin: XROrigin3D) -> void:
 		xr.pose_recentered.connect(_on_pose_recentered)
 
 
+## Stops things being dropped while the hand is still closed. The hand-to-controller part only
+## needs the poses that make a button press (the fist that makes "grip"), but it was checking
+## every pose in the set, so a closed hand that looked a bit like a thumbs up or a point lost
+## the grip. It now only looks for its own poses, starts a little sooner and lets go slower.
+func _make_grip_steady(controller: HandPoseController) -> void:
+	if controller.has_meta(&"grip_steady") or controller.controller_action_map == null:
+		return
+	controller.set_meta(&"grip_steady", true)
+	var steady := HandPoseSet.new()
+	for action in controller.controller_action_map.actions:
+		var pose := action.pose.duplicate() as HandPose  # the fist is shared, so copy it
+		pose.hold_time = GRIP_HOLD_SECONDS
+		pose.release_time = GRIP_RELEASE_SECONDS
+		steady.poses.append(pose)
+	controller.hand_pose_set = steady
+	print("[hands] %s only looks for %d pose(s)" % [controller.controller_tracker_name,
+			steady.poses.size()])
+
+
 func _on_pose_recentered() -> void:
 	var scene := get_tree().current_scene
 	if scene == null or not scene.scene_file_path.begins_with("res://scenes/kitchens/"):
@@ -274,6 +299,9 @@ func _log_grab_debug(origin: XROrigin3D) -> void:
 ## That announcement happens once, at the start of the app, so a detector in a scene we switch
 ## to never hears it and stays blind: no fist, no pinch, no grabbing. Look the tracker up here.
 func _reconnect_hand_detectors(node: Node) -> void:
+	var controller := node as HandPoseController
+	if controller != null:
+		_make_grip_steady(controller)
 	var detector := node as HandPoseDetector
 	if detector != null and detector.hand_tracker == null:
 		detector.hand_tracker = XRServer.get_tracker(detector.hand_tracker_name) as XRHandTracker
