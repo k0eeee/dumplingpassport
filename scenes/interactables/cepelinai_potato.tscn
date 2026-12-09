@@ -100,6 +100,7 @@ step_id = &"shape"
 toucher_group = &"finger_tip"
 touches_needed = 3
 action = 3
+required_pose = "Index Pinch"
 reveal_when_done = NodePath("../CookableCepelinai")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ShapeTrigger" index="0" unique_id=1638714950]

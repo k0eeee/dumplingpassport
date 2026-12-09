@@ -48,6 +48,7 @@ step_id = &"pleat"
 toucher_group = &"finger_tip"
 touches_needed = 3
 action = 3
+required_pose = "Index Pinch"
 hide_when_done = NodePath("../siomai_wrapper")
 reveal_when_done = NodePath("../CookableSiomai")
 

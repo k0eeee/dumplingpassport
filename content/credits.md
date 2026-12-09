@@ -43,6 +43,7 @@ Fill in one row per sound. **Where to find it again:** the link to the exact sou
 | `splash.wav` | Dumpling into water | "SPLASH.wav" | petenice | CC0 | https://freesound.org/people/petenice/sounds/9508/ |
 | `stamp.wav` | Passport stamp | "Stamp" | kermite607 | CC0 | https://freesound.org/people/kermite607/sounds/362623/ |
 | `star.wav` | Star score ding | "bell ding 1.wav" | 5ro4 | CC0 | https://freesound.org/people/5ro4/sounds/611113/ |
+| `steam_loop.wav` | Steamer steaming (loops) | "Compressed Air Pressure Release Valve Loop (Synthetic)" | kkenny101 | CC0 | https://freesound.org/people/kkenny101/sounds/861613/ |
 | `ui_click.wav` | Button click | "Videogame Menu BUTTON CLICK" | Christopherderp | CC0 | https://freesound.org/people/Christopherderp/sounds/342200/ |
 
 ---

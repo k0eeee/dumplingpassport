@@ -209,9 +209,6 @@ background_mode = 1
 ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_irama"]
-size = Vector3(0.35, 0.02, 0.24)
-
 [node name="root" type="Node3D" unique_id=1496378130]
 
 [node name="content" type="Node3D" parent="." unique_id=351446812]
@@ -408,6 +405,9 @@ scene_properties_keys = PackedStringArray()
 [node name="TimerPanel" parent="GameSystems" index="9"]
 scene_properties_keys = PackedStringArray()
 
+[node name="CalibrationPanel" parent="GameSystems" index="11"]
+scene_properties_keys = PackedStringArray("calibration_panel.gd")
+
 [node name="Pot" parent="." unique_id=761712035 groups=["pot"] instance=ExtResource("21_qwxbk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.76, -0.7)
 
@@ -434,19 +434,17 @@ report_cook_mistake = true
 metadata/_custom_type_script = "uid://dfygca7osfakf"
 
 [node name="chopping_board" parent="." unique_id=1083050705 instance=ExtResource("25_460xo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.75, -0.48963067)
-
-[node name="StaticBody3D" type="StaticBody3D" parent="chopping_board" unique_id=1374995599]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="chopping_board/StaticBody3D" unique_id=1029015850]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
-shape = SubResource("BoxShape3D_irama")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.75, -0.44370058)
 
 [node name="FillingBowl" parent="." unique_id=705647187 instance=ExtResource("28_hy0qx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.61155677, 0.76, -0.2606849)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6163914, 0.76, -0.35012776)
 
 [node name="filling" parent="FillingBowl/ScoopableBowl/Model" index="0" unique_id=1518776257]
+transform = Transform3D(1, 0, 0, 0, 0.3, 0, 0, 0, 1, 0.069296, 0.045000017, -0.27437907)
 surface_material_override/0 = ExtResource("27_q11x1")
+
+[node name="filling_bowl" parent="FillingBowl/ScoopableBowl/Model/model" index="0" unique_id=942632432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06929588, 0, -0.27437907)
 
 [node name="Spoon" parent="." unique_id=1440538136 instance=ExtResource("29_tvdj1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52415323, 0.76, -0.3)
@@ -454,14 +452,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52415323, 0.76, -0.3)
 [node name="FillingSpoon" parent="Spoon" index="1" unique_id=1458241130]
 blob_scene = ExtResource("29_p8yo8")
 
+[node name="spoon" parent="Spoon/FillingSpoon/Model/spoon2" index="0" unique_id=360427019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.04157746)
+
 [node name="MeshInstance3D" parent="Spoon/FillingSpoon/Model/filling" index="0" unique_id=912407344]
 surface_material_override/0 = ExtResource("27_q11x1")
 
 [node name="Onion" parent="." unique_id=1792677095 instance=ExtResource("34_s4q8h")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.454, 0.76, -0.6125109)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32241762, 0.76, -0.7986487)
 
 [node name="Knife" parent="." unique_id=1475841526 instance=ExtResource("35_wcmex")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.470874, 0.76, -0.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.470874, 0.76, -0.377356)
 
 [node name="SlottedSpoon" parent="." unique_id=1686263615 instance=ExtResource("39_watlj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.77, -0.9)
@@ -470,19 +471,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.77, -0.9)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1, -0.80373967)
 
 [node name="Grater" parent="." unique_id=1717711006 instance=ExtResource("33_14xqx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.76, -0.83826256)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.76, -0.92287064)
 
 [node name="Cloth" parent="." unique_id=1580637938 instance=ExtResource("34_dmpml")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.618207, 0.76, -0.578174)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48975742, 0.76, -0.79815507)
 
 [node name="Peeler" parent="." unique_id=405915618 instance=ExtResource("35_4j5fy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53796697, 0.76, -0.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46049047, 0.76, -0.30952543)
 
 [node name="CepelinaiPotato" parent="." unique_id=1131653812 instance=ExtResource("36_fiq6c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.78, -0.42)
 
 [node name="SourCream" parent="." unique_id=222155246 instance=ExtResource("37_q11x1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38183555, 0.76, -0.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38183555, 0.76, -0.42844963)
 
 [node name="bacon_dish" parent="." unique_id=1315968 instance=ExtResource("39_p8yo8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16769771, 0.75, -0.3)

@@ -8,7 +8,8 @@ extends Area3D
 ##   roll_dough : Toucher Group "rolling_pin", Hold Seconds 1.0
 ##   cut_circles: Toucher Group "glass"
 ##   add_filling: Toucher Group "spoon", Action TIP_FILLING
-##   fold_seal  : Toucher Group "finger_tip", Touches Needed 3, Action SEAL
+##   fold_seal  : Toucher Group "finger_tip", Touches Needed 3, Action SEAL,
+##                Required Pose "Index Pinch"
 ## On the filling bowl, a trigger with Action SCOOP (and no Step Id) fills the spoon.
 ## Action ADD_INGREDIENT puts the touching pickable away (it "goes into" the bowl) and,
 ## if this trigger sits on a filling bowl, fills the bowl up a little each time.
@@ -33,6 +34,12 @@ enum Action { NONE, SCOOP, TIP_FILLING, SEAL, ADD_INGREDIENT }
 @export var water_drip: bool = false
 ## Something extra to do on the final touch.
 @export var action: Action = Action.NONE
+## Only count a fingertip touch while that hand is making this pose, e.g. "Index Pinch"
+## or "Fist" (names from the Hand Pose Detector). Leave empty for any touch.
+@export var required_pose: String = ""
+## Give a short vibration on each touch (works with Touch controllers; tracked hands
+## have nothing to vibrate, so it is simply skipped).
+@export var haptics: bool = true
 ## Optional: hide this node when the step is done (e.g. the dough ball model).
 ## If empty, the model shown by an earlier trigger on the same object is hidden instead.
 @export var hide_when_done: NodePath
@@ -41,16 +48,12 @@ enum Action { NONE, SCOOP, TIP_FILLING, SEAL, ADD_INGREDIENT }
 ## Optional: make this hidden node visible when the step is done (e.g. the cookable pierogi
 ## that was hidden inside the dough ball all along).
 @export var reveal_when_done: NodePath
-## Sound for each counted touch. Empty = the sound that fits the step (kneading, rolling,
-## cutting and pinching have one; see Sfx.for_step).
-@export var touch_sound: AudioStream
-## Turn off to keep this trigger silent.
-@export var play_sound: bool = true
 
 var _touches: int = 0
 var _holding: Dictionary = {}  # node -> seconds touched so far
 var _done: bool = false
 var _last_blob: Node3D  # filling dropped by the spoon on this trigger
+var _inside: Dictionary = {}  # toucher -> was it already making the pose last frame
 
 
 func _ready() -> void:
@@ -64,6 +67,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if required_pose != "":
+		_check_poses()
 	if hold_seconds <= 0.0 or _holding.is_empty():
 		return
 	for node in _holding.keys():
@@ -79,6 +84,10 @@ func _physics_process(delta: float) -> void:
 func _on_entered(node: Node) -> void:
 	if _done or not _matches(node) or not _is_my_turn():
 		return
+	if required_pose != "":
+		# Counted in _check_poses() when the hand makes the pose while touching.
+		_inside[node] = false
+		return
 	if hold_seconds > 0.0:
 		_holding[node] = 0.0
 	else:
@@ -87,6 +96,30 @@ func _on_entered(node: Node) -> void:
 
 func _on_exited(node: Node) -> void:
 	_holding.erase(node)
+	_inside.erase(node)
+
+
+## Counts a touch each time a hand that is inside starts making required_pose.
+func _check_poses() -> void:
+	for node in _inside.keys():
+		if not is_instance_valid(node):
+			_inside.erase(node)
+			continue
+		var posing := _hand_pose(node) == required_pose
+		if posing and not _inside[node]:
+			_count_touch(node)
+		_inside[node] = posing
+
+
+## The pose the hand that owns this node is making ("" if none or not a hand).
+## The starter's hand script keeps the current pose in a "gesture" variable.
+func _hand_pose(node: Node) -> String:
+	var current := node
+	while current != null:
+		if "gesture" in current:
+			return str(current.get("gesture"))
+		current = current.get_parent()
+	return ""
 
 
 func _count_touch(toucher: Node) -> void:
@@ -120,10 +153,7 @@ func _count_touch(toucher: Node) -> void:
 	if water_drip and effects != null:
 		effects.water_drip_at(global_position)
 
-	if play_sound:
-		var sound := touch_sound if touch_sound != null else Sfx.for_step(step_id)
-		Sfx.play_at(get_tree(), sound, global_position)
-
+	_buzz(toucher)
 	_touches += 1
 	if _touches < touches_needed:
 		return
@@ -172,6 +202,24 @@ func _swap_model() -> void:
 	if reveal != null:
 		reveal.visible = true
 		holder.set_meta(&"shown_model", reveal)
+
+
+## A short vibration on the hand that touched (or both hands for a tool).
+func _buzz(toucher: Node) -> void:
+	if not haptics:
+		return
+	var xr := XRServer.primary_interface
+	if xr == null:
+		return
+	var sides := ["left", "right"]
+	var current := toucher
+	while current != null:
+		if current.name == "left" or current.name == "right":
+			sides = [String(current.name)]
+			break
+		current = current.get_parent()
+	for side in sides:
+		xr.trigger_haptic_pulse("haptic", "/user/hand/" + side, 0.0, 0.4, 0.08, 0.0)
 
 
 ## Drops the pickable the toucher belongs to and hides it, as if it went into the bowl.

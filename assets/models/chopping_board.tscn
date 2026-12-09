@@ -4,7 +4,7 @@
 [ext_resource type="Material" uid="uid://d1e7ywkqgw3sx" path="res://assets/materials/bamboo_band.tres" id="2_dnoef"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_toh0m"]
-size = Vector3(0.35, 0.04, 0.24)
+size = Vector3(0.35, 0.08, 0.24)
 
 [node name="chopping_board" type="Node3D" unique_id=1083050705]
 
@@ -16,6 +16,7 @@ surface_material_override/0 = ExtResource("2_dnoef")
 [node name="BoardCollision" type="StaticBody3D" parent="." unique_id=1627079924]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BoardCollision" unique_id=1911546375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
 shape = SubResource("BoxShape3D_toh0m")
 
 [editable path="chopping_board2"]
