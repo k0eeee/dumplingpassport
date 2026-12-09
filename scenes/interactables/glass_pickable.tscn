@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://db4glgali85w2" path="res://assets/models/glass.tscn" id="2_55wii"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_aeydb"]
-size = Vector3(0.07, 0.7, 0.07)
+size = Vector3(0.07, 0.1, 0.07)
 
 [node name="Glass" unique_id=2121493182 groups=["glass"] instance=ExtResource("1_hpm81")]
 
