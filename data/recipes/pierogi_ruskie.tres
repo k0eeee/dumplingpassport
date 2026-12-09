@@ -6,44 +6,44 @@
 [sub_resource type="Resource" id="Resource_dough"]
 script = ExtResource("2_step")
 id = &"make_dough"
-highlight = PackedStringArray("Flour", "Egg", "WaterJug")
 title = "Make the dough"
 hint = "Witaj! Let's make pierogi! Mix mąka (flour), jajko (egg) and woda (water), then make a fist and knead until smooth and soft."
+highlight = PackedStringArray("Flour", "Egg", "WaterJug")
 
 [sub_resource type="Resource" id="Resource_roll"]
 script = ExtResource("2_step")
 id = &"roll_dough"
-highlight = PackedStringArray("RollingPin", "DoughBall")
 title = "Roll it out"
 hint = "Roll the dough out nice and thin with the wałek (rolling pin)."
+highlight = PackedStringArray("RollingPin", "DoughBall")
 
 [sub_resource type="Resource" id="Resource_cut"]
 script = ExtResource("2_step")
 id = &"cut_circles"
-highlight = PackedStringArray("Glass", "DoughBall")
 title = "Cut the circles"
 hint = "Press the glass into the dough to cut out circles – that's how Polish grandmas do it!"
+highlight = PackedStringArray("Glass", "DoughBall")
 
 [sub_resource type="Resource" id="Resource_fill"]
 script = ExtResource("2_step")
 id = &"add_filling"
-highlight = PackedStringArray("Spoon", "FillingBowl")
 title = "Add the filling"
 hint = "Scoop a spoonful of filling – ziemniaki (potato), twaróg (cheese) and cebula (onion) – onto each circle."
+highlight = PackedStringArray("Spoon", "FillingBowl")
 
 [sub_resource type="Resource" id="Resource_seal"]
 script = ExtResource("2_step")
 id = &"fold_seal"
-highlight = PackedStringArray("DoughBall")
 title = "Fold and seal"
 hint = "Fold the circle in half and pinch the edges tight with your thumb and index finger, so nothing escapes!"
+highlight = PackedStringArray("DoughBall")
 
 [sub_resource type="Resource" id="Resource_boil"]
 script = ExtResource("2_step")
 id = &"boil"
-highlight = PackedStringArray("Pot")
 title = "Boil the pierogi"
 hint = "Drop your pierogi into the boiling water. When they float to the top, they're ready!"
+highlight = PackedStringArray("Pot")
 culture_title = "Pierogi"
 culture_body = "On Wigilia (Christmas Eve), Polish families share a meatless dinner of twelve dishes – and pierogi are always on the table. \"Ruskie\" doesn't mean Russian: it comes from Ruś Czerwona, an old region now in Poland and Ukraine."
 culture_word = "smacznego! = enjoy your meal!"
@@ -51,9 +51,9 @@ culture_word = "smacznego! = enjoy your meal!"
 [sub_resource type="Resource" id="Resource_serve"]
 script = ExtResource("2_step")
 id = &"serve"
-highlight = PackedStringArray("plate")
 title = "Serve"
 hint = "Put them on the plate. Smacznego! (Enjoy your meal!)"
+highlight = PackedStringArray("plate")
 
 [resource]
 script = ExtResource("1_recipe")

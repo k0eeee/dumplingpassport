@@ -210,9 +210,6 @@ background_mode = 1
 ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_irama"]
-size = Vector3(0.35, 0.02, 0.24)
-
 [node name="root" type="Node3D" unique_id=1496378130]
 
 [node name="content" type="Node3D" parent="." unique_id=351446812]
@@ -409,6 +406,9 @@ scene_properties_keys = PackedStringArray()
 [node name="TimerPanel" parent="GameSystems" index="9"]
 scene_properties_keys = PackedStringArray()
 
+[node name="CalibrationPanel" parent="GameSystems" index="11"]
+scene_properties_keys = PackedStringArray("calibration_panel.gd")
+
 [node name="BurnerSnap" parent="." unique_id=879650113 instance=ExtResource("22_hmbnm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.305, 0.804, -0.673)
 grab_distance = 0.1
@@ -433,12 +433,6 @@ metadata/_custom_type_script = "uid://dfygca7osfakf"
 
 [node name="chopping_board" parent="." unique_id=1083050705 instance=ExtResource("25_j70nh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.085, 0.78, -0.335)
-
-[node name="StaticBody3D" type="StaticBody3D" parent="chopping_board" unique_id=1482580688]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="chopping_board/StaticBody3D" unique_id=1838328212]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
-shape = SubResource("BoxShape3D_irama")
 
 [node name="Spoon" parent="." unique_id=1440538136 instance=ExtResource("29_a08qc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.76, -0.3)
