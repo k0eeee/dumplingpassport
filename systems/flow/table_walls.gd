@@ -16,11 +16,11 @@ extends Node
 ## How high the walls reach above the tabletop, in metres.
 @export var wall_height: float = 0.6
 ## How thick each wall is, in metres.
-@export var wall_thickness: float = 0.1
+@export var wall_thickness: float = 0.5
 ## Gap between the table edge and the wall, in metres. Keep at 0 so nothing slips past.
 @export var edge_gap: float = 0.0
-## Show the walls as a faint glass, to see where they are while testing. Turn off when happy.
-@export var show_walls: bool = true
+## Show the walls as a faint glass, to see where they are. Off by default.
+@export var show_walls: bool = false
 ## Fallback middle of the table if no node called "table" is found (x and z).
 @export var fallback_centre: Vector2 = Vector2(0.0, -0.6)
 
