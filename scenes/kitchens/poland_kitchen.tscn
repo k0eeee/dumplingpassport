@@ -464,7 +464,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56621915, 0.77, -0.4415559
 [node name="Flour" parent="." unique_id=403444861 groups=["dough_ingredient"] instance=ExtResource("31_orku8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61395353, 0.76, -0.6111194)
 
-[node name="Egg" parent="." unique_id=1921228196 instance=ExtResource("32_7blfm")]
+[node name="Egg" parent="." unique_id=1921228196 groups=["dough_ingredient"] instance=ExtResource("32_7blfm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58260405, 0.76, -0.8949702)
 
 [node name="Potato" parent="." unique_id=2032274573 groups=["pierogi_filling"] instance=ExtResource("33_6y7hu")]
