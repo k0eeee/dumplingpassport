@@ -287,7 +287,10 @@ func _reconnect_hand_detectors(node: Node) -> void:
 func _controllers_active() -> bool:
 	for side in ["left", "right"]:
 		var hand := XRServer.get_tracker("/user/hand_tracker/%s" % side) as XRHandTracker
-		if hand != null and hand.has_tracking_data:
+		# With controllers in hand the headset still reports hands that follow the controllers,
+		# so only real hand tracking counts here.
+		if (hand != null and hand.has_tracking_data
+				and hand.hand_tracking_source != XRHandTracker.HAND_TRACKING_SOURCE_CONTROLLER):
 			return false
 	var tracker := XRServer.get_tracker(&"right_hand") as XRPositionalTracker
 	if tracker == null:
@@ -308,7 +311,7 @@ func _check_controllers() -> void:
 	var wanted := _controllers_active()
 	if wanted != _last_controllers_wanted:
 		_last_controllers_wanted = wanted
-		print("[controllers] controllers wanted: %s" % wanted)
+		print("[controllers] controllers wanted: %s (profile %s)" % [wanted, _right_profile()])
 	for side in ["left", "right"]:
 		var node_name := "ControllerPickup_%s" % side
 		var existing := origin.get_node_or_null(node_name)
@@ -352,3 +355,8 @@ func _make_controller_pickup(side: String, node_name: String) -> XRController3D:
 	controller.add_child(tip)
 	print("[controllers] added grabbing for the %s controller" % side)
 	return controller
+
+
+func _right_profile() -> String:
+	var tracker := XRServer.get_tracker(&"right_hand") as XRPositionalTracker
+	return tracker.profile if tracker != null else "none"
