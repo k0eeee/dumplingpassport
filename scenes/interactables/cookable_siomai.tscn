@@ -8,5 +8,8 @@
 script = ExtResource("1_pc3ja")
 burst_scene = ExtResource("2_hpdgd")
 burst_mistake = &"opened"
+cooked_to_burnt_seconds = 90.0
+burnt_from = 1.6
 
 [node name="Model" parent="." unique_id=445120391 instance=ExtResource("3_7hrar")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
