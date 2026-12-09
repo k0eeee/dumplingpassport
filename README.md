@@ -47,7 +47,7 @@ Each kitchen follows the same pattern: **show → try → check**. The steps bui
  
 **Culture cards and passport stamps.** Short facts, stories and traditions unlock as the player completes steps and are collected in their passport, giving a sense of progress and a reason to replay.
  
-**The final table** *(stretch goal)*. After finishing all three kitchens, the player sets a table with all three dumplings side by side and compares them: dough, filling, shape and cooking method.
+**The final table.** After earning all three stamps, the player can visit the final table: all three dumplings side by side, each with its mascot and a card comparing the dough, filling, shape and how it's cooked.
  
 ---
  
@@ -151,7 +151,6 @@ We have about four weeks, so we build one complete kitchen first and get it on t
  
 **Minimum version (end of week 2):** one full kitchen (Poland) with show → try → check, scoring and a passport stamp, running on the Quest.
 **If time is short:** the second and third kitchens use simpler fold gestures and fewer steps.
-**Stretch goals:** the final table comparing all three dumplings.
  
 </details>
  
@@ -256,6 +255,7 @@ Every trigger talks to the game through the RecipeManager (`complete_step`, `rep
 - **Kitchen extras:** table and chopping board collision, Lithuanian meat filling, the spirgai dish and the pink plate
 - **Art sandboxes** for each kitchen
 - **Fixes:** made two XR Tools scripts load in Godot 4.7, stopped Godot's .import files showing as changed (.gitattributes), renamed the Quest app from the Godó Hands starter
+- **Final table:** the end scene with all three dumplings, their mascots and comparison cards, and the passport button that opens it
  
 **Saule – game systems** *[Saule: check/expand]*
 - Recipe step system: `Recipe` / `RecipeStep` resources, `RecipeManager` with signals, pierogi and cepelinai recipes
