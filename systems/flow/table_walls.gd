@@ -19,6 +19,8 @@ extends Node
 @export var wall_thickness: float = 0.06
 ## Gap between the table edge and the wall, in metres.
 @export var edge_gap: float = 0.08
+## Show the walls as a faint glass, to see where they are while testing. Turn off when happy.
+@export var show_walls: bool = true
 ## Fallback middle of the table if no node called "table" is found (x and z).
 @export var fallback_centre: Vector2 = Vector2(0.0, -0.6)
 
@@ -60,3 +62,14 @@ func _add_wall(body: StaticBody3D, size: Vector3, position: Vector3) -> void:
 	shape.shape = box
 	shape.position = position
 	body.add_child(shape)
+	if show_walls:
+		var mesh := MeshInstance3D.new()
+		var box_mesh := BoxMesh.new()
+		box_mesh.size = size
+		var glass := StandardMaterial3D.new()
+		glass.albedo_color = Color(0.5, 0.8, 1.0, 0.18)
+		glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		box_mesh.material = glass
+		mesh.mesh = box_mesh
+		mesh.position = position
+		body.add_child(mesh)
