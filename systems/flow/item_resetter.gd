@@ -57,6 +57,9 @@ func _remember() -> void:
 
 func _collect(node: Node) -> void:
 	if node is XRToolsPickable:
-		_start_transforms[node] = (node as XRToolsPickable).global_transform
+		var pickable := node as XRToolsPickable
+		_start_transforms[node] = pickable.global_transform
+		# Thin things (wrappers, dumplings) used to slip through floors when moved quickly.
+		pickable.continuous_cd = true
 	for child in node.get_children():
 		_collect(child)

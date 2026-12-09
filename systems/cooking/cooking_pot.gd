@@ -27,6 +27,11 @@ const WATER_DRAG := 4.0
 @export_range(0.0, 1.0, 0.01) var water_level: float = 1.0: set = set_water_level
 ## Set to true when the pot is on a hot stove.
 @export var heated: bool = true: set = set_heated
+## Play a splash when something is put in. Turn off for the steamer.
+@export var play_splash: bool = true
+## Looping sound to play while boiling when the model has no boil_sound of its own
+## (the steamer uses a steam hiss).
+@export var steam_sound: AudioStream
 ## Height of the water surface (in pot space) when the pot is almost empty.
 @export var water_empty_y: float = 0.02
 ## Height of the water surface when the pot is full. Matches the pot model.
@@ -50,6 +55,13 @@ func _ready() -> void:
 	_steam = find_child("steam", true, false) as GPUParticles3D
 	_bubbles = find_child("bubbles", true, false) as GPUParticles3D
 	_boil_sound = find_child("boil_sound", true, false) as AudioStreamPlayer3D
+	if _boil_sound == null and steam_sound != null:
+		_boil_sound = AudioStreamPlayer3D.new()
+		_boil_sound.stream = steam_sound
+		_boil_sound.bus = &"SFX"
+		_boil_sound.unit_size = 2.0
+		_boil_sound.finished.connect(_on_boil_sound_finished)  # in case the file does not loop
+		add_child(_boil_sound)
 	_zone = get_node_or_null("CookZone") as Area3D
 	if _zone != null:
 		_zone.body_entered.connect(_on_zone_entered)
@@ -94,7 +106,7 @@ func add_cookable(cookable: Cookable) -> void:
 	if cookable != null and not _inside.has(cookable):
 		_inside.append(cookable)
 		_set_water_drag(cookable, true)
-		if water_level > 0.0 and _may_splash(cookable):
+		if play_splash and water_level > 0.0 and _may_splash(cookable):
 			Sfx.play_at(get_tree(), Sfx.SPLASH, cookable.global_position)
 	_refresh()
 
@@ -199,3 +211,8 @@ func _set_water_drag(cookable: Cookable, in_water: bool) -> void:
 		rigid.linear_damp = dry.x
 		rigid.angular_damp = dry.y
 		rigid.remove_meta(&"dry_damp")
+
+
+func _on_boil_sound_finished() -> void:
+	if is_boiling() and _boil_sound != null:
+		_boil_sound.play()

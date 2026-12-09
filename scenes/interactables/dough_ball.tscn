@@ -53,7 +53,6 @@ shape = SubResource("SphereShape3D_irama")
 script = ExtResource("3_ql1gf")
 step_id = &"roll_dough"
 toucher_group = &"rolling_pin"
-hold_seconds = 1.0
 hide_when_done = NodePath("../doughball")
 show_when_done = ExtResource("4_ftl6j")
 

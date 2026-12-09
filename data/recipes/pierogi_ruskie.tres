@@ -14,7 +14,7 @@ highlight = PackedStringArray("Flour", "Egg", "WaterJug")
 script = ExtResource("2_step")
 id = &"roll_dough"
 title = "Roll it out"
-hint = "Roll the dough out nice and thin with the wałek (rolling pin)."
+hint = "Press the wałek (rolling pin) down onto the dough and it flattens out nice and thin."
 highlight = PackedStringArray("RollingPin", "DoughBall")
 
 [sub_resource type="Resource" id="Resource_cut"]

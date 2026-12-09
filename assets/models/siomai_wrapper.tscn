@@ -3,7 +3,7 @@
 [ext_resource type="Material" uid="uid://b47w4pv327il3" path="res://assets/materials/siomai_wrapper.tres" id="1_opxvj"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_toh0m"]
-size = Vector3(0.08, 0.001, 0.08)
+size = Vector3(0.12, 0.001, 0.12)
 
 [node name="siomai_wrapper" type="Node3D" unique_id=818847797]
 

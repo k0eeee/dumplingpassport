@@ -7,16 +7,16 @@
 [ext_resource type="Script" uid="uid://cwo3eeghtq7e3" path="res://interactions/cook_watcher.gd" id="5_4tyuo"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_82gd6"]
-size = Vector3(0.08, 0.01, 0.08)
+size = Vector3(0.12, 0.02, 0.12)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_irama"]
-radius = 0.06
+radius = 0.08
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_1cwrj"]
-radius = 0.06
+radius = 0.08
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_h1x1s"]
-radius = 0.06
+radius = 0.08
 
 [node name="SiomaiWrapper" unique_id=1495736424 groups=["siomai"] instance=ExtResource("1_k5qo8")]
 

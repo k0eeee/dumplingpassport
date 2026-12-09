@@ -32,7 +32,7 @@ const KITCHEN_SCENES := {
 const GRIP_HOLD_SECONDS := 0.1
 
 ## How long the hand must stop looking like a fist before the grab lets go, in seconds.
-const GRIP_RELEASE_SECONDS := 0.45
+const GRIP_RELEASE_SECONDS := 0.25
 
 ## How far back from the origin the player's head is put in a kitchen, in metres. The tables
 ## reach z = -0.2, so 0.45 puts the near edge about 65 cm away. Changeable in the settings panel.
@@ -56,6 +56,9 @@ const PLACE_SECONDS := 0.6
 
 ## Picks things up with Touch controllers (the hand setup in the kitchens only works for hands).
 const FUNCTION_PICKUP := preload("res://addons/godot-xr-tools/functions/function_pickup.tscn")
+
+## Gives a controller a "gesture" (Fist or Index Pinch) from its buttons, like a hand has.
+const CONTROLLER_GESTURE := preload("res://systems/flow/controller_gesture.gd")
 
 ## How often to check whether Touch controllers or hands are being used, in seconds.
 const CONTROLLER_CHECK_SECONDS := 0.5
@@ -351,6 +354,7 @@ func _check_controllers() -> void:
 
 func _make_controller_pickup(side: String, node_name: String) -> XRController3D:
 	var controller := XRController3D.new()
+	controller.set_script(CONTROLLER_GESTURE)  # grip = Fist, trigger = Index Pinch
 	controller.name = node_name
 	controller.tracker = StringName("%s_hand" % side)
 	controller.pose = &"grip"
