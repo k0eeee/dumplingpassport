@@ -210,6 +210,9 @@ background_mode = 1
 ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_irama"]
+size = Vector3(0.3, 0.1, 0.2)
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_irama"]
 radius = 0.07
 
@@ -419,6 +422,18 @@ metadata/_custom_type_script = "uid://dfygca7osfakf"
 [node name="chopping_board" parent="." unique_id=1083050705 instance=ExtResource("25_w3gm6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.047934085, 0.75, -0.42)
 
+[node name="DoughSpot" type="Area3D" parent="chopping_board" unique_id=1778332677]
+script = ExtResource("29_lcrcj")
+toucher_group = &"dough_ingredient"
+touches_needed = 3
+flour_puff = true
+action = 4
+spawn_when_done = NodePath("../../DoughBall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="chopping_board/DoughSpot" unique_id=241780388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+shape = SubResource("BoxShape3D_irama")
+
 [node name="mixing_bowl_poland" parent="." unique_id=1498476691 instance=ExtResource("26_ii477")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.75, -0.8329558)
 
@@ -446,7 +461,7 @@ shape = SubResource("SphereShape3D_irama")
 [node name="Spoon" parent="." unique_id=1440538136 instance=ExtResource("30_tqcqc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56621915, 0.77, -0.44155592)
 
-[node name="Flour" parent="." unique_id=403444861 instance=ExtResource("31_orku8")]
+[node name="Flour" parent="." unique_id=403444861 groups=["dough_ingredient"] instance=ExtResource("31_orku8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61395353, 0.76, -0.6111194)
 
 [node name="Egg" parent="." unique_id=1921228196 instance=ExtResource("32_7blfm")]
@@ -470,7 +485,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4443186, 0.76, -0.33698213)
 [node name="Glass" parent="." unique_id=2121493182 instance=ExtResource("38_8k5fs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4735548, 0.76, -0.47368896)
 
-[node name="WaterJug" parent="." unique_id=1029234404 instance=ExtResource("39_0ybu0")]
+[node name="WaterJug" parent="." unique_id=1029234404 groups=["dough_ingredient"] instance=ExtResource("39_0ybu0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.76, -0.75)
 
 [node name="SlottedSpoon" parent="." unique_id=1686263615 instance=ExtResource("40_lcrcj")]

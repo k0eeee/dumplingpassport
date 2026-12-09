@@ -51,6 +51,10 @@ enum Action { NONE, SCOOP, TIP_FILLING, SEAL, ADD_INGREDIENT }
 ## SCOOP only: the spoon can only scoop once the bowl is full (e.g. Poland, where the
 ## player has to add potato, cheese and onion before there is any filling to scoop).
 @export var scoop_only_when_full: bool = false
+## Optional: something that is hidden (and can't be touched or grabbed) until this trigger
+## is done, then appears. E.g. Poland's dough ball, which appears once flour, egg and water
+## have been put on the chopping board (Action ADD_INGREDIENT, Touches Needed 3).
+@export var spawn_when_done: NodePath
 
 var _touches: int = 0
 var _holding: Dictionary = {}  # node -> seconds touched so far
@@ -67,6 +71,8 @@ func _ready() -> void:
 	area_entered.connect(_on_entered)
 	body_exited.connect(_on_exited)
 	area_exited.connect(_on_exited)
+	if not spawn_when_done.is_empty():
+		_set_spawned.call_deferred(false)
 
 
 func _physics_process(delta: float) -> void:
@@ -153,7 +159,15 @@ func _count_touch(toucher: Node) -> void:
 		_put_away(toucher)
 		if step_id == &"":
 			_buzz(toucher)
-			return  # filling a bowl outside a step never completes a step
+			if flour_puff:
+				var puff_effects := EffectSpawner.find_in(get_tree())
+				if puff_effects != null:
+					puff_effects.flour_puff_at(global_position)
+			_touches += 1
+			if _touches >= touches_needed and not spawn_when_done.is_empty():
+				_done = true
+				_set_spawned(true)
+			return  # adding ingredients outside a step never completes a step
 
 	var effects := EffectSpawner.find_in(get_tree())
 	if flour_puff and effects != null:
@@ -183,6 +197,8 @@ func _finish(effects: EffectSpawner) -> void:
 	if manager.complete_step(step_id):
 		_done = true
 		_swap_model()
+		if not spawn_when_done.is_empty():
+			_set_spawned(true)
 
 
 func _swap_model() -> void:
@@ -228,6 +244,18 @@ func _buzz(toucher: Node) -> void:
 		current = current.get_parent()
 	for side in sides:
 		xr.trigger_haptic_pulse("haptic", "/user/hand/" + side, 0.0, 0.4, 0.08, 0.0)
+
+
+## Hides spawn_when_done and switches it off completely (no physics, no grabbing, its own
+## triggers stop), or brings it back.
+func _set_spawned(on: bool) -> void:
+	var node := get_node_or_null(spawn_when_done)
+	if node == null:
+		push_warning("StepTouchTrigger: spawn_when_done does not point at a node.")
+		return
+	if node is Node3D:
+		(node as Node3D).visible = on
+	node.process_mode = Node.PROCESS_MODE_INHERIT if on else Node.PROCESS_MODE_DISABLED
 
 
 ## Drops the pickable the toucher belongs to and hides it, as if it went into the bowl.
