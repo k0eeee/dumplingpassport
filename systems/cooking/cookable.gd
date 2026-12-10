@@ -132,7 +132,7 @@ func _show_instead_of_earlier_model() -> void:
 	for child in holder.get_children():
 		if child is Node3D and child.is_in_group(&"dropped_filling"):
 			(child as Node3D).visible = false
-	for early_name in [&"doughball", &"peeled_potato"]:
+	for early_name in [&"doughball", &"peeled_potato", &"siomai_wrapper"]:
 		var early := holder.get_node_or_null(NodePath(early_name)) as Node3D
 		if early != null:
 			early.visible = false

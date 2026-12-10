@@ -66,14 +66,14 @@ highlight = PackedStringArray("Steamer", "PlateSnap")
 script = ExtResource("2_step")
 id = &"add_toyo"
 title = "Add the toyo"
-hint = "Dip into the toyo (soy sauce) – tap the dish three times."
+hint = "Pick up the toyo (soy sauce) and hold it over the plate."
 highlight = PackedStringArray("toyo_dish")
 
 [sub_resource type="Resource" id="Resource_calamansi"]
 script = ExtResource("2_step")
 id = &"add_calamansi"
 title = "Squeeze the kalamansi"
-hint = "Finish with a squeeze of kalamansi – tap it three times. Kain na! (Let's eat!)"
+hint = "Finish with a kalamansi – hold it over the plate. Kain na! (Let's eat!)"
 highlight = PackedStringArray("calamansi")
 
 [resource]
