@@ -10,6 +10,10 @@ extends Node
 ## Turn this off if Saule makes Cookable report it by itself.
 @export var report_burst: bool = true
 
+## When the dumpling bursts before the cooking step, skip the steps in between (the dumpling
+## is ruined anyway) so the game carries on with cooking and serving.
+@export var skip_to_cook_on_burst: bool = true
+
 var _cookable: Cookable
 
 
@@ -42,11 +46,24 @@ func _on_step_started(_index: int, step: RecipeStep) -> void:
 
 
 func _on_burst() -> void:
-	if not report_burst:
-		return
 	var manager := RecipeManager.find_in(get_tree())
-	if manager != null:
+	if manager == null:
+		return
+	if report_burst:
 		manager.report_mistake(_cookable.burst_mistake)
+	if skip_to_cook_on_burst:
+		_skip_to_cook_step(manager)
+
+
+## Completes the steps before the cooking step, one by one, until the cooking step is current.
+func _skip_to_cook_step(manager: RecipeManager) -> void:
+	if not manager.running or manager.recipe == null:
+		return
+	var cook_index := manager.recipe.find_step_index(step_id)
+	while manager.running and cook_index >= 0 and manager.current_index < cook_index:
+		var step := manager.current_step()
+		if step == null or not manager.complete_step(step.id):
+			return
 
 
 func _find_cookable(root: Node) -> Node:
