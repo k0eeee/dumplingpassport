@@ -56,3 +56,14 @@ func get_tip(stars: int) -> String:
 		2:
 			return tip_two_stars
 	return tip_one_star
+
+
+## The result card tip for a finished run. A burst or overcooked dumpling gets the matching
+## advice, because the star tips only talk about sealing and squeezing.
+func get_tip_for(result: RecipeResult) -> String:
+	for reason in [&"burst", &"opened", &"overcooked"]:
+		if result.mistakes.has(reason):
+			var message := get_mistake_message(reason)
+			if message != "":
+				return message
+	return get_tip(result.stars)
