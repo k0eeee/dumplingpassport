@@ -321,9 +321,13 @@ Every trigger talks to the game through the RecipeManager (`complete_step`, `rep
 *[Video coming soon.]*
  
 ## Reflection
- 
-*[Draft – team, please read and change anything that doesn't sound like us!]*
- 
+
+**What we learned**
+- **Designing for hands, not buttons.** Real gestures (a fist to knead, a pinch to seal) make cooking feel like cooking, but every interaction needs generous timing and clear feedback (arrows, sparkles, haptics) or players get stuck.
+- **Data-driven design in Godot.** Keeping recipes as resources and connecting everything through signals meant interactions, scoring, UI and sound never needed to know about each other.
+- **Working as a team in Git.** Feature branches and pull requests kept main working, and we learned to split work by file ownership, not just by feature.
+- **Testing on the real device.** The headset showed problems the editor never did: physics, lighting, reach and hand tracking.
+
 **What went well**
 - **One shared recipe system for all three kitchens.** Each dumpling is a recipe file, so the second and third kitchens were mostly new content rather than new code.
 - **One reusable script for every cooking step.** `StepTouchTrigger` handles kneading, rolling, cutting, scooping, sealing and more, set up in the Inspector instead of written again for each step.
@@ -340,6 +344,7 @@ Every trigger talks to the game through the RecipeManager (`complete_step`, `rep
 - **The ingredient quiz and speech input**, which would have needed new systems late in the project.
 - **Placing the station on the real table with the Scene SDK.** The table settings panel was quicker and works in any room.
 - **Preparing ingredients with tools** (chopping, peeling, cracking the egg): the models and the swap script exist, but wiring them into every recipe didn't fit in the time.
+- **A pot of water under the bamboo steamer.** Real siomai are steamed over boiling water; ours sits straight on the burner, which kept the step simple but isn't how it's really done.
  
 **What we'd do differently**
 - **Smaller pull requests**, merged more often, so conflicts stay small.
