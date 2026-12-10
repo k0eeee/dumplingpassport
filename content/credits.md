@@ -29,8 +29,6 @@ Changes we made: fixed two XR Tools scripts (`viewport_2d_in_3d.gd`, `function_t
 
 ## Sound effects
 
-Fill in one row per sound. **Where to find it again:** the link to the exact sound page (not just the website).
-
 | File | What it is | Original name | By | Licence | Link |
 |------|-----------|---------------|----|---------|------|
 | `boil_loop.wav` | Pot boiling (loops) | "Boiling Towel Loop" | unfa | CC0 | https://freesound.org/people/unfa/sounds/174500/ |
@@ -56,9 +54,10 @@ Fill in one row per sound. **Where to find it again:** the link to the exact sou
 | `music_poland` | Poland | "Mazurka in B♭ major, Op. 7 No. 1" by Frédéric Chopin, performed by Christoph Zbinden | Christoph Zbinden | CC BY 4.0 | https://imslp.org/wiki/Mazurkas,_Op.7_(Chopin,_Frédéric) |
 | `music_lithuania` | Lithuania | "Vilnius_Chimes" | damian_tsl | CC0 | https://freesound.org/people/damian_tsl/sounds/852771/ |
 | `music_philippines` | Philippines | "T'boli Tribe South Cotabato" | Peligro8 | CC0 | https://freesound.org/people/Peligro8/sounds/797987/ |
-| `music_final` | Final table | "Lively Meadow (Song Loop) B" | Matthew Pablo | CC-BY 3.0 | https://opengameart.org/ |
+| `music_final` | Final table | "Lively Meadow (Song Loop) B" | Matthew Pablo | CC-BY 3.0 | https://opengameart.org/node/21325 |
 ---
 
 ## Licence notes
 - **CC0** – free to use, no credit needed (we credit anyway).
+- **CC BY 4.0** / **CC-BY 3.0** – free to use, as long as the creator is credited (done above). Matthew Pablo also asks to be credited with his website: http://www.matthewpablo.com
 - **MIT** / **SIL Open Font License** – free to use, keep the copyright notice / credit.
