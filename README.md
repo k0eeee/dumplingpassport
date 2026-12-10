@@ -57,7 +57,7 @@ Each kitchen follows the same pattern: **show → try → check**. The steps bui
 |------------|---------|
 | **Godot Engine 4** | Game engine for building the kitchens and game logic (GDScript) |
 | **OpenXR** (built into Godot 4) | Standard for running the game in XR |
-| **Meta Quest headset** | Target hardware; the game will be deployed and tested on the Quest |
+| **Meta Quest headset** | Target hardware; the game is deployed and tested on the Quest |
 | **Godot OpenXR Vendors plugin** | Meta-specific support: exporting to Quest, **passthrough** and **hand tracking** |
 | **Meta Scene SDK** (via OpenXR Vendors) | Planned for placing the cooking station on the player's real table. We didn't get to it, so a table settings panel lets the player line the virtual table up with their real one instead |
 | **Godot XR Tools** | Ready-made interactions: picking up objects, snap zones, pointers for menus, physical buttons |
@@ -68,7 +68,7 @@ Each kitchen follows the same pattern: **show → try → check**. The steps bui
  
 We started from [Godó Hands](https://github.com/skooter500/hands), which already had hand tracking, the Hand Pose Detector, OpenXR Vendors and XR Tools set up. We planned to use [Quest:SDG](https://github.com/skooter500/questsdg) as a reference for Scene SDK placement.
  
-### Godot systems we plan to use
+### Godot systems we used
  
 <details>
 <summary>Show the Godot systems</summary>
@@ -81,7 +81,7 @@ We started from [Godó Hands](https://github.com/skooter500/hands), which alread
 | **Particles** | Steam from pots, flour puffs when kneading, sparkles when a step is done well |
 | **Shaders** | Dough and dumplings changing colour as they cook or brown |
 | **Scene switching** | Moving between the passport menu, the three kitchens and the final table |
-| **Reusable scenes** | One `Ingredient`, `Dumpling` and `CookingStation` scene used in all three kitchens, configured per recipe |
+| **Reusable scenes** | Shared pickables (rolling pin, pot, spoons, steamer), effects and UI used in all three kitchens, with each recipe set up as data |
  
 </details>
  
@@ -91,11 +91,10 @@ We started from [Godó Hands](https://github.com/skooter500/hands), which alread
 <summary>Show the key interactions</summary>
  
 - **Grab:** picking up and placing ingredients and tools
-- **Gesture:** kneading, rolling, folding and pinching with hand tracking
-- **Point and press:** choosing a country in the passport menu and pressing physical buttons on the stove
-- **Snap zones:** a dumpling snapping onto the tray, a pot onto the stove
-- **Pour and stir:** adding water, flour and fillings
-- **Move around the room:** walking between the fridge, counter and stove stations
+- **Gesture:** kneading with a fist, pinching and pleating to seal, with hand tracking or the controllers
+- **Touch:** rolling, cutting, scooping and grating by touching the tool to the ingredient
+- **Point and pinch:** the passport menu, table settings and the Put items back button
+- **Snap and rest:** dumplings onto the plate, the siomai into the steamer and the lid on top
  
 </details>
  
@@ -103,10 +102,10 @@ We started from [Godó Hands](https://github.com/skooter500/hands), which alread
  
 ## Look, Sound and Feel
  
-- **Visual style:** a cosy, cute style with rounded shapes and warm colours. We will make our **own models** of the dumplings, ingredients, tools and guide characters, with materials and UI that match the style of our poster.
+- **Visual style:** a cosy, cute style with rounded shapes and warm colours. We made our **own models** of the dumplings, ingredients, tools and guide characters, with materials and UI that matched the style of our poster.
 - **Sound:** spatial sound effects for every main action (boiling, kneading, rolling, chopping, the stamp) and music for each kitchen. Hints are written in English with the key ingredient words in Polish, Lithuanian and Filipino. *(We planned to record voice-over too, but cut it to focus on the cooking interactions.)*
 - **Juice:** tweens, particles, bobbing arrows over the things each step needs, and **haptics** (a small buzz on the controller for every counted touch while kneading, pinching or pleating, and when picking something up) so every interaction feels good.
-- **Comfort:** passthrough and no artificial movement to avoid motion sickness, large readable text, objects at real-world scale, and everything within reach. Any asset we don't make ourselves will be credited with a link.
+- **Comfort:** passthrough and no artificial movement to avoid motion sickness, large readable text, objects at real-world scale, and everything within reach. Every asset we didn't make is credited with a link in What We Borrowed.
  
 ---
  
@@ -140,7 +139,7 @@ We tested each kitchen on the Quest as soon as it was playable, and kept a list 
  
 ## Project Management
  
-- **Branches and pull requests:** every feature and fix was built on its own branch (e.g. `feature/final-table`, `fix/stamp-hearts`) and merged into `main` through a pull request, 59 in total.
+- **Branches and pull requests:** every feature and fix was built on its own branch (e.g. `feature/final-table`, `fix/stamp-hearts`) and merged into `main` through a pull request, 60 in total.
 - **Commits:** over 300 commits on `main`, roughly 130 from Chloe, 95 from Patrycja and 90 from Saule (counting merges).
 - **Who owns what:** each of us owned an area (art and sound, interactions and kitchens, game systems), and we only edited scenes we'd made ourselves. When a change needed someone else's file, we asked them or sent them the exact settings, to avoid merge conflicts.
 - **Keeping in sync:** regular update emails with what was merged, what was waiting, and a to-do list for each of us.
