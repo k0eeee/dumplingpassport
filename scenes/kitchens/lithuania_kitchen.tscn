@@ -449,6 +449,7 @@ metadata/_custom_type_script = "uid://dfygca7osfakf"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.755, -0.44370058)
 
 [node name="FillingBowl" parent="." unique_id=705647187 instance=ExtResource("28_hy0qx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5470955, 0.76, -0.6245068)
 
 [node name="filling" parent="FillingBowl/ScoopableBowl/Model" index="0" unique_id=1518776257]
 surface_material_override/0 = ExtResource("27_q11x1")

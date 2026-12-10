@@ -31,13 +31,13 @@ const MAX_COOK_AMOUNT := 2.0
 ## mistake_messages.
 @export var burst_mistake: StringName = &"burst"
 ## Seconds of cooking to go from raw (0) to cooked (1).
-@export var raw_to_cooked_seconds: float = 20.0
+@export var raw_to_cooked_seconds: float = 30.0
 ## Seconds of cooking to go from cooked (1) to burnt (2).
-@export var cooked_to_burnt_seconds: float = 25.0
+@export var cooked_to_burnt_seconds: float = 45.0
 ## cook_amount from which the dumpling counts as cooked.
-@export var cooked_from: float = 0.9
+@export var cooked_from: float = 0.8
 ## cook_amount from which the dumpling counts as burnt.
-@export var burnt_from: float = 1.4
+@export var burnt_from: float = 1.5
 ## Seconds in the water before an unsealed dumpling bursts.
 @export var burst_delay_seconds: float = 1.5
 ## Call seal() when the player pinches the edges shut. Stays false until then, so a
@@ -113,6 +113,7 @@ func get_cook_mistake() -> StringName:
 
 
 func _burst() -> void:
+	print("Cookable burst: sealed=", sealed, " node=", get_path())
 	has_burst = true
 	_swap_to_burst_model()
 	_show_instead_of_earlier_model()
