@@ -3,7 +3,16 @@
  
 <img width="1600" height="2240" alt="poster" src="content/poster.png" />
  
-**Team:** Patrycja, Saule, Chloe
+**Team:**
+
+| Name | Student number | Class group |
+|------|----------------|-------------|
+| Patrycja Palka | C23472222 | TU858-4 |
+| Saule Stancikaite | C23405722 | TU858-4 |
+| Chloe Vegiga | C23444496 | TU858-4 |
+
+**Video:** [Watch on YouTube](VIDEO_LINK)
+
 **Repository:** [github.com/k0eeee/dumplingpassport](https://github.com/k0eeee/dumplingpassport)
  
 ---
@@ -125,6 +134,8 @@ We tested each kitchen on the Quest as soon as it was playable, and kept a list 
 | The result card gave the wrong advice ("pinch tighter" for an overcooked dumpling) | The tip now matches the mistake |
 | Pale colours (plates, spoons) washed out to white under the bright light | Stronger colours, picked by checking in the kitchen instead of the colour picker |
 | A burst dumpling meant you couldn't finish the recipe | A burst skips ahead to the cooking step, capped at one star |
+
+We also had a first-time VR player (Saule's mum, who had never used a headset) try the game. At first she felt a bit lost: the hand gestures were new, and it took her a moment to work out where everything was around the table. Pinching to use the menus and making a full fist to hold things were the hardest parts at first, but she got the hang of them quickly. She said the hints and arrows helped her follow each step, and she found it fun! :)
  
 <details>
 <summary>Show our original testing plan</summary>
@@ -145,7 +156,10 @@ We tested each kitchen on the Quest as soon as it was playable, and kept a list 
 - **Keeping in sync:** regular update emails with what was merged, what was waiting, and a to-do list for each of us.
 - **Video:** a public YouTube video showing all features, embedded in this README.
  
+
 ## Plan and Milestones
+
+Our proposal is The Idea, What Will the Learner Learn?, How Will They Learn It? and Technology sections above, plus the original plan below.
  
 <details>
 <summary>Show our original four-week plan</summary>
@@ -306,7 +320,32 @@ Every trigger talks to the game through the RecipeManager (`complete_step`, `rep
 - **Audio:** picked the Polish kitchen music, Chopin's Mazurka in B♭ major, Op. 7 No. 1 (the recording in the game is Christoph Zbinden's)
 - **Teamwork:** 94 commits through feature branches and pull requests, team update emails, task splits, and test lists for the Quest sessions
  
-## What We Borrowed
+## Classes and Assets
+
+| Class / asset | Source |
+|---------------|--------|
+| `systems/recipe/` – Recipe, RecipeStep, RecipeManager, RecipeScorer, RecipeResult, RecipePresenter | Self-written (Saule) |
+| `systems/cooking/` – Cookable, CookingPot | Self-written (Saule) |
+| `systems/filling/` – FillingBowl, FillingSpoon, FlourPile, Stock | Self-written (Saule) |
+| `systems/flow/` – GameFlow, ControllerGesture, ItemResetter, TableWalls | Self-written (Saule) |
+| `systems/glue/` – SnapStepTrigger, SnapHeatSource, StepRestTrigger, SlottedSpoon, IngredientCollector, SwapOnHit | Self-written (Saule) |
+| `systems/effects/` – EffectSpawner, StepHighlighter; `systems/audio/sfx.gd`; `systems/passport/passport_data.gd` | Self-written (Saule) |
+| `scenes/start/start_screen.gd`, `scenes/ui/calibration_panel.gd`, `scenes/test/systems_sandbox.gd` | Self-written (Saule) |
+| `interactions/step_touch_trigger.gd` | Self-written (Patrycja, with additions by Saule) |
+| `interactions/cook_watcher.gd` | Self-written (Saule and Patrycja) |
+| `interactions/lay_flat.gd`, `tools/raise_on_table.gd` | Self-written (Patrycja) |
+| `scenes/ui/` – passport_book.gd, stamp.gd, star_score.gd, ingredient_label.gd, mascot.gd | Self-written (Chloe) |
+| `scenes/kitchens/final_table.gd` | Self-written (Chloe) |
+| `assets/shaders/` – cooking, onion, bamboo, gingham, linen, grater and skimmer holes, grated potato | Self-written (Chloe) |
+| Kitchen scenes (`scenes/kitchens/`) and pickables (`scenes/interactables/`) | Self-made (Patrycja) |
+| 3D models (`assets/models/`, sources in `art_source/`), materials, particles, UI theme, icons, mascots | Self-made (Chloe) |
+| Recipe data (`data/recipes/`) | Self-written (Saule, siomai first version by Chloe) |
+| `hands/` scripts and `assets/wireframe-material.gdshader` | From [Godó Hands](https://github.com/skooter500/hands) |
+| `addons/godot-xr-tools` | From [Godot XR Tools](https://github.com/GodotVR/godot-xr-tools), two scripts modified by us for Godot 4.7 |
+| `addons/` – OpenXR Vendors, Hand Pose Detector, Debug Draw 3D | From the links in What We Borrowed |
+| Fonts, sound effects and music | From the sources in What We Borrowed and `content/credits.md` |
+
+## What We Borrowed (References)
  
 - **Starter kit and addons:** [Godó Hands](https://github.com/skooter500/hands) by Bryan Duggan, [Godot XR Tools](https://github.com/GodotVR/godot-xr-tools), [Godot OpenXR Vendors](https://github.com/GodotVR/godot_openxr_vendors), [Hand Pose Detector](https://github.com/Malcolm-Nixon/GodotXRHandPoseDetector) and [Debug Draw 3D](https://github.com/DmitriySalnikov/godot_debug_draw_3d) (all MIT). We fixed two XR Tools scripts so they load in Godot 4.7.
 - **Fonts:** [Fredoka](https://fonts.google.com/specimen/Fredoka) and [Nunito](https://fonts.google.com/specimen/Nunito) from Google Fonts (SIL Open Font License).
@@ -321,31 +360,31 @@ Every trigger talks to the game through the RecipeManager (`complete_step`, `rep
  
 ## Reflection
 
-**What we learned**
+### What we learned
 - **Designing for hands, not buttons.** Real gestures (a fist to knead, a pinch to seal) make cooking feel like cooking, but every interaction needs generous timing and clear feedback (arrows, sparkles, haptics) or players get stuck.
 - **Data-driven design in Godot.** Keeping recipes as resources and connecting everything through signals meant interactions, scoring, UI and sound never needed to know about each other.
 - **Working as a team in Git.** Feature branches and pull requests kept main working, and we learned to split work by file ownership, not just by feature.
 - **Testing on the real device.** The headset showed problems the editor never did: physics, lighting, reach and hand tracking.
 
-**What went well**
+### What we're most proud of
 - **One shared recipe system for all three kitchens.** Each dumpling is a recipe file, so the second and third kitchens were mostly new content rather than new code.
 - **One reusable script for every cooking step.** `StepTouchTrigger` handles kneading, rolling, cutting, scooping, sealing and more, set up in the Inspector instead of written again for each step.
 - **Each of us owning a country and an area.** We each brought our own family's dumpling, its words and its culture card, and owned one part of every kitchen (art and sound, interactions, systems), so we rarely got in each other's way.
 - **A consistent look.** One palette, one toon style and one UI theme taken from our poster made the three kitchens feel like one game.
  
-**What was hard**
+### What was hard
 - **Merge conflicts in kitchen scenes.** Godot scene files are big text files, and two people changing the same kitchen at once caused conflicts and lost changes (the Lithuanian meat bowl once ended up on the floor after a merge).
 - **Physics.** Things clipped into the table, jittered, fell through thin collision shapes or got knocked off by our own hands, and each fix needed another headset test.
 - **Tuning on the headset.** Cooking times, colours, text sizes and hand tracking all felt different on the Quest than in the editor, and only one of us had the headset.
  
-**What we cut and why**
+### What we cut and why
 - **Voice-over** in Polish, Lithuanian and Filipino, to focus on the cooking interactions.
 - **The ingredient quiz and speech input**, which would have needed new systems late in the project.
 - **Placing the station on the real table with the Scene SDK.** The table settings panel was quicker and works in any room.
 - **Preparing ingredients with tools** (chopping, peeling, cracking the egg): the models and the swap script exist, but wiring them into every recipe didn't fit in the time.
 - **A pot of water under the bamboo steamer.** Real siomai are steamed over boiling water; ours sits straight on the burner, which kept the step simple but isn't how it's really done.
  
-**What we'd do differently**
+### What we'd do differently
 - **Smaller pull requests**, merged more often, so conflicts stay small.
 - **Test on the headset earlier and more often**, especially physics and colours.
 - **Agree who owns each scene file from the start**, and ask before editing someone else's.
