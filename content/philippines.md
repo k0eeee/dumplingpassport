@@ -10,7 +10,9 @@ The text players see in this kitchen. The game reads it from `data/recipes/sioma
 5. **Into the steamer** (`into_steamer`): "Put your siomai in the bamboo steamer."
 6. **Put the lid on** (`close_lid`): "Cover the steamer with the bamboo lid so the steam stays in."
 7. **Steam the siomai** (`steam`): "Steam them until the wrapper turns shiny and yellow!"
-8. **Serve** (`serve`): "Serve with toyo (soy sauce) and a squeeze of kalamansi. Kain na! (Let's eat!)"
+8. **Serve** (`serve`): "Take the siomai out of the steamer and put them on the plate."
+9. **Add the toyo** (`add_toyo`): "Pick up the toyo (soy sauce) and hold it over the plate."
+10. **Squeeze the kalamansi** (`add_calamansi`): "Finish with a kalamansi – hold it over the plate. Kain na! (Let's eat!)"
  
 ## Mistakes
 - Not squeezed enough (`opened`): "Oops, the wrapper opened up! Squeeze the sides a little tighter."

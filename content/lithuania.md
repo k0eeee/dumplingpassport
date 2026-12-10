@@ -5,7 +5,7 @@ The text players see in this kitchen. The game reads it from `data/recipes/cepel
 ## Guide hints (hint bubble, one per step)
 1. **Grate the potatoes** (`grate_potatoes`): "Labas! Let's make cepelinai. First, grate the bulvės (potatoes) – back and forth on the grater!"
 2. **Squeeze out the water** (`squeeze_potatoes`): "Wrap the grated potato in the cloth and squeeze hard – get all the water out!"
-3. **Make the dough** (`make_dough`): "Now mix it with the mashed potato, make a fist and punch it into a soft dough."
+3. **Make the dough** (`make_dough`): "Knead the squeezed potato into a soft dough – make a fist and punch it a few times."
 4. **Flatten a ball of dough** (`flatten_dough`): "Take a ball of dough and press it flat in your palm."
 5. **Add the meat filling** (`add_filling`): "Spoon some mėsa (meat) filling into the middle."
 6. **Close and shape** (`shape`): "Close it up and pinch it between your thumb and index finger into a zeppelin shape!"
