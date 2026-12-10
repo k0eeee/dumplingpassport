@@ -115,8 +115,29 @@ func get_cook_mistake() -> StringName:
 func _burst() -> void:
 	has_burst = true
 	_swap_to_burst_model()
+	_show_instead_of_earlier_model()
 	Sfx.play_at(get_tree(), Sfx.BURST, global_position)
 	burst.emit()
+
+
+## An unsealed dumpling can burst while this node is still hidden behind an earlier model
+## (the dough ball, the half-folded pierogi). Hide that model and show the burst one now.
+func _show_instead_of_earlier_model() -> void:
+	var holder := get_parent()
+	if holder == null or visible:
+		return
+	var shown = holder.get_meta(&"shown_model", null)
+	if is_instance_valid(shown) and shown != self and shown is Node3D:
+		(shown as Node3D).visible = false
+	for child in holder.get_children():
+		if child is Node3D and child.is_in_group(&"dropped_filling"):
+			(child as Node3D).visible = false
+	for early_name in [&"doughball", &"peeled_potato", &"siomai_wrapper"]:
+		var early := holder.get_node_or_null(NodePath(early_name)) as Node3D
+		if early != null:
+			early.visible = false
+	visible = true
+	holder.set_meta(&"shown_model", self)
 
 
 func _swap_to_burst_model() -> void:

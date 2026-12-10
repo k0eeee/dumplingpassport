@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://crqp3hbxxqprf"]
 
+[ext_resource type="Script" path="res://systems/glue/lay_flat.gd" id="99_layflat"]
 [ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_wksh7"]
 [ext_resource type="PackedScene" uid="uid://ceha4vg2ye0fn" path="res://assets/models/peeled_potato.tscn" id="2_i2kb6"]
 [ext_resource type="PackedScene" path="res://scenes/systems/cookable_cepelinai.tscn" id="3_nul24"]
@@ -109,3 +110,6 @@ shape = SubResource("SphereShape3D_x3ub1")
 [node name="CookWatcher" type="Node" parent="." index="9" unique_id=424520692]
 script = ExtResource("8_mxmmy")
 step_id = &"simmer"
+
+[node name="LayFlat" type="Node" parent="."]
+script = ExtResource("99_layflat")

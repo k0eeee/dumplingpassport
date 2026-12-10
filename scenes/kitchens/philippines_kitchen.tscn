@@ -38,8 +38,9 @@
 [ext_resource type="PackedScene" uid="uid://bq54iiujab8pu" path="res://scenes/interactables/diced_carrot_pickable.tscn" id="35_bf5d3"]
 [ext_resource type="PackedScene" uid="uid://j2jsdanlac4l" path="res://scenes/interactables/steamer_pickable.tscn" id="36_cjc2l"]
 [ext_resource type="PackedScene" uid="uid://ncdq1pynj3i6" path="res://scenes/interactables/steamer_lid_pickable.tscn" id="37_pyfo1"]
-[ext_resource type="PackedScene" uid="uid://dgluj66nm1x86" path="res://assets/models/toyo_dish.tscn" id="38_0xl6t"]
-[ext_resource type="PackedScene" uid="uid://cdm0inc8gawby" path="res://assets/models/calamansi.tscn" id="39_urule"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/toyo_pickable.tscn" id="38_0xl6t"]
+[ext_resource type="Script" path="res://systems/glue/step_rest_trigger.gd" id="93_rest"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/calamansi_pickable.tscn" id="39_urule"]
 [ext_resource type="PackedScene" uid="uid://cri0lwb24fcy0" path="res://assets/models/wrapper_stack.tscn" id="40_wa8gg"]
 [ext_resource type="AudioStream" uid="uid://ccy1bxgeohlgh" path="res://assets/audio/music_philippines.wav" id="42_wa8gg"]
 
@@ -211,6 +212,9 @@ size = Vector2(100, 100)
 background_mode = 1
 ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_garnish"]
+radius = 0.14
 
 [node name="root" type="Node3D" unique_id=1496378130]
 
@@ -486,6 +490,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6225026, 0.755, -0.7238647
 
 [node name="calamansi" parent="." unique_id=1990499201 instance=ExtResource("39_urule")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3734494, 0.755, -0.7510804)
+
+[node name="ToyoPlateTrigger" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.82, -0.5)
+script = ExtResource("93_rest")
+step_id = &"add_toyo"
+toucher_group = &"toyo"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ToyoPlateTrigger"]
+shape = SubResource("SphereShape3D_garnish")
+
+[node name="CalamansiPlateTrigger" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.82, -0.5)
+script = ExtResource("93_rest")
+step_id = &"add_calamansi"
+toucher_group = &"calamansi"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CalamansiPlateTrigger"]
+shape = SubResource("SphereShape3D_garnish")
 
 [node name="wrapper_stack" parent="." unique_id=403357608 instance=ExtResource("40_wa8gg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.61144733, 0.755, -0.34460884)

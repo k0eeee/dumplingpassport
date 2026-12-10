@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://dfygca7osfakf" path="res://systems/glue/snap_step_trigger.gd" id="7_snaptrig"]
 [ext_resource type="Script" uid="uid://dfgk48d61b3ik" path="res://interactions/step_touch_trigger.gd" id="4_driiy"]
 [ext_resource type="AudioStream" path="res://assets/audio/steam_loop.wav" id="5_steam"]
+[ext_resource type="Script" path="res://systems/glue/step_rest_trigger.gd" id="99_rest"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bi6hs"]
 size = Vector3(0.228, 0.03, 0.228)
@@ -22,6 +23,12 @@ height = 0.06
 radius = 0.1
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_irama"]
+radius = 0.1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_lidrest"]
+radius = 0.13
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_siomairest"]
 radius = 0.1
 
 [node name="Steamer" unique_id=608000941 groups=["pot"] instance=ExtResource("1_41wcu")]
@@ -71,11 +78,40 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.108, 0.035, 0)
 shape = SubResource("BoxShape3D_rim_lr")
 
 [node name="LidSnap" parent="." instance=ExtResource("6_snap")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
-grab_distance = 0.1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+grab_distance = 0.16
 snap_require = "steamer_lid"
 
 [node name="LidStepTrigger" type="Node" parent="."]
 script = ExtResource("7_snaptrig")
 snap_zone_path = NodePath("../LidSnap")
 step_id = &"close_lid"
+
+[node name="SiomaiSnap" parent="." instance=ExtResource("6_snap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
+grab_distance = 0.12
+snap_require = "siomai"
+
+[node name="SiomaiStepTrigger" type="Node" parent="."]
+script = ExtResource("7_snaptrig")
+snap_zone_path = NodePath("../SiomaiSnap")
+step_id = &"into_steamer"
+
+[node name="LidRestTrigger" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+script = ExtResource("99_rest")
+step_id = &"close_lid"
+toucher_group = &"steamer_lid"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LidRestTrigger"]
+shape = SubResource("SphereShape3D_lidrest")
+
+[node name="SiomaiRestTrigger" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+script = ExtResource("99_rest")
+step_id = &"into_steamer"
+toucher_group = &"siomai"
+hold_seconds = 0.3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SiomaiRestTrigger"]
+shape = SubResource("SphereShape3D_siomairest")

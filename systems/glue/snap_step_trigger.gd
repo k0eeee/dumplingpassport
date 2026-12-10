@@ -40,9 +40,34 @@ func _on_snapped(what: Node3D) -> void:
 		var cookable := _find_cookable(what)
 		if cookable != null:
 			var reason := cookable.get_cook_mistake()
+			if reason == &"undercooked":
+				# Still raw: tell the player once, then give it back to cook some more.
+				if not what.has_meta(&"told_undercooked"):
+					what.set_meta(&"told_undercooked", true)
+					_manager.report_mistake(reason)
+				_hand_back.call_deferred(what)
+				return
 			if reason != &"":
 				_manager.report_mistake(reason)
 	_manager.complete_step(step_id)
+
+
+## Takes the object out of the snap zone and puts it down beside it, so it can be cooked more.
+func _hand_back(what: Node3D) -> void:
+	var zone := get_node_or_null(snap_zone_path)
+	if zone == null or not is_instance_valid(what):
+		return
+	zone.drop_object()
+	var away := what.global_position - zone.global_position
+	away.y = 0.0
+	away = away.normalized() if away.length() > 0.01 else Vector3(0.0, 0.0, 1.0)
+	what.global_position = zone.global_position + away * 0.3 + Vector3(0.0, 0.05, 0.0)
+	if what is RigidBody3D:
+		(what as RigidBody3D).linear_velocity = Vector3.ZERO
+	zone.enabled = false
+	await get_tree().create_timer(1.0).timeout
+	if is_instance_valid(zone):
+		zone.enabled = true
 
 
 ## The Cookable that is the snapped object, or somewhere inside it.

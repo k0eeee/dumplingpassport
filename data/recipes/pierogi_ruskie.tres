@@ -28,8 +28,8 @@ highlight = PackedStringArray("Glass", "DoughBall")
 script = ExtResource("2_step")
 id = &"add_filling"
 title = "Add the filling"
-hint = "Scoop a spoonful of filling – ziemniaki (potato), twaróg (cheese) and cebula (onion) – onto each circle."
-highlight = PackedStringArray("Spoon", "FillingBowl")
+hint = "Put the ziemniaki (potato), twaróg (cheese) and cebula (onion) into the bowl, then scoop a spoonful onto each circle."
+highlight = PackedStringArray("Potato", "Cheese", "Onion", "FillingBowl", "Spoon")
 
 [sub_resource type="Resource" id="Resource_seal"]
 script = ExtResource("2_step")

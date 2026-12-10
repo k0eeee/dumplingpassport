@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_pick"]
+[ext_resource type="PackedScene" uid="uid://dgluj66nm1x86" path="res://assets/models/toyo_dish.tscn" id="2_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_toyo"]
+size = Vector3(0.14, 0.06, 0.14)
+
+[node name="ToyoDish" groups=["toyo"] instance=ExtResource("1_pick")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+shape = SubResource("BoxShape3D_toyo")
+
+[node name="toyo_dish" parent="." index="1" instance=ExtResource("2_model")]
