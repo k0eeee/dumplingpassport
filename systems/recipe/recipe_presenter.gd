@@ -283,7 +283,7 @@ func _on_result_ready(result: RecipeResult) -> void:
 	if title != null:
 		title.text = "%s done!" % recipe.display_name
 	if tip != null:
-		tip.text = recipe.get_tip(result.stars)
+		tip.text = recipe.get_tip_for(result)
 	_set_visible(hint_bubble, false)
 	_set_visible(culture_card, false)
 	_hint_token += 1

@@ -45,6 +45,9 @@ enum Action { NONE, SCOOP, TIP_FILLING, SEAL, ADD_INGREDIENT }
 @export var hide_when_done: NodePath
 ## Optional: show this model in the same place when the step is done (e.g. dough_sheet.tscn).
 @export var show_when_done: PackedScene
+## How far the model from "Show When Done" floats above the pickable, so it does not clip into
+## the board it lies on, in metres.
+@export var model_lift: float = 0.02
 ## Optional: make this hidden node visible when the step is done (e.g. the cookable pierogi
 ## that was hidden inside the dough ball all along).
 @export var reveal_when_done: NodePath
@@ -219,6 +222,7 @@ func _swap_model() -> void:
 	if show_when_done != null:
 		var model := show_when_done.instantiate() as Node3D
 		holder.add_child(model)
+		model.position.y += model_lift
 		if old != null:
 			model.global_transform = old.global_transform
 		holder.set_meta(&"shown_model", model)
