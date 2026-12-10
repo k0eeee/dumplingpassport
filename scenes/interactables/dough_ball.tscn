@@ -38,7 +38,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
 shape = SubResource("SphereShape3D_ha5b8")
 
 [node name="doughball" parent="." index="1" unique_id=1259317800 instance=ExtResource("2_kskpe")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
 
 [node name="KneadTrigger" type="Area3D" parent="." index="2" unique_id=1324489363]
 script = ExtResource("3_ql1gf")

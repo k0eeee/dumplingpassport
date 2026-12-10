@@ -54,7 +54,7 @@ func _on_snapped(what: Node3D) -> void:
 
 ## Takes the object out of the snap zone and puts it down beside it, so it can be cooked more.
 func _hand_back(what: Node3D) -> void:
-	var zone := get_node_or_null(snap_zone_path)
+	var zone := get_node_or_null(snap_zone_path) as XRToolsSnapZone
 	if zone == null or not is_instance_valid(what):
 		return
 	zone.drop_object()
