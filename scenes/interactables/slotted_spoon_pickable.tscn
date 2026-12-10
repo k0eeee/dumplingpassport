@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://d3agpwu4qw2xb"]
 
+[ext_resource type="Script" path="res://systems/glue/slotted_spoon.gd" id="98_ladle"]
 [ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_lbpci"]
 [ext_resource type="PackedScene" uid="uid://cc51oncx6jrp5" path="res://assets/models/slotted_spoon.tscn" id="2_e0rfp"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0ybu0"]
 size = Vector3(0.275, 0.056, 0.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_scoop"]
+size = Vector3(0.28, 0.12, 0.1)
 
 [node name="SlottedSpoon" unique_id=1686263615 instance=ExtResource("1_lbpci")]
 
@@ -13,3 +17,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.028, 0)
 shape = SubResource("BoxShape3D_0ybu0")
 
 [node name="slotted_spoon" parent="." index="1" unique_id=206104056 instance=ExtResource("2_e0rfp")]
+
+[node name="Ladle" type="Node3D" parent="."]
+script = ExtResource("98_ladle")
+
+[node name="ScoopZone" type="Area3D" parent="Ladle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+collision_layer = 0
+collision_mask = 1048575
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ladle/ScoopZone"]
+shape = SubResource("BoxShape3D_scoop")

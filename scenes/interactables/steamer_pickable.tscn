@@ -72,7 +72,7 @@ shape = SubResource("BoxShape3D_rim_lr")
 
 [node name="LidSnap" parent="." instance=ExtResource("6_snap")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
-grab_distance = 0.1
+grab_distance = 0.16
 snap_require = "steamer_lid"
 
 [node name="LidStepTrigger" type="Node" parent="."]

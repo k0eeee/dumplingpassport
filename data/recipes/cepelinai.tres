@@ -21,7 +21,7 @@ highlight = PackedStringArray("Cloth")
 script = ExtResource("2_step")
 id = &"make_dough"
 title = "Make the dough"
-hint = "Now mix it with the mashed potato, make a fist and punch it into a soft dough."
+hint = "Knead the squeezed potato into a soft dough – make a fist and punch it a few times."
 highlight = PackedStringArray("CepelinaiPotato")
 
 [sub_resource type="Resource" id="Resource_flatten"]
