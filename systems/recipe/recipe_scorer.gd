@@ -6,6 +6,8 @@ extends Node
 ## reported during the run and, when the recipe is completed, works out:
 ##   score = 100 - penalty for each mistake - a time penalty if slower than par_time
 ##   stars = 3 if score >= three_star_min, 2 if score >= two_star_min, otherwise 1
+## Then a burst dumpling caps it at 1 star, an overcooked one at 2, and both give 0 stars
+## (the game still finishes, there is just no stamp).
 ## Then it stores the stars with PassportData and emits result_ready for the UI.
 
 ## The recipe is finished and scored. The result is already in the passport.
@@ -78,6 +80,16 @@ func calculate(recipe: Recipe, mistakes: Array[StringName], elapsed_seconds: flo
 		stars = 3
 	elif score >= two_star_min:
 		stars = 2
+
+	# A burst dumpling and an overcooked one cap the stars, whatever else went right.
+	var burst := mistakes.has(&"burst") or mistakes.has(&"opened")
+	var overcooked := mistakes.has(&"overcooked")
+	if burst and overcooked:
+		stars = 0
+	elif burst:
+		stars = mini(stars, 1)
+	elif overcooked:
+		stars = mini(stars, 2)
 
 	var result := RecipeResult.new()
 	result.recipe_id = recipe.id

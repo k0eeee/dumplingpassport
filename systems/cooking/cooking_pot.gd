@@ -45,6 +45,7 @@ var _zone: Area3D
 var _inside: Array[Cookable] = []
 var _was_boiling: bool = false
 var _last_splash: Dictionary = {}  # cookable -> time of its last splash, in seconds
+var _own_snap_zones: Array[XRToolsSnapZone] = []
 
 
 func _ready() -> void:
@@ -68,6 +69,14 @@ func _ready() -> void:
 		_zone.body_exited.connect(_on_zone_exited)
 		_zone.area_entered.connect(_on_zone_entered)
 		_zone.area_exited.connect(_on_zone_exited)
+	# Things clicked into a snap zone of this pot (the siomai in the steamer) leave the cook
+	# zone because held objects change layer, but they are still in the pot and keep cooking.
+	var owner_node := get_parent()
+	if owner_node != null:
+		for node in owner_node.find_children("*", "XRToolsSnapZone", true, false):
+			var zone := node as XRToolsSnapZone
+			_own_snap_zones.append(zone)
+			zone.has_picked_up.connect(_on_own_zone_picked_up)
 	_apply_water()
 	# Set the effects once now, so a pot that starts cold does not keep the scene's
 	# default steam running.
@@ -169,8 +178,16 @@ func _on_zone_entered(node: Node3D) -> void:
 
 
 func _on_zone_exited(node: Node3D) -> void:
+	for zone in _own_snap_zones:
+		if zone.picked_up_object == node:
+			return  # clicked into this pot, not taken out
 	for cookable in _cookables_in(node):
 		remove_cookable(cookable)
+
+
+func _on_own_zone_picked_up(what: Node3D) -> void:
+	for cookable in _cookables_in(what):
+		add_cookable(cookable)
 
 
 ## Cookables that are the given node or live somewhere below it (for example inside
