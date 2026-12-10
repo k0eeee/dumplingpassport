@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dn4r0lvkq74xf" path="res://scenes/interactables/cookable_siomai.tscn" id="3_4tyuo"]
 [ext_resource type="Script" uid="uid://dfgk48d61b3ik" path="res://interactions/step_touch_trigger.gd" id="4_kacph"]
 [ext_resource type="Script" uid="uid://cwo3eeghtq7e3" path="res://interactions/cook_watcher.gd" id="5_4tyuo"]
+[ext_resource type="Script" uid="uid://cgftu1650vp8y" path="res://interactions/lay_flat.gd" id="6_2b5ym"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_82gd6"]
 size = Vector3(0.12, 0.02, 0.12)
@@ -25,6 +26,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.005, 0)
 shape = SubResource("BoxShape3D_82gd6")
 
 [node name="siomai_wrapper" parent="." index="1" unique_id=818847797 instance=ExtResource("2_kacph")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
 
 [node name="CookableSiomai" parent="." index="2" unique_id=722476117 instance=ExtResource("3_4tyuo")]
 visible = false
@@ -63,3 +65,6 @@ action = 4
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TopTrigger" index="0" unique_id=1420520573]
 shape = SubResource("SphereShape3D_h1x1s")
+
+[node name="LayFlat" type="Node" parent="." index="7" unique_id=1486064224]
+script = ExtResource("6_2b5ym")
