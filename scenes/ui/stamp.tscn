@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bf70wrl1jr76y" path="res://scenes/ui/stamp.gd" id="1_5qw2d"]
 [ext_resource type="FontFile" uid="uid://bh81qrx8gelry" path="res://assets/ui/fonts/Fredoka-SemiBold.ttf" id="2_rxux1"]
-[ext_resource type="Texture2D" uid="uid://djiqgtdoujek4" path="res://assets/ui/icons/heart.png" id="3_eh0di"]
+[ext_resource type="Texture2D" uid="uid://cx0m8wmcbcoff" path="res://assets/ui/icons/heart_white.png" id="3_rxux1"]
 [ext_resource type="AudioStream" uid="uid://dadgt8msv7do6" path="res://assets/audio/stamp.wav" id="4_rxux1"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eh0di"]
@@ -52,7 +52,7 @@ horizontal_alignment = 1
 modulate = Color(0.8509804, 0.23137255, 0.34117648, 1)
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
-texture = ExtResource("3_eh0di")
+texture = ExtResource("3_rxux1")
 expand_mode = 1
 stretch_mode = 5
 
