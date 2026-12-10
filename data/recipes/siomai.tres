@@ -59,15 +59,29 @@ culture_word = "kain na! = let's eat!"
 script = ExtResource("2_step")
 id = &"serve"
 title = "Serve"
-hint = "Serve with toyo (soy sauce) and a squeeze of kalamansi. Kain na! (Let's eat!)"
-highlight = PackedStringArray("toyo_dish", "calamansi")
+hint = "Take the siomai out of the steamer and put them on the plate."
+highlight = PackedStringArray("Steamer", "PlateSnap")
+
+[sub_resource type="Resource" id="Resource_toyo"]
+script = ExtResource("2_step")
+id = &"add_toyo"
+title = "Add the toyo"
+hint = "Dip into the toyo (soy sauce) – tap the dish three times."
+highlight = PackedStringArray("toyo_dish")
+
+[sub_resource type="Resource" id="Resource_calamansi"]
+script = ExtResource("2_step")
+id = &"add_calamansi"
+title = "Squeeze the kalamansi"
+hint = "Finish with a squeeze of kalamansi – tap it three times. Kain na! (Let's eat!)"
+highlight = PackedStringArray("calamansi")
 
 [resource]
 script = ExtResource("1_recipe")
 id = &"siomai"
 display_name = "Siomai"
 country = "Philippines"
-steps = Array[ExtResource("2_step")]([SubResource("Resource_filling"), SubResource("Resource_scoop"), SubResource("Resource_pleat"), SubResource("Resource_top"), SubResource("Resource_steamer"), SubResource("Resource_lid"), SubResource("Resource_steam"), SubResource("Resource_serve")])
+steps = Array[ExtResource("2_step")]([SubResource("Resource_filling"), SubResource("Resource_scoop"), SubResource("Resource_pleat"), SubResource("Resource_top"), SubResource("Resource_steamer"), SubResource("Resource_lid"), SubResource("Resource_steam"), SubResource("Resource_serve"), SubResource("Resource_toyo"), SubResource("Resource_calamansi")])
 mistake_messages = {
 "opened": "Oops, the wrapper opened up! Squeeze the sides a little tighter.",
 "overcooked": "They've dried out a bit – take them out when the wrapper is shiny.",

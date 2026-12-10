@@ -71,7 +71,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.108, 0.035, 0)
 shape = SubResource("BoxShape3D_rim_lr")
 
 [node name="LidSnap" parent="." instance=ExtResource("6_snap")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
 grab_distance = 0.1
 snap_require = "steamer_lid"
 
@@ -79,3 +79,13 @@ snap_require = "steamer_lid"
 script = ExtResource("7_snaptrig")
 snap_zone_path = NodePath("../LidSnap")
 step_id = &"close_lid"
+
+[node name="SiomaiSnap" parent="." instance=ExtResource("6_snap")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
+grab_distance = 0.12
+snap_require = "siomai"
+
+[node name="SiomaiStepTrigger" type="Node" parent="."]
+script = ExtResource("7_snaptrig")
+snap_zone_path = NodePath("../SiomaiSnap")
+step_id = &"into_steamer"
