@@ -11,7 +11,7 @@
 | Saule Stancikaite | C23405722 | TU858-4 |
 | Chloe Vegiga | C23444496 | TU858-4 |
 
-**Video:** [Watch on YouTube](VIDEO_LINK)
+**Video:** [Watch on YouTube](https://www.youtube.com/watch?v=vkc8lwByecg)
 
 **Repository:** [github.com/k0eeee/dumplingpassport](https://github.com/k0eeee/dumplingpassport)
  
@@ -356,7 +356,7 @@ Every trigger talks to the game through the RecipeManager (`complete_step`, `rep
  
 ## Video
  
-*[Video coming soon.]*
+[![Dumpling Passport video](https://img.youtube.com/vi/vkc8lwByecg/0.jpg)](https://www.youtube.com/watch?v=vkc8lwByecg)
  
 ## Reflection
 
